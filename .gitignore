@@ -1,0 +1,21 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.yarn
+.surfpool
+
+# ---- secrets: never commit (enforced again by .githooks/pre-commit) ----
+*keypair*.json
+id.json
+wallet*.json
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# SDK build output
+sdk/dist
