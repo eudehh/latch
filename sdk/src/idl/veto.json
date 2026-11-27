@@ -1,0 +1,1860 @@
+{
+  "address": "CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1",
+  "metadata": {
+    "name": "veto",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "add_trusted_address",
+      "discriminator": [
+        168,
+        218,
+        223,
+        44,
+        222,
+        28,
+        58,
+        147
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "wallet",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "approve_withdrawal",
+      "discriminator": [
+        75,
+        48,
+        146,
+        122,
+        201,
+        158,
+        210,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "request"
+          ]
+        },
+        {
+          "name": "request",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "authorize_watchtower",
+      "discriminator": [
+        99,
+        74,
+        205,
+        109,
+        112,
+        153,
+        151,
+        40
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "watchtower",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "cancel_withdrawal",
+      "discriminator": [
+        183,
+        104,
+        181,
+        250,
+        28,
+        128,
+        210,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "request"
+          ]
+        },
+        {
+          "name": "request",
+          "writable": true
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_vault",
+      "discriminator": [
+        29,
+        237,
+        247,
+        208,
+        193,
+        82,
+        54,
+        135
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "guardian",
+          "docs": [
+            "The guardian co-signs creation, proving the key exists and is controlled.",
+            "A typo'd guardian in strict mode would otherwise lock funds forever."
+          ],
+          "signer": true
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "Only the classic SPL Token program is accepted (see `token_program`), which",
+            "rules out Token-2022 extensions (transfer hooks, permanent delegate, ...) in the MVP."
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_token_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "CreateVaultArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "depositor",
+          "signer": true
+        },
+        {
+          "name": "vault"
+        },
+        {
+          "name": "vault_token_account",
+          "writable": true
+        },
+        {
+          "name": "source",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "execute_withdrawal",
+      "discriminator": [
+        113,
+        121,
+        203,
+        232,
+        137,
+        139,
+        248,
+        249
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "request"
+          ]
+        },
+        {
+          "name": "vault_token_account",
+          "writable": true
+        },
+        {
+          "name": "request",
+          "writable": true
+        },
+        {
+          "name": "destination",
+          "writable": true,
+          "relations": [
+            "request"
+          ]
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "freeze",
+      "discriminator": [
+        255,
+        91,
+        207,
+        84,
+        251,
+        194,
+        254,
+        63
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "freeze_all",
+      "discriminator": [
+        187,
+        113,
+        158,
+        131,
+        118,
+        61,
+        214,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "remove_trusted_address",
+      "discriminator": [
+        32,
+        224,
+        85,
+        76,
+        128,
+        149,
+        130,
+        181
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "wallet",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "request_withdrawal",
+      "discriminator": [
+        251,
+        85,
+        121,
+        205,
+        56,
+        201,
+        12,
+        177
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "vault_token_account"
+        },
+        {
+          "name": "destination"
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.next_request_nonce",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "rescue",
+      "discriminator": [
+        42,
+        111,
+        16,
+        88,
+        147,
+        101,
+        209,
+        62
+      ],
+      "accounts": [
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault"
+        },
+        {
+          "name": "vault_token_account",
+          "writable": true
+        },
+        {
+          "name": "safe_destination",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "revoke_watchtower",
+      "discriminator": [
+        255,
+        83,
+        249,
+        4,
+        3,
+        89,
+        156,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "rotate_guardian",
+      "discriminator": [
+        71,
+        22,
+        223,
+        22,
+        230,
+        118,
+        101,
+        114
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "new_guardian",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "tighten_policy",
+      "discriminator": [
+        163,
+        53,
+        51,
+        242,
+        144,
+        123,
+        81,
+        79
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_policy",
+          "type": {
+            "defined": {
+              "name": "Policy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unfreeze",
+      "discriminator": [
+        133,
+        160,
+        68,
+        253,
+        80,
+        232,
+        218,
+        247
+      ],
+      "accounts": [
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "revoke_watchtower",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "update_policy",
+      "discriminator": [
+        212,
+        245,
+        246,
+        7,
+        163,
+        151,
+        18,
+        57
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_policy",
+          "type": {
+            "defined": {
+              "name": "Policy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw_trusted",
+      "discriminator": [
+        238,
+        95,
+        27,
+        239,
+        253,
+        148,
+        245,
+        134
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "vault_token_account",
+          "writable": true
+        },
+        {
+          "name": "destination",
+          "docs": [
+            "Verified by its on-chain mint and authority, not by a client-supplied address."
+          ],
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    },
+    {
+      "name": "WithdrawalRequest",
+      "discriminator": [
+        242,
+        88,
+        147,
+        173,
+        182,
+        62,
+        229,
+        193
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Deposited",
+      "discriminator": [
+        111,
+        141,
+        26,
+        45,
+        161,
+        35,
+        100,
+        57
+      ]
+    },
+    {
+      "name": "GuardianRotated",
+      "discriminator": [
+        88,
+        59,
+        91,
+        25,
+        217,
+        5,
+        140,
+        117
+      ]
+    },
+    {
+      "name": "PolicyUpdated",
+      "discriminator": [
+        225,
+        112,
+        112,
+        67,
+        95,
+        236,
+        245,
+        161
+      ]
+    },
+    {
+      "name": "Rescued",
+      "discriminator": [
+        121,
+        161,
+        19,
+        44,
+        228,
+        240,
+        254,
+        193
+      ]
+    },
+    {
+      "name": "TrustedAddressAdded",
+      "discriminator": [
+        176,
+        104,
+        157,
+        122,
+        101,
+        57,
+        28,
+        255
+      ]
+    },
+    {
+      "name": "TrustedAddressRemoved",
+      "discriminator": [
+        130,
+        236,
+        77,
+        22,
+        99,
+        104,
+        92,
+        44
+      ]
+    },
+    {
+      "name": "TrustedWithdrawal",
+      "discriminator": [
+        157,
+        234,
+        53,
+        141,
+        155,
+        47,
+        74,
+        33
+      ]
+    },
+    {
+      "name": "VaultCreated",
+      "discriminator": [
+        117,
+        25,
+        120,
+        254,
+        75,
+        236,
+        78,
+        115
+      ]
+    },
+    {
+      "name": "VaultFrozen",
+      "discriminator": [
+        13,
+        199,
+        172,
+        111,
+        88,
+        10,
+        151,
+        247
+      ]
+    },
+    {
+      "name": "VaultUnfrozen",
+      "discriminator": [
+        128,
+        194,
+        79,
+        155,
+        85,
+        31,
+        226,
+        170
+      ]
+    },
+    {
+      "name": "WatchtowerAuthorized",
+      "discriminator": [
+        245,
+        74,
+        241,
+        108,
+        160,
+        207,
+        184,
+        240
+      ]
+    },
+    {
+      "name": "WatchtowerRevoked",
+      "discriminator": [
+        4,
+        16,
+        146,
+        74,
+        87,
+        144,
+        112,
+        222
+      ]
+    },
+    {
+      "name": "WithdrawalApproved",
+      "discriminator": [
+        118,
+        139,
+        166,
+        230,
+        81,
+        241,
+        215,
+        154
+      ]
+    },
+    {
+      "name": "WithdrawalCanceled",
+      "discriminator": [
+        233,
+        225,
+        55,
+        173,
+        87,
+        131,
+        140,
+        42
+      ]
+    },
+    {
+      "name": "WithdrawalExecuted",
+      "discriminator": [
+        37,
+        78,
+        199,
+        192,
+        51,
+        68,
+        173,
+        162
+      ]
+    },
+    {
+      "name": "WithdrawalRequested",
+      "discriminator": [
+        75,
+        207,
+        21,
+        12,
+        160,
+        102,
+        150,
+        55
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Signer is not authorized for this action"
+    },
+    {
+      "code": 6001,
+      "name": "GuardianIsOwner",
+      "msg": "Guardian must be a different key from the owner"
+    },
+    {
+      "code": 6002,
+      "name": "VaultFrozen",
+      "msg": "Vault is frozen"
+    },
+    {
+      "code": 6003,
+      "name": "VaultNotFrozen",
+      "msg": "Vault is not frozen"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidDelay",
+      "msg": "Delay is outside the allowed range"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidSafeAddress",
+      "msg": "Safe address must be set"
+    },
+    {
+      "code": 6006,
+      "name": "TooManyTrustedAddresses",
+      "msg": "Too many trusted addresses"
+    },
+    {
+      "code": 6007,
+      "name": "DuplicateTrustedAddress",
+      "msg": "Trusted address is already registered"
+    },
+    {
+      "code": 6008,
+      "name": "TrustedAddressNotFound",
+      "msg": "Trusted address is not registered"
+    },
+    {
+      "code": 6009,
+      "name": "PolicyRelaxation",
+      "msg": "This change relaxes the policy and requires both owner and guardian"
+    },
+    {
+      "code": 6010,
+      "name": "NoPolicyChange",
+      "msg": "The update does not change anything"
+    },
+    {
+      "code": 6011,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6012,
+      "name": "UntrustedDestination",
+      "msg": "Destination is not a trusted address"
+    },
+    {
+      "code": 6013,
+      "name": "MintMismatch",
+      "msg": "Destination token account has the wrong mint"
+    },
+    {
+      "code": 6014,
+      "name": "SpendingLimitExceeded",
+      "msg": "Withdrawal exceeds the instant spending limit"
+    },
+    {
+      "code": 6015,
+      "name": "InsufficientAvailableBalance",
+      "msg": "Amount exceeds the vault's uncommitted balance"
+    },
+    {
+      "code": 6016,
+      "name": "RequestNotPending",
+      "msg": "Withdrawal request is not pending"
+    },
+    {
+      "code": 6017,
+      "name": "RequestStale",
+      "msg": "Withdrawal request was invalidated by a policy change or freeze"
+    },
+    {
+      "code": 6018,
+      "name": "TimelockActive",
+      "msg": "Withdrawal timelock has not elapsed"
+    },
+    {
+      "code": 6019,
+      "name": "ApprovalRequired",
+      "msg": "Strict mode requires guardian approval of this request"
+    },
+    {
+      "code": 6020,
+      "name": "ApprovalNotRequired",
+      "msg": "Approval is only used in strict mode"
+    },
+    {
+      "code": 6021,
+      "name": "DestinationMismatch",
+      "msg": "Destination does not match the request"
+    },
+    {
+      "code": 6022,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "CreateVaultArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "policy",
+            "type": {
+              "defined": {
+                "name": "Policy"
+              }
+            }
+          },
+          {
+            "name": "trusted",
+            "type": {
+              "vec": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Deposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GuardianRotated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_guardian",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_guardian",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Policy",
+      "docs": [
+        "The withdrawal policy of a vault."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "safe_address",
+            "docs": [
+              "Wallet that owns the token account rescued funds go to. Only the guardian can rescue, and only here."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "daily_limit",
+            "docs": [
+              "Max cumulative amount (base units) of instant trusted withdrawals per spending window."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "delay_seconds",
+            "docs": [
+              "Minimum time between `request_withdrawal` and `execute_withdrawal`."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "mode",
+            "type": {
+              "defined": {
+                "name": "SecurityMode"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PolicyUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "old",
+            "type": {
+              "defined": {
+                "name": "Policy"
+              }
+            }
+          },
+          {
+            "name": "new",
+            "type": {
+              "defined": {
+                "name": "Policy"
+              }
+            }
+          },
+          {
+            "name": "updated_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "policy_version",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Pending"
+          },
+          {
+            "name": "Approved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rescued",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SecurityMode",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Standard"
+          },
+          {
+            "name": "Strict"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SpendingWindow",
+      "docs": [
+        "Fixed spending window for cumulative instant-withdrawal limits."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "spent",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrustedAddressAdded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrustedAddressRemoved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "removed_by",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TrustedWithdrawal",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "window_spent",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "docs": [
+        "A protected vault for a single mint. Seeds: `[VAULT_SEED, owner, mint]`.",
+        "",
+        "Scalability: every vault is an independent account with no shared global state,",
+        "so the Solana runtime can process instructions on different vaults in parallel."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "guardian",
+            "type": "pubkey"
+          },
+          {
+            "name": "watchtower",
+            "docs": [
+              "Optional restricted key that may only freeze and cancel (opt-in by owner + guardian)."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_account",
+            "docs": [
+              "PDA token account holding the funds; its authority is this vault PDA."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "policy",
+            "type": {
+              "defined": {
+                "name": "Policy"
+              }
+            }
+          },
+          {
+            "name": "trusted",
+            "docs": [
+              "Wallets (token-account authorities) eligible for instant withdrawals."
+            ],
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "VaultStatus"
+              }
+            }
+          },
+          {
+            "name": "policy_version",
+            "docs": [
+              "Bumped by every freeze, unfreeze, and security-relevant change. Pending",
+              "requests carry the version they were created under; a mismatch kills them."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "window",
+            "type": {
+              "defined": {
+                "name": "SpendingWindow"
+              }
+            }
+          },
+          {
+            "name": "outstanding",
+            "docs": [
+              "Sum of amounts in live (current-version) pending requests. Prevents",
+              "requesting more than the vault holds across concurrent requests."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "next_request_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "token_account_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "guardian",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "policy",
+            "type": {
+              "defined": {
+                "name": "Policy"
+              }
+            }
+          },
+          {
+            "name": "trusted",
+            "type": {
+              "vec": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultFrozen",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "frozen_by",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Frozen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultUnfrozen",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "watchtower_revoked",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WatchtowerAuthorized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "watchtower",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WatchtowerRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "watchtower",
+            "type": "pubkey"
+          },
+          {
+            "name": "revoked_by",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalApproved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "request",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalCanceled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "canceled_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "was_stale",
+            "docs": [
+              "True if the request was already dead (cleanup of a stale request)."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalRequest",
+      "docs": [
+        "A delayed withdrawal. Every field is fixed at creation — nothing can redirect it.",
+        "The account is closed when executed or canceled, so it can't be replayed;",
+        "the per-vault nonce means its PDA address is never reused either."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "docs": [
+              "Destination token account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "policy_version",
+            "docs": [
+              "The vault's policy version at creation. If the vault's version moves",
+              "(freeze, policy change), this request is dead forever."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "requested_at",
+            "type": "i64"
+          },
+          {
+            "name": "executable_at",
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "RequestStatus"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalRequested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "request",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination_owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination_trusted",
+            "type": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "executable_at",
+            "type": "i64"
+          },
+          {
+            "name": "policy_version",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "MAX_DELAY_SECONDS",
+      "docs": [
+        "Ceiling for the withdrawal timelock, so a typo cannot lock funds for years."
+      ],
+      "type": "i64",
+      "value": "2592000"
+    },
+    {
+      "name": "MAX_TRUSTED_ADDRESSES",
+      "docs": [
+        "Maximum number of trusted (whitelisted) destinations per vault.",
+        "Bounded so vault account size is fixed and every instruction is O(1) in compute."
+      ],
+      "type": "u32",
+      "value": "10"
+    },
+    {
+      "name": "MIN_DELAY_SECONDS",
+      "docs": [
+        "Floor for the withdrawal timelock. Enforced on-chain; nothing off-chain can shorten it."
+      ],
+      "type": "i64",
+      "value": "3600"
+    },
+    {
+      "name": "REQUEST_SEED",
+      "docs": [
+        "PDA seed for a withdrawal request: `[REQUEST_SEED, vault, nonce_le_bytes]`."
+      ],
+      "type": "bytes",
+      "value": "[114, 101, 113, 117, 101, 115, 116]"
+    },
+    {
+      "name": "SPENDING_WINDOW_SECONDS",
+      "docs": [
+        "Length of the cumulative spending window for instant (trusted) withdrawals."
+      ],
+      "type": "i64",
+      "value": "86400"
+    },
+    {
+      "name": "VAULT_SEED",
+      "docs": [
+        "PDA seed for a vault: `[VAULT_SEED, owner, mint]`."
+      ],
+      "type": "bytes",
+      "value": "[118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "VAULT_TOKENS_SEED",
+      "docs": [
+        "PDA seed for the vault's token account: `[VAULT_TOKENS_SEED, vault]`."
+      ],
+      "type": "bytes",
+      "value": "[118, 97, 117, 108, 116, 95, 116, 111, 107, 101, 110, 115]"
+    }
+  ]
+}

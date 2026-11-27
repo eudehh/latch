@@ -1,0 +1,9 @@
+{
+  "name": "veto",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "sdk:test": "pnpm --filter @veto/sdk test",
+    "sdk:check": "pnpm --filter @veto/sdk check"
+  }
+}
