@@ -61,12 +61,12 @@ describe("rules", () => {
     expect(f?.reason).toContain("2 vaults");
   });
 
-  it("defense-tampering fires when the owner key revokes the watchtower", () => {
+  it("defense-tampering: a guardian revocation is legitimate, anyone else trips the wire", () => {
     const base = { signature: "s", slot: 1, index: 0, blockTime: null, observedAt: T0 };
-    const byOwner: DomainEvent = { ...base, kind: "watchtowerRevoked", vault: "VaultA", watchtower: "W", revokedBy: "OwnerA" };
-    const byGuardian: DomainEvent = { ...byOwner, revokedBy: "GuardianA" };
-    expect(defenseTampering.evaluate(byOwner, ctx())?.severity).toBe("high");
+    const byGuardian: DomainEvent = { ...base, kind: "watchtowerRevoked", vault: "VaultA", watchtower: "W", revokedBy: "GuardianA" };
+    const byOwner: DomainEvent = { ...byGuardian, revokedBy: "OwnerA" };
     expect(defenseTampering.evaluate(byGuardian, ctx())).toBeNull();
+    expect(defenseTampering.evaluate(byOwner, ctx())?.severity).toBe("critical");
   });
 
   it("trusted-drain fires near the daily limit", () => {

@@ -155,3 +155,26 @@ describe("attack, then response", () => {
     }
   });
 });
+
+describe("owner-key hardening", () => {
+  it("only the guardian can revoke the watchtower", async () => {
+    const f = await vaultFixture(w, { deposit: 0n });
+    const watchtower = Keypair.generate().publicKey;
+    await w.veto.authorizeWatchtower(f.vault, f.owner, f.guardian, watchtower);
+
+    const asOwner = await w.veto.ix.revokeWatchtower(f.vault, f.owner.publicKey);
+    await expectVetoError(w.veto.send([asOwner], [f.owner]), "Unauthorized");
+
+    const asGuardian = await w.veto.ix.revokeWatchtower(f.vault, f.guardian.publicKey);
+    await w.veto.send([asGuardian], [f.guardian]);
+    expect((await w.veto.accounts.fetchVault(f.vault.address))!.watchtower).toBeNull();
+  });
+
+  it("rejects the owner's own address as a trusted destination", async () => {
+    const f = await vaultFixture(w, { deposit: 0n });
+    await expectVetoError(
+      w.veto.addTrustedAddress(f.vault, f.owner, f.guardian, f.owner.publicKey),
+      "OwnerCannotBeTrusted",
+    );
+  });
+});

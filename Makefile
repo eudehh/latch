@@ -15,7 +15,7 @@ test: build
 unit:
 	cargo test -p veto --lib
 
-lint:
+lint: build
 	cargo fmt --check
 	cargo clippy -p veto --all-targets -- -D warnings
 

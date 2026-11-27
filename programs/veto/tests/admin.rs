@@ -214,7 +214,41 @@ fn create_vault_rejects_guardian_equal_to_owner() {
 }
 
 #[test]
-fn owner_can_revoke_watchtower_alone() {
+fn stolen_owner_key_cannot_disable_the_watchtower() {
+    // Attack: switch off auto-freeze first, then request a withdrawal.
+    let mut env = Env::new();
+    let f = setup(&mut env, SecurityMode::Standard, 1_000 * ONE);
+    let (mint, owner) = (env.mint, f.owner.pubkey());
+    let wt = env.funded_keypair();
+    env.send(
+        &[ix::authorize_watchtower(&f, wt.pubkey())],
+        &[&f.owner, &f.guardian],
+    )
+    .unwrap();
+
+    assert_err(
+        env.send(&[ix::revoke_watchtower(&f, &owner)], &[&f.owner]),
+        "Unauthorized",
+    );
+    assert_eq!(env.vault(&f.vault).watchtower, Some(wt.pubkey()));
+
+    // ...so the watchtower can still stop the drain.
+    let req = request_pda(&f.vault, 0);
+    env.send(
+        &[ix::request(&f, &owner, req, f.attacker_tokens, 1_000 * ONE)],
+        &[&f.owner],
+    )
+    .unwrap();
+    env.send(&[ix::freeze(&f, &wt.pubkey())], &[&wt]).unwrap();
+    env.warp(DELAY);
+    assert_err(
+        env.send(&[ix::execute(&f, mint, req, f.attacker_tokens)], &[]),
+        "VaultFrozen",
+    );
+}
+
+#[test]
+fn guardian_can_revoke_the_watchtower() {
     let mut env = Env::new();
     let f = setup(&mut env, SecurityMode::Standard, 0);
     let wt = env.funded_keypair();
@@ -223,13 +257,64 @@ fn owner_can_revoke_watchtower_alone() {
         &[&f.owner, &f.guardian],
     )
     .unwrap();
-    env.send(&[ix::revoke_watchtower(&f, &f.owner.pubkey())], &[&f.owner])
-        .unwrap();
+    env.send(
+        &[ix::revoke_watchtower(&f, &f.guardian.pubkey())],
+        &[&f.guardian],
+    )
+    .unwrap();
     assert_eq!(env.vault(&f.vault).watchtower, None);
     assert_err(
         env.send(&[ix::freeze(&f, &wt.pubkey())], &[&wt]),
         "Unauthorized",
     );
+}
+
+#[test]
+fn owner_address_cannot_be_trusted_even_with_both_signatures() {
+    // Attack setup: with the owner address trusted, a stolen owner key could
+    // drain the daily limit to itself every day.
+    let mut env = Env::new();
+    let f = setup(&mut env, SecurityMode::Standard, 1_000 * ONE);
+    let (owner, guardian) = (f.owner.pubkey(), f.guardian.pubkey());
+    assert_err(
+        env.send(
+            &[ix::add_trusted(&f, &owner, &guardian, owner)],
+            &[&f.owner, &f.guardian],
+        ),
+        "OwnerCannotBeTrusted",
+    );
+    assert!(!env.vault(&f.vault).is_trusted(&owner));
+}
+
+#[test]
+fn owner_address_cannot_be_trusted_at_creation() {
+    let mut env = Env::new();
+    let owner = env.funded_keypair();
+    let guardian = env.funded_keypair();
+    let mint = env.mint;
+    let vault = vault_pda(&owner.pubkey(), &mint);
+    let owner_key = owner.pubkey();
+    let f = Fixture {
+        vault,
+        vault_tokens: vault_tokens_pda(&vault),
+        owner_tokens: Default::default(),
+        safe_wallet: Default::default(),
+        safe_tokens: Default::default(),
+        trusted_wallet: Default::default(),
+        trusted_tokens: Default::default(),
+        attacker_tokens: Default::default(),
+        owner,
+        guardian,
+    };
+    let p = policy(
+        solana_keypair::Keypair::new().pubkey(),
+        SecurityMode::Strict,
+    );
+    let res = env.send(
+        &[ix::create_vault(&f, mint, p, vec![owner_key])],
+        &[&f.owner, &f.guardian],
+    );
+    assert_err(res, "OwnerCannotBeTrusted");
 }
 
 #[test]

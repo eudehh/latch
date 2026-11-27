@@ -8,8 +8,8 @@
 
 | Component | State |
 |---|---|
-| `programs/veto`: Anchor program | ✅ implemented, 54 tests passing |
-| `sdk/`: TypeScript SDK | ✅ implemented, 14 tests (9 e2e on a local validator) |
+| `programs/veto`: Anchor program | ✅ implemented, 58 tests passing |
+| `sdk/`: TypeScript SDK | ✅ implemented, 16 tests (11 e2e on a local validator) |
 | `services/watchtower/`: event monitoring + auto-freeze | ✅ implemented, 39 tests (4 e2e on a local validator) |
 | `apps/guardian`, `apps/demo` | ⏳ planned |
 
@@ -19,8 +19,8 @@ Funds live in a **vault**: an SPL token account whose authority is a PDA of the 
 
 | Role | Can | Can never |
 |---|---|---|
-| **Owner** (any wallet) | Withdraw instantly to whitelisted wallets within the cumulative limit; request other withdrawals; freeze; cancel; tighten policy; remove trusted addresses | Bypass policy, whitelist new addresses, relax limits, or replace the guardian alone |
-| **Guardian** (second device) | Approve (strict mode), cancel, freeze, unfreeze, rescue to the safe address, tighten policy | Send funds anywhere except the pre-registered safe address |
+| **Owner** (any wallet) | Withdraw instantly to whitelisted wallets within the cumulative limit; request other withdrawals; freeze; cancel; tighten policy; remove trusted addresses | Bypass policy, whitelist new addresses (and never its own address), relax limits, replace the guardian, or disable the watchtower |
+| **Guardian** (second device) | Approve (strict mode), cancel, freeze, unfreeze, rescue to the safe address, tighten policy, revoke the watchtower | Send funds anywhere except the pre-registered safe address |
 | **Watchtower** (opt-in, revocable) | Freeze, cancel | Withdraw, approve, unfreeze, rescue, change policy |
 
 **Rule of thumb:** weakening protection needs owner + guardian; strengthening it needs either one alone.
@@ -120,7 +120,7 @@ RPC backfill (gaps) ──┘                                                   
 | `large-amount` | request ≥20% / 50% / 90% of the vault | medium / high / critical |
 | `request-burst` | ≥3 requests on one vault in 10 min | high |
 | `cross-vault` | requests on ≥2 vaults of one guardian in 10 min | critical (freezes all of them) |
-| `defense-tampering` | the owner key revokes the watchtower | high |
+| `defense-tampering` | the watchtower is revoked by anyone other than the guardian (tripwire: the program forbids it) | critical |
 | `trusted-drain` | trusted withdrawals reach ≥90% of the daily limit | medium |
 
 The score is the sum of severity weights (1/3/6/10): ≥3 alerts, ≥10 freezes. So an untrusted request for 50% or more of the vault freezes, while a small untrusted payment only alerts.
@@ -147,6 +147,8 @@ No keypair, wallet, `.env` file or API token is ever committed. `.gitignore` exc
 
 - Protection applies only to assets **in the vault**. Executed withdrawals can't be reversed.
 - Trusted recipients, a compromised guardian key, the mint's freeze authority, and the program upgrade authority are separate trust assumptions.
+- **Owner-key hardening:** a stolen owner key can't disable the watchtower (revocation is guardian-only) and can't route instant withdrawals to itself (the owner's address can never be trusted). It *can* still send up to the daily limit to existing trusted addresses, so only trust wallets that **don't share the owner's seed phrase**. The program can't detect sibling wallets of the same seed.
+- **Guardian independence:** if the owner and guardian keys are both compromised (for example the same seed or the same device), Veto can't protect the funds. A compromised guardian alone can't steal, because rescue only goes to the safe address and changing it needs both keys.
 - **Guardian loss:** there is deliberately no unilateral owner bypass. A recovery mechanism still has to be specified.
 - In standard mode, if monitoring fails, a malicious request can execute after the timelock. Use strict mode for high-value vaults.
 

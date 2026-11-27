@@ -84,12 +84,17 @@ export function crossVault(cfg: RuleConfig): Rule {
   };
 }
 
-/** The owner key removed the watchtower: an attacker disabling defenses first. Alert only (we just lost freeze rights). */
+/**
+ * Tripwire: the program only lets the GUARDIAN revoke the watchtower (a stolen
+ * owner key must not switch off auto-freeze). A revocation by anyone else means
+ * the program no longer behaves as audited (e.g. an upgrade): alert at the
+ * highest level. Alert only, since we just lost freeze rights.
+ */
 export const defenseTampering: Rule = {
   id: "defense-tampering",
   evaluate(e, { vault }) {
-    if (e.kind !== "watchtowerRevoked" || e.revokedBy !== vault.owner) return null;
-    return finding(this.id, "high", "owner key revoked the watchtower");
+    if (e.kind !== "watchtowerRevoked" || e.revokedBy === vault.guardian) return null;
+    return finding(this.id, "critical", `watchtower revoked by ${e.revokedBy}, which is not the guardian`);
   },
 };
 

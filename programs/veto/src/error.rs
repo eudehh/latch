@@ -57,4 +57,8 @@ pub enum VetoError {
     // --- Arithmetic ---
     #[msg("Arithmetic overflow")]
     Overflow,
+
+    // Appended (never inserted) so existing error codes keep their numbers.
+    #[msg("The owner's own address cannot be a trusted destination")]
+    OwnerCannotBeTrusted,
 }

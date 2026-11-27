@@ -177,10 +177,11 @@ export class VetoInstructions {
       .instruction();
   }
 
-  revokeWatchtower(v: VaultRef, authority: PublicKey) {
+  /** Guardian only: a stolen owner key must not be able to switch off auto-freeze. */
+  revokeWatchtower(v: VaultRef, guardian: PublicKey) {
     return this.program.methods
       .revokeWatchtower()
-      .accountsStrict({ authority, vault: v.address })
+      .accountsStrict({ guardian, vault: v.address })
       .instruction();
   }
 

@@ -54,7 +54,7 @@ impl<'info> CreateVault<'info> {
             VetoError::GuardianIsOwner
         );
         args.policy.validate()?;
-        Vault::validate_trusted_list(&args.trusted)?;
+        Vault::validate_trusted_list(&args.trusted, &self.owner.key())?;
 
         self.vault.set_inner(Vault {
             owner: self.owner.key(),

@@ -568,8 +568,11 @@
       ],
       "accounts": [
         {
-          "name": "authority",
-          "signer": true
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
         },
         {
           "name": "vault",
@@ -1131,6 +1134,11 @@
       "code": 6022,
       "name": "Overflow",
       "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6023,
+      "name": "OwnerCannotBeTrusted",
+      "msg": "The owner's own address cannot be a trusted destination"
     }
   ],
   "types": [

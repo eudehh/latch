@@ -465,7 +465,7 @@ pub mod ix {
         build(
             veto::instruction::RevokeWatchtower {},
             veto::accounts::RevokeWatchtower {
-                authority: *signer,
+                guardian: *signer,
                 vault: f.vault,
             },
         )

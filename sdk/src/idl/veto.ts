@@ -574,8 +574,11 @@ export type Veto = {
       ],
       "accounts": [
         {
-          "name": "authority",
-          "signer": true
+          "name": "guardian",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
         },
         {
           "name": "vault",
@@ -1137,6 +1140,11 @@ export type Veto = {
       "code": 6022,
       "name": "overflow",
       "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6023,
+      "name": "ownerCannotBeTrusted",
+      "msg": "The owner's own address cannot be a trusted destination"
     }
   ],
   "types": [

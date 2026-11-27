@@ -118,6 +118,9 @@ impl Vault {
     }
 
     pub fn add_trusted(&mut self, wallet: Pubkey) -> Result<()> {
+        // A stolen owner key controls the owner address, so trusting it would let
+        // the attacker drain the daily limit to themselves.
+        require_keys_neq!(wallet, self.owner, VetoError::OwnerCannotBeTrusted);
         require!(
             !self.is_trusted(&wallet),
             VetoError::DuplicateTrustedAddress
@@ -140,7 +143,8 @@ impl Vault {
         self.invalidate_pending_requests()
     }
 
-    pub fn validate_trusted_list(list: &[Pubkey]) -> Result<()> {
+    pub fn validate_trusted_list(list: &[Pubkey], owner: &Pubkey) -> Result<()> {
+        require!(!list.contains(owner), VetoError::OwnerCannotBeTrusted);
         require!(
             list.len() <= MAX_TRUSTED_ADDRESSES as usize,
             VetoError::TooManyTrustedAddresses
@@ -293,10 +297,25 @@ mod tests {
         let list: Vec<Pubkey> = (0..=MAX_TRUSTED_ADDRESSES)
             .map(|_| Pubkey::new_unique())
             .collect();
-        assert!(Vault::validate_trusted_list(&list).is_err());
-        assert!(Vault::validate_trusted_list(&list[..MAX_TRUSTED_ADDRESSES as usize]).is_ok());
+        let owner = Pubkey::new_unique();
+        assert!(Vault::validate_trusted_list(&list, &owner).is_err());
+        assert!(
+            Vault::validate_trusted_list(&list[..MAX_TRUSTED_ADDRESSES as usize], &owner).is_ok()
+        );
         let dup = vec![list[0], list[0]];
-        assert!(Vault::validate_trusted_list(&dup).is_err());
+        assert!(Vault::validate_trusted_list(&dup, &owner).is_err());
+    }
+
+    #[test]
+    fn owner_can_never_be_trusted() {
+        let mut v = vault();
+        let owner = v.owner;
+        assert!(Vault::validate_trusted_list(&[owner], &owner).is_err());
+        assert!(v.add_trusted(owner).is_err());
+        assert_eq!(
+            v.policy_version, 0,
+            "rejected change must not bump the version"
+        );
     }
 
     #[test]
