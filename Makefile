@@ -3,7 +3,7 @@
 ARCH ?= v0
 export NODE_OPTIONS := --max-old-space-size=4096
 
-.PHONY: build test unit lint fmt check secrets setup sdk sdk-install
+.PHONY: build test unit lint fmt check secrets setup sdk sdk-install watchtower watchtower-unit
 
 build:
 	anchor build --arch $(ARCH)
@@ -22,7 +22,7 @@ lint:
 fmt:
 	cargo fmt
 
-check: secrets lint test sdk
+check: secrets lint test sdk watchtower
 
 secrets:
 	scripts/check-secrets.sh --all
@@ -38,3 +38,10 @@ sdk-install:
 # SDK typecheck + unit + e2e (boots a throwaway local validator with the built program).
 sdk: build
 	pnpm --filter @veto/sdk check
+
+# Watchtower typecheck + unit + e2e (real validator: live stream, backfill, freeze).
+watchtower: build
+	pnpm --filter @veto/watchtower check
+
+watchtower-unit:
+	pnpm --filter @veto/watchtower test:unit

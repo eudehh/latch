@@ -10,7 +10,7 @@
 |---|---|
 | `programs/veto`: Anchor program | ✅ implemented, 54 tests passing |
 | `sdk/`: TypeScript SDK | ✅ implemented, 14 tests (9 e2e on a local validator) |
-| `services/watchtower/`: event monitoring + auto-freeze | ⏳ planned |
+| `services/watchtower/`: event monitoring + auto-freeze | ✅ implemented, 39 tests (4 e2e on a local validator) |
 | `apps/guardian`, `apps/demo` | ⏳ planned |
 
 ## How it works
@@ -75,6 +75,7 @@ make unit     # domain unit tests only (no build needed)
 make lint     # fmt --check + clippy -D warnings
 make secrets  # scan the repo for keypairs / tokens
 make sdk      # SDK typecheck + unit + e2e against a throwaway local validator
+make watchtower  # Watchtower typecheck + unit + live-chain e2e
 ```
 
 > ⚠️ Always build with `--arch v0` (the Makefile does). Anchor 1.2 defaults to SBPF v3, which is **not active on devnet or mainnet** yet. A v3 binary can't be deployed.
@@ -103,9 +104,44 @@ await veto.deposit(vault, ownerWallet, sourceTokenAccount, 1_000_000_000n);
 
 Layers: `VetoInstructions` (pure builders that return `TransactionInstruction`s and need no wallet), `VetoAccounts` (reads, using server-side `memcmp` filters), `parseEvents` / `parseVetoError` (typed events and errors, shared with the Watchtower), and `Veto` (a thin facade that builds, signs, sends and confirms). Amounts are always `bigint`.
 
+## Watchtower
+
+`services/watchtower` watches the program's events and decides, with deterministic rules, whether to alert the guardian or freeze the vault. It can only freeze if the vault opted in by authorizing its restricted key, which can only freeze and cancel.
+
+```
+RPC websocket (live) ─┐
+                      ├─> dedupe ─> per-vault serial queue ─> vault snapshot ─> rules ─> score ─> freeze / alert
+RPC backfill (gaps) ──┘                                                              └─> checkpoint (backfill only)
+```
+
+| Rule | Fires on | Severity |
+|---|---|---|
+| `untrusted-destination` | request to a non-whitelisted wallet | high |
+| `large-amount` | request ≥20% / 50% / 90% of the vault | medium / high / critical |
+| `request-burst` | ≥3 requests on one vault in 10 min | high |
+| `cross-vault` | requests on ≥2 vaults of one guardian in 10 min | critical (freezes all of them) |
+| `defense-tampering` | the owner key revokes the watchtower | high |
+| `trusted-drain` | trusted withdrawals reach ≥90% of the daily limit | medium |
+
+The score is the sum of severity weights (1/3/6/10): ≥3 alerts, ≥10 freezes. So an untrusted request for 50% or more of the vault freezes, while a small untrusted payment only alerts.
+
+**Architecture** (hexagonal): `domain/` (events, pure rules, engine, no I/O) · `ports/` (interfaces) · `application/` (pipeline) · `adapters/` (Solana RPC, memory stores, webhook, HTTP) · `main.ts` (composition root).
+
+**Correctness and scale**
+- Ordered backfill advances the checkpoint, never the live stream, so gaps and crashes can't skip events. Dedupe makes the live/backfill overlap harmless.
+- Each vault's events are processed in order, different vaults in parallel, with a concurrency cap and a bounded queue (backpressure).
+- Horizontal scaling: `VETO_SHARD=i/n`, sharded by **guardian**, so the cross-vault rule sees all of one guardian's vaults on one instance.
+- Rules use chain time and the service checks a request is still open before freezing, so replaying history never causes a wrongful freeze.
+- `GET /healthz`, `GET /metrics` (counters plus detection-to-freeze p50/p95). Measured **~0.5 s** on a local validator.
+
+```bash
+cp services/watchtower/.env.example .env   # placeholders; .env is gitignored
+pnpm --filter @veto/watchtower start
+```
+
 ## Secrets policy
 
-No keypair, wallet, `.env` file or API token is ever committed. `.gitignore` excludes them, and `.githooks/pre-commit` (`scripts/check-secrets.sh`) blocks any commit that contains key-shaped files or content, even if they're force-added. Program and deploy keypairs live in the gitignored `target/deploy/` or outside the repo; back them up offline.
+No keypair, wallet, `.env` file or API token is ever committed. `.gitignore` excludes them, and `.githooks/pre-commit` (`scripts/check-secrets.sh`) blocks any commit that contains key-shaped files or content, even if they're force-added. Program and deploy keypairs live in the gitignored `target/deploy/` or outside the repo; back them up offline. The Watchtower refuses to start if its keypair is inside a git working tree or readable by other users, and it never logs RPC or webhook URLs.
 
 ## Trust assumptions and out of scope
 

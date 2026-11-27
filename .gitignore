@@ -19,3 +19,6 @@ wallet*.json
 
 # SDK build output
 sdk/dist
+
+# Watchtower runtime data (checkpoints only; public signatures)
+.watchtower-data/
