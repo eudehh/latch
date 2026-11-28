@@ -6,6 +6,7 @@
   "scripts": {
     "attack": "tsx attack.ts",
     "smoke": "tsx smoke.ts",
+    "seed": "tsx seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test scenario.test.ts",
     "check": "pnpm typecheck && pnpm test"
