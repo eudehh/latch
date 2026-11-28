@@ -7,7 +7,7 @@ import { createMint, getAccount, getAssociatedTokenAddressSync, getOrCreateAssoc
 import { Veto, findRequestPda, keypairSigner } from "@veto/sdk";
 import { chromium, type BrowserContext, type Page } from "playwright-core";
 
-const usage = "pnpm --filter @veto/demo e2e [--app http://localhost:3217] [--rpc http://127.0.0.1:8899] [--keys <dir>] [--shots <dir>] [--headed]";
+const usage = "pnpm --filter @veto/demo e2e [--app http://localhost:3217] [--rpc http://127.0.0.1:8899] [--keys <dir>] [--shots <dir>] [--headed] [--deposit 500] [--delayed 100] [--timelock \"1 hour\"]";
 const DECIMALS = 6;
 const UNIT = 10n ** BigInt(DECIMALS);
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -19,11 +19,17 @@ const { values } = parseArgs({
     keys: { type: "string", default: join(homedir(), ".config", "latch-demo") },
     shots: { type: "string", default: "e2e-shots" },
     headed: { type: "boolean", default: false },
+    deposit: { type: "string", default: "500" },
+    delayed: { type: "string", default: "100" },
+    timelock: { type: "string", default: "1 hour" },
     help: { type: "boolean", short: "h" },
   },
 });
 
 const connection = new Connection(values.rpc, "confirmed");
+const INSTANT = 50n;
+const DEPOSIT = BigInt(values.deposit);
+const DELAYED = BigInt(values.delayed);
 const localnet = ["localhost", "127.0.0.1"].includes(new URL(values.rpc).hostname);
 /** Devnet confirms slower and its public RPC throttles, so every wait gets more room there. */
 const WAIT_MS = localnet ? 30_000 : 90_000;
@@ -82,7 +88,7 @@ async function main(): Promise<void> {
       await snap(app, "wizard-guardian");
       await app.getByRole("button", { name: "Continue" }).click();
       await app.getByRole("radio", { name: "100" }).click();
-      await app.getByRole("radio", { name: "1 hour" }).click();
+      await app.getByRole("radio", { name: values.timelock }).click();
       await snap(app, "wizard-rules");
       await app.getByRole("button", { name: "Continue" }).click();
       await app.getByLabel("Safe address").fill(safe!.publicKey.toBase58());
@@ -105,27 +111,27 @@ async function main(): Promise<void> {
     const safeBefore = await tokenBalance(safe!.publicKey, mint);
     const vaultState = async () => (await veto.accounts.fetchVault(vault!.address))!;
 
-    await step("owner deposits 500", async () => {
+    await step(`owner deposits ${DEPOSIT}`, async () => {
       await app.getByRole("button", { name: "Deposit", exact: true }).click();
-      await app.getByLabel(/^Amount/).fill("500");
+      await app.getByLabel(/^Amount/).fill(String(DEPOSIT));
       await snap(app, "deposit");
       await app.getByRole("button", { name: "Deposit into vault" }).click();
-      await until(async () => (await vaultBalance()) === 500n * UNIT, "vault holds 500");
+      await until(async () => (await vaultBalance()) === DEPOSIT * UNIT, "vault holds the deposit");
       await snap(app, "deposited");
     });
 
     await step("instant withdrawal of 50 to the trusted savings wallet", async () => {
-      await withdraw(app, savings!.publicKey.toBase58(), "50", "Withdraw now");
-      await until(async () => (await tokenBalance(savings!.publicKey, mint)) - savingsBefore === 50n * UNIT, "savings received 50");
-      expect((await vaultBalance()) === 450n * UNIT, "vault holds 450");
+      await withdraw(app, savings!.publicKey.toBase58(), String(INSTANT), "Withdraw now");
+      await until(async () => (await tokenBalance(savings!.publicKey, mint)) - savingsBefore === INSTANT * UNIT, "savings received the instant amount");
+      expect((await vaultBalance()) === (DEPOSIT - INSTANT) * UNIT, "vault holds the rest");
     });
 
     await step("withdrawal above the remaining limit becomes a delayed request", async () => {
-      await withdraw(app, savings!.publicKey.toBase58(), "100", "Request withdrawal");
+      await withdraw(app, savings!.publicKey.toBase58(), String(DELAYED), "Request withdrawal");
       await until(async () => (await vaultState()).nextRequestNonce === 1n, "request opened on chain");
-      expect((await vaultBalance()) === 450n * UNIT, "nothing left the vault yet");
+      expect((await vaultBalance()) === (DEPOSIT - INSTANT) * UNIT, "nothing left the vault yet");
       await app.goto(`${values.app}/app/requests`);
-      await app.getByText(/100(\.00)? USDC-dev/).first().waitFor();
+      await app.getByText(`${DELAYED}.00 USDC-dev`).first().waitFor();
       await snap(app, "requests");
     });
 
@@ -140,11 +146,11 @@ async function main(): Promise<void> {
     });
 
     const attacker = Keypair.generate();
-    await step("stolen key: attacker requests 300, watchtower freezes the vault", async () => {
+    await step("stolen key: attacker requests the free balance, watchtower freezes the vault", async () => {
       const started = Date.now();
-      await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), 300n * UNIT).catch(async () => {
+      await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), (DEPOSIT - INSTANT - DELAYED) * UNIT).catch(async () => {
         await getOrCreateAssociatedTokenAccount(connection, owner, mint, attacker.publicKey);
-        await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), 300n * UNIT);
+        await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), (DEPOSIT - INSTANT - DELAYED) * UNIT);
       });
       await until(async () => (await vaultState()).status === "frozen", "vault frozen by the watchtower");
       console.log(`     frozen ${Date.now() - started} ms after the attack request`);
@@ -166,7 +172,7 @@ async function main(): Promise<void> {
       await guardianPage.getByRole("button", { name: "Rescue to safe address" }).click();
       await snap(guardianPage, "guardian-rescue");
       await guardianPage.getByRole("dialog").getByRole("button", { name: /^Rescue/ }).click();
-      await until(async () => (await tokenBalance(safe!.publicKey, mint)) - safeBefore === 450n * UNIT, "safe address received 450");
+      await until(async () => (await tokenBalance(safe!.publicKey, mint)) - safeBefore === (DEPOSIT - INSTANT) * UNIT, "safe address received everything left");
       expect((await vaultBalance()) === 0n, "vault is empty");
       expect((await tokenBalance(attacker.publicKey, mint)) === 0n, "attacker received nothing");
       await snap(guardianPage, "guardian-rescued");
@@ -176,6 +182,9 @@ async function main(): Promise<void> {
       await app.goto(`${values.app}/app/activity`);
       await app.getByText(/rescue/i).first().waitFor();
       await snap(app, "activity");
+      await app.goto(`${values.app}/app/developers`);
+      await app.getByText("Program ID").waitFor();
+      await snap(app, "developers");
     });
     console.log("ALL PASSED");
   } finally {
