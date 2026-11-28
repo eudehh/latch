@@ -11,7 +11,17 @@
 | `programs/veto`: Anchor program | ✅ implemented, 58 tests passing |
 | `sdk/`: TypeScript SDK | ✅ implemented, 16 tests (11 e2e on a local validator) |
 | `services/watchtower/`: event monitoring + auto-freeze | ✅ implemented, 39 tests (4 e2e on a local validator) |
-| `apps/guardian`, `apps/demo` | ⏳ planned |
+| `apps/web`: owner app (`/app`) and guardian app (`/guardian`) | ✅ implemented, 153 tests |
+| `scripts/demo`: attack replay for the demo | ✅ implemented, 8 tests |
+
+## Devnet deployment
+
+| | |
+|---|---|
+| Program ID | `CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1` (pending devnet deploy) |
+| Explorer | pending |
+| Demo token (USDC-dev, 6 decimals) | pending |
+| Live demo | pending |
 
 ## How it works
 
@@ -86,6 +96,29 @@ Integration tests run the real compiled program and the real SPL Token program i
 - `tests/emergency.rs`: the full attack → freeze → rescue story, unfreeze-doesn't-revive, watchtower restrictions and revocation, `freeze_all`
 - `tests/admin.rs`: stolen-key whitelist attempts, relax vs tighten, policy bounds, guardian rotation
 
+## Web app
+
+`apps/web` is the user-facing product, built on the SDK.
+
+- **Owner app (`/app`)**: create a vault, deposit, withdraw (the app shows whether a withdrawal is instant or delayed before you sign), track requests through their timelock, edit policies, freeze, and read the vault's on-chain activity.
+- **Guardian app (`/guardian`)**: open it on a second device. It holds a devnet demo key in that browser and shows every vault the key guards, with freeze, freeze all, cancel, approve, unfreeze, rescue and revoke-watchtower actions.
+- **Co-signing**: actions that weaken protection (creating a vault, relaxing a policy, trusting a new address) need both keys. The owner signs first and the app hands the partially signed transaction to the guardian through a link or QR code (`/guardian/sign`). The guardian sees a plain-language summary, with a warning on every relaxation, before signing. The page refuses durable-nonce transactions, so a co-sign link can't be replayed later.
+
+```bash
+pnpm install
+cp apps/web/.env.example apps/web/.env.local   # cluster, RPC, mint, watchtower key
+pnpm --filter @veto/web dev                    # http://localhost:5173
+pnpm --filter @veto/web check                  # typecheck + tests + build
+```
+
+## Attack demo
+
+`scripts/demo` plays an attacker who holds the owner's stolen seed phrase. It talks to the program directly, with no UI involved, and shows each attempt failing on-chain: an untrusted instant withdrawal, disabling the watchtower, then a delayed request that the watchtower freezes before it can execute. See [`scripts/demo/README.md`](scripts/demo/README.md).
+
+```bash
+pnpm --filter @veto/demo attack --owner /path/outside/repo/owner.json --rpc <url> --mint <mint>
+```
+
 ## SDK
 
 `@veto/sdk` is wallet-agnostic: anything with `{ publicKey, signTransaction }` can sign, including wallet-adapter wallets, Seed Vault, or a server keypair via `keypairSigner`.
@@ -153,6 +186,17 @@ No keypair, wallet, `.env` file or API token is ever committed. `.gitignore` exc
 - In standard mode, if monitoring fails, a malicious request can execute after the timelock. Use strict mode for high-value vaults.
 
 Inspired by [BTC Guard](https://devpost.com/software/btc-guard), adapted to Solana's programmable authorization instead of a mempool fee race.
+
+## Built during the hackathon
+
+All of this repository was written during the Dev3pack Global Hackathon (27–29 Nov 2026), as the commit history shows.
+
+| Date | Built |
+|---|---|
+| 27 Nov | Anchor program (vaults, policies, timelocked requests, freeze and rescue), LiteSVM test suite, TypeScript SDK, Watchtower service |
+| 28 Nov | Web app: owner app, guardian app, owner → guardian co-signing by link or QR, attack demo script, devnet deployment |
+
+Before the hackathon there was only the idea and the reference above.
 
 ## License
 
