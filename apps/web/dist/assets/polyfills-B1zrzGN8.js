@@ -1,1 +1,0 @@
-import{t as e}from"./buffer-vfiWGv4l.js";var t=e();globalThis.Buffer??=t.Buffer;

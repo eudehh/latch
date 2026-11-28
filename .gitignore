@@ -22,3 +22,8 @@ sdk/dist
 
 # Watchtower runtime data (checkpoints only; public signatures)
 .watchtower-data/
+
+# Local build output and package store
+apps/web/dist
+apps/web/.preview-tmp/
+.pnpm-store/
