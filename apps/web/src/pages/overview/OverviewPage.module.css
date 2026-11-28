@@ -1,0 +1,6 @@
+.page, .loading {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.loading { padding-block: var(--space-10); }

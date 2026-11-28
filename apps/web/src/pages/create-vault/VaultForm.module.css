@@ -1,0 +1,44 @@
+.form, .section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.form {
+  max-height: max(var(--space-16), calc(100dvh - var(--space-16) * 4));
+  overflow-y: auto;
+  padding: var(--space-1);
+  scrollbar-gutter: stable;
+}
+
+.section {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--divider);
+}
+
+.link {
+  justify-self: start;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  text-underline-offset: var(--space-1);
+}
+
+.check {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+
+.check input {
+  accent-color: var(--carbon);
+  margin-top: var(--space-1);
+}
+
+.hint, .error {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.error { color: var(--emergency-ink); }

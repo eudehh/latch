@@ -1,0 +1,17 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--space-3);
+}

@@ -1,0 +1,35 @@
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--divider);
+}
+
+.metric {
+  flex: 1 1 calc(var(--space-16) * 3);
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.metric dt, .hint, .link {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.balance, .value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.balance { font-size: var(--text-3xl); }
+
+.hint { line-height: var(--leading-body); }
+
+.link { color: var(--text-primary); }
