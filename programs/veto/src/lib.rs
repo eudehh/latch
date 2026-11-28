@@ -1,4 +1,4 @@
-//! Veto — self-custody with a freeze button.
+//! Latch (code name Veto) — self-custody with a freeze button.
 //!
 //! Funds live in a vault PDA. The owner's wallet signs, but the program enforces
 //! destination, spending and timing rules that an owner signature alone cannot bypass.

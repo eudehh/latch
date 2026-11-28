@@ -1,4 +1,6 @@
-# Veto — working guide for coding agents
+# Latch — working guide for coding agents
+
+> Latch was code-named **Veto**. Packages (`@veto/*`), the Anchor program (`programs/veto`), env vars (`VETO_*`) and storage keys keep that name on purpose; everything users see says Latch.
 
 > Identical in content to [`CLAUDE.md`](CLAUDE.md). Keep both in sync.
 

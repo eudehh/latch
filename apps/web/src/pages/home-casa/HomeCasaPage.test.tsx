@@ -13,7 +13,7 @@ function renderPage() {
 }
 
 describe("second public landing page", () => {
-  it("explains Veto and opens the app", async () => {
+  it("explains Latch and opens the app", async () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1, name: "Your seed leaked. Your funds didn't." })).toBeInTheDocument();
     const appLink = within(screen.getByRole("main")).getAllByRole("link", { name: "Open app" })[0];

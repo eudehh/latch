@@ -22,7 +22,7 @@ function units(whole: number, decimals: number): string {
 
 function sdkSnippet(input: SnippetInput): string {
   const mint = input.mint ?? "<MINT_ADDRESS>";
-  return `// pnpm add @veto/sdk @solana/web3.js
+  return `// pnpm add @veto/sdk @solana/web3.js   (packages keep the code name "veto")
 import { Connection, PublicKey, clusterApiUrl } from "@solana/web3.js";
 import { Veto, VETO_PROGRAM_ID } from "@veto/sdk";
 

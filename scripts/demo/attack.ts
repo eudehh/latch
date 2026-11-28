@@ -53,7 +53,7 @@ async function main(): Promise<void> {
   }
 
   const destination = getAssociatedTokenAddressSync(mint, attacker, true);
-  console.log(`VETO | Stolen owner seed | program=${VETO_PROGRAM_ID.toBase58()}`);
+  console.log(`LATCH | Stolen owner seed | program=${VETO_PROGRAM_ID.toBase58()}`);
   console.log(`owner=${owner.publicKey.toBase58()} | vault=${vault.address.toBase58()}`);
   console.log(`attacker=${attacker.toBase58()} | token account=${destination.toBase58()}`);
   console.log(`watchtower=${vault.watchtower?.toBase58() ?? "not authorized"} | mode=${vault.policy.mode}`);

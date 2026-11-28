@@ -18,11 +18,11 @@ Self-custody Solana users who keep meaningful value in their own wallets (Phanto
 
 ## Product Purpose
 
-VETO is a security control center for self-custody, not a wallet, trading platform, or DeFi dashboard. Users protect assets by depositing them into programmable vaults, configure withdrawal policies, manage several wallets, monitor suspicious activity, freeze vaults, and run restricted emergency recovery. Success: an attacker holding the owner's seed phrase cannot move vault funds anywhere the user did not allow, and the user understands their protection state at a glance.
+Latch is a security control center for self-custody, not a wallet, trading platform, or DeFi dashboard. Users protect assets by depositing them into programmable vaults, configure withdrawal policies, manage several wallets, monitor suspicious activity, freeze vaults, and run restricted emergency recovery. Success: an attacker holding the owner's seed phrase cannot move vault funds anywhere the user did not allow, and the user understands their protection state at a glance.
 
 ## Positioning
 
-Protection enforced on-chain by the Veto program: destination whitelist, cumulative limit, timelock, guardian approval, freeze and rescue-to-safe-address, which an owner signature alone cannot bypass. It is wallet-agnostic (users keep their wallet) and creates an intervention window instead of racing the attacker. A restricted Watchtower can auto-freeze but can never move funds.
+Protection enforced on-chain by the Latch program (`veto` in code): destination whitelist, cumulative limit, timelock, guardian approval, freeze and rescue-to-safe-address, which an owner signature alone cannot bypass. It is wallet-agnostic (users keep their wallet) and creates an intervention window instead of racing the attacker. A restricted Watchtower can auto-freeze but can never move funds.
 
 ## Operating Context
 
@@ -47,7 +47,7 @@ Rules the UI must keep:
 
 ## Brand Commitments
 
-- Name: **VETO**. Logo: organic contour mark + "Veto" wordmark (`~/Downloads/Veto Flow Logo and Organic Contours.png`), user choice 2026-11-27.
+- Name: **Latch** (renamed from the code name VETO on 2026-11-28; code identifiers keep `veto`). Original logo reference: organic contour mark (`~/Downloads/Veto Flow Logo and Organic Contours.png`), user choice 2026-11-27.
 - Voice: "Calm by design." "Your assets. Your rules. Your control." "Move only when you allow it." Tranquil, precise, confident. Never alarmist, never hype.
 - Binding visual references from the user: VETO homepage and dashboard mockups (`~/Downloads/VETO Self-Custody Wallet Homepage.png`, `~/Downloads/VETO Pastel Crypto Security Dashboard.png`). Pinned brief: pearlescent atmospheric light theme, liquid-glass panels, palette Pearl #F2E8E6 · Lavender #DDD4EC · Peach #F5DCC9 · Mist #C3B8CB · Frost #FAF8F6 · Carbon #24221F; functional Protected #568B73 · Pending #C39A50 · Emergency #BA565C (state only); Geist; black pill primary buttons. Light mode only. Avoid neon, dark mode, heavy gradients, excess shields, decorative charts, card-grid SaaS templates.
 

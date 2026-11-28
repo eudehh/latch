@@ -6,7 +6,7 @@ import styles from "./FinalCta.module.css";
 
 export function FinalCta() {
   return (
-    <LandingSection id="try-veto" tinted>
+    <LandingSection id="try-latch" tinted>
       <div className={styles.content}>
         <div><LogoMark className={styles.mark} /><h2>Your assets.<br />{" "}Your rules. Your control.</h2><p>Explore the prototype with devnet tokens.</p></div>
         <div className={styles.action}><LandingLink>Open app</LandingLink><span>Calm by design.</span></div>
