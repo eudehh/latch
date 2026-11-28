@@ -1,0 +1,1 @@
+.cta { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding-block: var(--space-6); text-align: center; }

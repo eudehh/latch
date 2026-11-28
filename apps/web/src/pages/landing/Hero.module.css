@@ -1,0 +1,10 @@
+.hero { position: relative; isolation: isolate; overflow: hidden; margin: var(--space-4); padding: clamp(10rem, 16vw, 14rem) var(--space-6) var(--space-16); border-radius: var(--l-hero-radius); background: var(--l-hero-sky); text-align: center; }
+.veil { position: absolute; inset: 0; z-index: 0; background: var(--l-hero-veil); pointer-events: none; }
+.content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.content h1 { font: var(--weight-regular) var(--l-display)/var(--l-display-leading) var(--l-serif); letter-spacing: var(--l-display-tracking); }
+.content em { color: var(--l-violet); font-style: normal; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-10); }
+.strip { margin-top: var(--space-5); font-size: var(--text-xs); color: var(--l-muted); }
+.scroll { display: grid; place-items: center; width: var(--space-10); height: var(--space-10); margin: var(--space-8) auto 0; border: 1px solid var(--l-line); border-radius: var(--l-pill); text-decoration: none; font-size: var(--text-lg); }
+@media (max-width: 720px) { .hero { margin: var(--space-2); padding-inline: var(--space-4); } .actions { margin-top: var(--space-8); gap: var(--space-2); } .actions a { padding-inline: var(--space-4); font-size: var(--text-sm); } .strip { max-width: 30ch; line-height: var(--leading-body); } }
+.lede { max-width: 36rem; margin-top: var(--space-6); font-size: var(--text-lg); line-height: 1.6; color: var(--l-muted); }

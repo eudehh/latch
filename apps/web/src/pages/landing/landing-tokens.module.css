@@ -1,0 +1,82 @@
+.theme {
+  --l-white: #fff;
+  --l-ink: #15151c;
+  --l-muted: #60607c;
+  --l-panel: #f6f5f3;
+  --l-hero: #eeece8;
+  --l-soft: #e9e7e4;
+  --l-violet: #6d20da;
+  --l-violet-hover: #5818b5;
+  --l-dark: #0c0c11;
+  --l-code: #18181f;
+  --l-inverse-muted: #b9b9c8;
+  --l-line: #deddda;
+  --l-grid-line: #ededed;
+  --l-metal: #68686b;
+  --l-camera: #10203a;
+  --l-black: #050505;
+  --l-serif: "Century Schoolbook", "TeX Gyre Schola", Georgia, serif;
+  --l-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --l-display: clamp(2.65rem, 6.4vw, 6rem);
+  --l-heading: clamp(2rem, 3.7vw, 3.5rem);
+  --l-display-leading: 1.03;
+  --l-heading-leading: 1.12;
+  --l-display-tracking: -0.045em;
+  --l-semibold: 600;
+  --l-card: 16px;
+  --l-widget: 12px;
+  --l-hero-radius: 32px;
+  --l-pill: 999px;
+  --l-phone-radius: 72px;
+  --l-bezel-radius: 69px;
+  --l-glass-radius: 59px;
+  --l-phone-button-radius: 2px;
+  --l-frame-max: 1200px;
+  --l-frame: min(var(--l-frame-max), calc(100% - var(--space-6) * 2));
+  --l-inset: clamp(1.25rem, 5vw, 4rem);
+  --l-section: clamp(4rem, 7vw, 6.5rem);
+  --l-soft-shadow: 0 12px 48px -16px rgb(0 0 0 / 8%);
+  --l-float-shadow: 0 4px 120px 9px rgb(47 44 54 / 7%);
+  --l-tab-shadow: 0 14px 64px rgb(0 0 0 / 9%);
+  --l-phone-shadow: drop-shadow(-19px 20px 20px rgb(0 0 0 / 23%)) drop-shadow(-15px 41px 12px rgb(0 0 0 / 12%)) drop-shadow(-15px 10px 40px rgb(0 0 0 / 14%));
+  --l-metal-fill: linear-gradient(105deg, #848487, #242425 12%, #6c6c70 45%, #151516 75%, #77777b);
+  --l-button-fill: linear-gradient(90deg, #353537, #818184, #29292a);
+  --l-phone-fill: linear-gradient(#ededed, #f4f4f4);
+  --l-phone-fade: linear-gradient(rgb(255 255 255 / 0%), #fff 81%);
+  --l-grid: linear-gradient(var(--l-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--l-grid-line) 1px, transparent 1px);
+  --l-grid-mask: radial-gradient(ellipse 47% 43% at 54% 43%, #000 15%, transparent 100%);
+  --l-land-far: #eceef2;
+  --l-land-snow: #fdfdfd;
+  --l-land-rock: #e8ecf1;
+  --l-land-shade: #c4cedb;
+  --l-land-haze: #f5e7d9;
+  --l-land-haze-clear: rgb(245 231 217 / 0%);
+  --l-land-glyph: #7c8698;
+  --l-land-mask: linear-gradient(to bottom, transparent 0%, #000 22%);
+  --l-hero-veil: radial-gradient(ellipse 46% 38% at 50% 40%, rgb(250 249 247 / 92%), rgb(250 249 247 / 0%) 100%);
+  --l-hero-sky: linear-gradient(180deg, #f7f6f3 0%, #f4f2ee 55%, #f3ebe2 100%);
+  --l-motion: 300ms ease;
+  --l-attack-cycle: 14s;
+  --l-step-duration: 600ms;
+  --l-step-beat: 450ms;
+  --casa-warm: var(--l-hero);
+  --casa-ink: var(--l-ink);
+  --text-secondary: var(--l-muted);
+  --focus-ring: 0 0 0 3px var(--l-white), 0 0 0 5px var(--l-violet);
+  --radius-pill: var(--l-pill);
+  color: var(--l-ink);
+  background: var(--l-white);
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 600px) {
+  .theme { --l-frame: calc(100% - var(--space-4) * 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme { --l-motion: 0ms; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme { --l-soft-shadow: none; --l-float-shadow: none; --l-tab-shadow: none; --l-phone-shadow: none; --l-phone-fade: none; }
+}

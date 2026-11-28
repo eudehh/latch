@@ -1,0 +1,6 @@
+.header { position: absolute; z-index: 5; inset: var(--space-10) max(var(--space-10), calc((100% - var(--l-frame-max)) / 2)) auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-radius: var(--l-pill); background: var(--l-white); text-decoration: none; font: var(--weight-regular) var(--text-xl)/1 var(--l-serif); box-shadow: var(--l-soft-shadow); }
+.nav { display: flex; padding: var(--space-2); gap: var(--space-1); background: var(--l-white); border-radius: var(--l-pill); box-shadow: var(--l-soft-shadow); }
+.nav a { padding: var(--space-2) var(--space-5); font-size: var(--text-sm); font-weight: var(--weight-medium); text-decoration: none; border-radius: var(--l-pill); }
+.nav a:hover { background: var(--l-panel); }
+@media (max-width: 720px) { .header { inset: var(--space-8) var(--space-8) auto; gap: var(--space-3); } .nav { display: none; } }

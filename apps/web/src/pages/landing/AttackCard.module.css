@@ -1,0 +1,17 @@
+.card { width: min(100%, 420px); margin-top: var(--space-10); padding: var(--space-5); border: 1px solid var(--l-white); border-radius: var(--l-card); background: var(--l-white); box-shadow: var(--l-float-shadow), var(--l-soft-shadow); text-align: left; }
+.caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-2xs); color: var(--l-muted); }
+.playback { display: grid; place-items: center; flex-shrink: 0; width: var(--space-8); height: var(--space-8); padding: 0; border: 1px solid var(--l-line); border-radius: var(--l-pill); background: var(--l-white); color: var(--l-ink); }
+.transfer { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-5); font-size: var(--text-sm); }
+.transfer > :last-child { margin-left: auto; }
+.token { width: var(--space-10); height: var(--space-10); display: grid; place-items: center; background: var(--l-panel); border-radius: var(--l-pill); font-size: var(--text-xl); }
+.destination { display: block; margin-top: var(--space-1); color: var(--l-muted); font-size: var(--text-xs); }
+.blocked, .held { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--l-widget); font-size: var(--text-xs); }
+.blocked { background: var(--l-panel); animation: blocked var(--l-attack-cycle) infinite; }
+.held { margin-top: var(--space-2); border: 1px solid var(--l-line); animation: held var(--l-attack-cycle) infinite; }
+.held > :last-child { margin-left: auto; color: var(--l-violet); }
+.lock { color: var(--l-violet); font-weight: var(--l-semibold); }
+.card[data-paused='true'] .blocked, .card[data-paused='true'] .held { animation: none; }
+@keyframes blocked { 0%, 4%, 95% { opacity: 0; transform: translateY(6px); } 10%, 90% { opacity: 1; transform: translateY(0); } }
+@keyframes held { 0%, 13%, 95% { opacity: 0; transform: translateY(6px); } 21%, 90% { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .blocked, .held { animation: none; } .playback { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .blocked, .held { animation: none; } .playback { display: none; } }
