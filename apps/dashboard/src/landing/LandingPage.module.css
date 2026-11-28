@@ -1,0 +1,7 @@
+.page { position: relative; isolation: isolate; overflow-x: clip; min-height: 100dvh; }
+.page :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--l-violet); outline-offset: 5px; box-shadow: var(--focus-ring); }
+.frame { position: relative; }
+.frame::after { content: ""; position: absolute; inset-block: 0; left: 50%; width: var(--l-frame); border-inline: 1px solid var(--l-line); transform: translateX(-50%); pointer-events: none; z-index: 3; }
+.skip { position: absolute; z-index: 10; top: var(--space-6); left: var(--space-6); padding: var(--space-3) var(--space-5); border-radius: var(--l-pill); color: var(--l-white); background: var(--l-ink); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+@media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

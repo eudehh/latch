@@ -1,0 +1,23 @@
+.screen { padding: var(--space-6); }
+.eyebrow { color: var(--l-muted); font-size: var(--text-2xs); font-weight: var(--l-semibold); letter-spacing: .08em; }
+.screen h3 { margin-top: var(--space-3); font-size: var(--text-xl); line-height: var(--leading-snug); font-weight: var(--weight-medium); letter-spacing: var(--tracking-title); }
+.amount { margin-top: var(--space-8); font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-title); }
+.amount span { font-size: var(--text-lg); color: var(--l-muted); }
+.detail { margin-top: var(--space-6); padding: var(--space-5); background: var(--l-white); border: 1px solid var(--l-line); border-radius: var(--l-widget); }
+.detail > span, .detail small { display: block; color: var(--l-muted); font-size: var(--text-xs); }
+.detail strong { display: block; margin-block: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.wait { display: flex; gap: var(--space-2); align-items: center; margin-top: var(--space-4); color: var(--l-muted); font-size: var(--text-xs); }
+.actions { display: flex; gap: var(--space-3); margin-top: var(--space-6); }
+.primary, .secondary { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4); border-radius: var(--l-pill); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.primary { color: var(--l-white); background: var(--l-ink); flex: 1; }
+.secondary { background: var(--l-white); border: 1px solid var(--l-line); }
+.status { display: flex; gap: var(--space-2); align-items: center; margin-top: var(--space-5); font-size: var(--text-sm); }
+.status > span { color: var(--l-violet); }
+.freezeIcon { display: grid; place-items: center; height: 155px; color: var(--l-violet); }
+.explanation { margin-top: var(--space-3); text-align: center; font-size: var(--text-xs); color: var(--l-muted); }
+.route { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); margin-top: var(--space-6); border: 1px solid var(--l-line); border-radius: var(--l-widget); background: var(--l-white); }
+.route strong, .route span { display: block; }
+.route strong { font-size: var(--text-md); font-weight: var(--weight-medium); }
+.route span { margin-top: var(--space-1); font-size: var(--text-2xs); color: var(--l-muted); }
+.arrow { margin: var(--space-2) 0 calc(var(--space-4) * -1) var(--space-8); color: var(--l-muted); }
+.route + .primary { margin-top: var(--space-6); }
