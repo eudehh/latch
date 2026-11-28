@@ -17,7 +17,7 @@ export function PermissionMatrix() {
         <table className={styles.table} aria-label="Vault key permissions" aria-describedby="permissions-note">
           <thead><tr><th scope="col">One key alone</th>{COLUMNS.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{PERMISSIONS.map((row) => <tr key={row.role}><th scope="row">{row.role}</th>
-            {row.cells.map((cell, index) => <td key={COLUMNS[index]}><span>{cell}</span></td>)}
+            {row.cells.map((cell, index) => <td key={COLUMNS[index]} data-label={COLUMNS[index]}><span>{cell}</span></td>)}
           </tr>)}</tbody>
         </table>
       </div>

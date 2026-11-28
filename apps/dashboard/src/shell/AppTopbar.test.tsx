@@ -20,8 +20,10 @@ describe("compact topbar search", () => {
     render(<AppTopbar />);
     const reveal = screen.getByRole("button", { name: "Watch a vault" });
     expect(reveal).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("search")).not.toBeInTheDocument();
+    const panel = screen.getByRole("search").parentElement;
+    expect(panel).toHaveClass("hidden");
     fireEvent.click(reveal);
+    expect(panel).not.toHaveClass("hidden");
     const input = screen.getByRole("textbox", { name: "Watch a vault by vault or owner address" });
     await waitFor(() => expect(input).toHaveFocus());
     expect(screen.getByRole("status", { name: "System status" })).toBeVisible();
@@ -31,7 +33,15 @@ describe("compact topbar search", () => {
     fireEvent.keyDown(input, { key: "Escape" });
     expect(reveal).toHaveAttribute("aria-expanded", "false");
     expect(reveal).toHaveFocus();
-    expect(screen.queryByRole("search")).not.toBeInTheDocument();
+    expect(panel).toHaveClass("hidden");
+  });
+
+  it("stays available on wide screens, where no button reveals it", () => {
+    render(<AppTopbar />);
+    const panel = screen.getByRole("search").parentElement;
+    expect(panel).toHaveClass("xl:flex");
+    // Tailwind marks [hidden] as display:none !important, which would beat xl:flex.
+    expect(panel).not.toHaveAttribute("hidden");
   });
 
   it("keeps an invalid address in the revealed search and explains the error", () => {

@@ -73,7 +73,6 @@ export function AppTopbar() {
       <div
         ref={search}
         id={searchId}
-        hidden={!searchOpen}
         className={cn(searchOpen ? "flex" : "hidden", "col-span-2 min-w-0 flex-col gap-3 pb-1 xl:col-span-1 xl:flex xl:flex-row xl:items-center xl:gap-4 xl:pb-0")}
       >
         <SystemStatus />

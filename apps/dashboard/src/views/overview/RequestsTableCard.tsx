@@ -47,11 +47,11 @@ export function RequestsTableCard({ vault, requests, isError, onRetry, now, limi
             <table className="w-full table-fixed text-left">
               <thead>
                 <tr className="h-12 text-sm font-medium text-muted-foreground">
-                  <th className="w-[14%] px-4 font-medium">Requested</th>
-                  <th className="w-[24%] px-4 font-medium">Amount</th>
-                  <th className="w-[26%] px-4 font-medium">Destination</th>
-                  <th className="w-[18%] px-4 font-medium">Unlocks</th>
-                  <th className="w-[20%] px-4 font-medium">Status</th>
+                  <th className="w-[18%] px-3 lg:px-4 font-medium">Requested</th>
+                  <th className="w-[21%] px-3 lg:px-4 font-medium">Amount</th>
+                  <th className="w-[22%] px-3 lg:px-4 font-medium">Destination</th>
+                  <th className="w-[18%] px-3 font-medium lg:px-4">Unlocks</th>
+                  <th className="w-[21%] px-3 lg:px-4 font-medium">Status</th>
                 </tr>
               </thead>
               <tbody>

@@ -54,10 +54,10 @@
   --l-mark-fade: radial-gradient(ellipse 55% 58% at 50% 46%, #000 35%, transparent 100%);
   --l-mark-fade-vertical: linear-gradient(to bottom, transparent 0%, #000 34%, #000 62%, transparent 96%);
   --l-hero-pillar-width: 30vw;
-  --l-hero-pillar-width-narrow: 38vw;
-  --l-hero-pillar-faint: 0.35;
-  --l-hero-pillar-width-phone: 20vw;
-  --l-hero-pillar-phone-faint: 0.55;
+  --l-hero-gate-width: min(50%, 17rem);
+  --l-hero-gate-space: min(68vw, 24rem);
+  --l-slide: min(86%, 24rem);
+  --l-slide-bleed: calc(var(--l-inset) * -1);
   --l-hero-pillar-ink: grayscale(1) contrast(1.08);
   --l-hero-pillar-top-fade: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 35%) 22%, #000 48%);
   --l-hero-pillar-edge-left: linear-gradient(90deg, #000 72%, transparent 100%);

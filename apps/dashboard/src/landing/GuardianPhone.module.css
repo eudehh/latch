@@ -16,7 +16,7 @@
 .screen[hidden] { display: block; opacity: 0; visibility: hidden; pointer-events: none; }
 .homeIndicator { position: absolute; bottom: 9px; left: 50%; width: 150px; height: 5px; transform: translateX(-50%); border-radius: var(--l-pill); background: var(--l-ink); }
 @media (max-width: 1000px) and (min-width: 761px) { .position { transform: scale(.68); top: 120px; } }
-@media (max-width: 760px) { .position { top: 560px; left: calc(50% - 236.5px); transform: scale(.73); transform-origin: top center; } }
-@media (max-width: 430px) { .position { top: 620px; transform: scale(.56); } }
+@media (max-width: 760px) { .position { position: relative; top: 0; left: calc(50% - 236.5px); height: 720px; margin-block: var(--space-10) calc(720px * -0.27); transform: scale(.73); transform-origin: top center; } }
+@media (max-width: 430px) { .position { margin-bottom: calc(720px * -0.36); transform: scale(.64); } }
 @media (prefers-reduced-transparency: reduce) { .screen { transition: none; } .glass { background: var(--l-panel); } }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

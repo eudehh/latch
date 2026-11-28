@@ -28,6 +28,9 @@ export function RequestCard({ request, vault, wallet, gate, now, closedStatus, b
   const executeReason = closed ?? gate ?? (!capabilities.execute.allowed ? capabilities.execute.reason : undefined);
   const cancelReason = closed ?? gate ?? (!capabilities.cancel.allowed ? capabilities.cancel.reason : undefined);
   const waiting = busy ? "Wait for the current transaction to finish." : undefined;
+  const executeNote = executeReason ?? waiting;
+  const cancelNote = cancelReason ?? waiting;
+  const sharedNote = executeNote === cancelNote ? executeNote : undefined;
   const created = new Date(request.requestedAt * 1_000);
 
   return (
@@ -70,17 +73,18 @@ export function RequestCard({ request, vault, wallet, gate, now, closedStatus, b
       ) : null}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
         <div className="relative flex min-w-0 flex-col items-start gap-2 sm:max-w-sm">
-          <ActionButton className="min-h-11 w-full sm:w-auto" disabledReason={executeReason ?? waiting} onClick={() => onAction("execute")}>
+          <ActionButton className="min-h-11 w-full sm:w-auto" disabledReason={executeNote} onClick={() => onAction("execute")}>
             Execute
           </ActionButton>
-          {executeReason ?? waiting ? <p className="text-xs text-muted-foreground">{executeReason ?? waiting}</p> : null}
+          {executeNote && !sharedNote ? <p className="text-xs text-muted-foreground">{executeNote}</p> : null}
         </div>
         <div className="relative flex min-w-0 flex-col items-start gap-2 sm:max-w-sm">
-          <ActionButton className="min-h-11 w-full sm:w-auto" variant="secondary" disabledReason={cancelReason ?? waiting} onClick={() => onAction("cancel")}>
+          <ActionButton className="min-h-11 w-full sm:w-auto" variant="secondary" disabledReason={cancelNote} onClick={() => onAction("cancel")}>
             Cancel
           </ActionButton>
-          {cancelReason ?? waiting ? <p className="text-xs text-muted-foreground">{cancelReason ?? waiting}</p> : null}
+          {cancelNote && !sharedNote ? <p className="text-xs text-muted-foreground">{cancelNote}</p> : null}
         </div>
+        {sharedNote ? <p className="text-xs text-muted-foreground sm:self-center">{sharedNote}</p> : null}
       </div>
     </DashboardCard>
   );
