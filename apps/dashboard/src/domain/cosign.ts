@@ -4,7 +4,7 @@
 
 import { Buffer } from "buffer";
 
-import { PublicKey, SystemInstruction, SystemProgram, Transaction, type TransactionInstruction } from "@solana/web3.js";
+import { ComputeBudgetProgram, PublicKey, SystemInstruction, SystemProgram, Transaction, type TransactionInstruction } from "@solana/web3.js";
 import { VETO_PROGRAM_ID, type VetoProgram } from "@veto/sdk";
 
 export const SIGN_PATH = "/guardian/sign";
@@ -137,8 +137,9 @@ function policyFrom(raw: unknown): PolicyView {
 }
 
 /**
- * Decodes every instruction. Refuses anything that is not purely a Veto
- * instruction, and anything that starts with `AdvanceNonceAccount`.
+ * Decodes every instruction. Refuses anything that is not a Veto instruction,
+ * and anything that starts with `AdvanceNonceAccount`. The one exception is the
+ * priority fee wallets such as Phantom add, and only when its payer already signed.
  */
 export function summarizeTransaction(
   tx: Transaction,
@@ -147,16 +148,19 @@ export function summarizeTransaction(
 ): SummaryResult {
   if (tx.instructions.length === 0) return { ok: false, reason: "empty" };
   if (startsWithNonceAdvance(tx)) return { ok: false, reason: "durable-nonce" };
-  if (tx.instructions.some((ix) => !ix.programId.equals(VETO_PROGRAM_ID))) return { ok: false, reason: "foreign-program" };
+  const payerSigned = !!tx.signatures[0]?.signature;
+  const instructions = tx.instructions.filter((ix) => !(payerSigned && isPriorityFee(ix)));
+  if (instructions.length === 0) return { ok: false, reason: "empty" };
+  if (instructions.some((ix) => !ix.programId.equals(VETO_PROGRAM_ID))) return { ok: false, reason: "foreign-program" };
 
   const items: InstructionSummary[] = [];
-  for (const ix of tx.instructions) {
+  for (const ix of instructions) {
     const item = summarizeInstruction(ix, program, currentPolicies);
     if (!item) return { ok: false, reason: "undecodable" };
     items.push(item);
   }
 
-  const signers = [...new Set(tx.instructions.flatMap((ix) => ix.keys.filter((k) => k.isSigner).map((k) => k.pubkey.toBase58())))];
+  const signers = [...new Set(instructions.flatMap((ix) => ix.keys.filter((k) => k.isSigner).map((k) => k.pubkey.toBase58())))];
   const feePayer = tx.feePayer?.toBase58() ?? tx.signatures[0]?.publicKey.toBase58() ?? null;
   const ownerSig = tx.signatures[0];
   return {
@@ -168,6 +172,12 @@ export function summarizeTransaction(
       ownerSigned: !!ownerSig?.signature,
     },
   };
+}
+
+/** Compute unit limit (tag 2, u32) or price (tag 3, u64): no accounts, so neither can touch funds. */
+function isPriorityFee(ix: TransactionInstruction): boolean {
+  if (!ix.programId.equals(ComputeBudgetProgram.programId) || ix.keys.length > 0) return false;
+  return (ix.data[0] === 2 && ix.data.length === 5) || (ix.data[0] === 3 && ix.data.length === 9);
 }
 
 interface InstructionDecoder {

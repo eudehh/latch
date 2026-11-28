@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { Connection, Keypair, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
+import { ComputeBudgetProgram, Connection, Keypair, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
 import { createProgram, VetoInstructions, vaultRef, type Policy } from "@veto/sdk";
 import { describe, expect, it } from "vitest";
 
@@ -121,6 +121,32 @@ describe("summary", () => {
     if (!res.ok) throw new Error(res.reason);
     expect(res.summary.items.map((i) => i.kind)).toEqual(["addTrustedAddress", "rotateGuardian", "authorizeWatchtower"]);
     expect(res.summary.items.map(itemWeakenings)).toEqual([["trustedAdded"], ["guardianRotated"], []]);
+  });
+
+  it("ignores the priority fee a wallet adds, once the fee payer has signed", async () => {
+    const payer = Keypair.generate();
+    const fees = [ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 375_000 }), ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 })];
+    const tx = new Transaction({ feePayer: payer.publicKey, blockhash: "EETubP5AKHgjPAhzPAFcb8BAY1hMH639CWCFTqi3hq1k", lastValidBlockHeight: 1 });
+    tx.add(...fees, await ix.freeze(ref, guardian));
+    expect(summarizeTransaction(tx, program)).toEqual({ ok: false, reason: "foreign-program" });
+    tx.partialSign(payer);
+    const result = summarizeTransaction(tx, program);
+    expect(result.ok && result.summary.items).toHaveLength(1);
+  });
+
+  it("refuses other compute budget instructions, fee-only transactions and hidden programs", async () => {
+    const payer = Keypair.generate();
+    const signed = async (...instructions: Transaction["instructions"]) => {
+      const tx = new Transaction({ feePayer: payer.publicKey, blockhash: "EETubP5AKHgjPAhzPAFcb8BAY1hMH639CWCFTqi3hq1k", lastValidBlockHeight: 1 }).add(...instructions);
+      tx.partialSign(payer);
+      return summarizeTransaction(tx, program);
+    };
+    const price = ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1 });
+    const freeze = await ix.freeze(ref, guardian);
+    expect(await signed(price)).toEqual({ ok: false, reason: "empty" });
+    expect(await signed(ComputeBudgetProgram.requestHeapFrame({ bytes: 1024 }), freeze)).toEqual({ ok: false, reason: "foreign-program" });
+    const advance = SystemProgram.nonceAdvance({ noncePubkey: key(), authorizedPubkey: payer.publicKey });
+    expect(await signed(price, advance, freeze)).toEqual({ ok: false, reason: "foreign-program" });
   });
 
   it("refuses transactions that include another program", async () => {
