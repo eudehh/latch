@@ -33,7 +33,7 @@ export function ConnectDialog({ open, onClose }: { open: boolean; onClose: () =>
       open={open}
       onClose={onClose}
       title="Connect a wallet"
-      description="Connecting lets VETO read your vaults and ask you to sign. It doesn't move or protect anything by itself."
+      description="Connecting lets Latch read your vaults and ask you to sign. It doesn't move or protect anything by itself."
     >
       {available.length === 0 ? (
         <EmptyState title="No wallet detected" seed="no-wallet">

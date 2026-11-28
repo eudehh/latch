@@ -15,7 +15,7 @@ export function GuardianLayout() {
       </a>
       <Atmosphere />
       <header className={styles.header}>
-        <Link to="/" aria-label="VETO home">
+        <Link to="/" aria-label="Latch home">
           <Logo />
         </Link>
         <nav aria-label="Guardian">

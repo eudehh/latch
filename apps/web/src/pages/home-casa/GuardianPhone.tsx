@@ -19,7 +19,7 @@ export function GuardianPhone({ feature }: { feature: GuardianFeature }) {
             <div className={styles.content}>
               <p className={styles.eyebrow}>Your second key</p>
               <h3>{feature.screenTitle}</h3>
-              <div className={styles.vault}><span className={styles.vaultIcon}><Icon as={LockKeyhole} /></span><div><strong>My Veto vault</strong><span className={styles.state}><Icon as={Check} />{feature.id === "rescue" ? "Frozen · rescue available" : "Protected"}</span></div></div>
+              <div className={styles.vault}><span className={styles.vaultIcon}><Icon as={LockKeyhole} /></span><div><strong>My Latch vault</strong><span className={styles.state}><Icon as={Check} />{feature.id === "rescue" ? "Frozen · rescue available" : "Protected"}</span></div></div>
               {feature.id === "approval" && <div className={styles.card}>
                 <p className={styles.eyebrow}>Pending request</p><strong className={styles.amount}>250 USDC-dev</strong><div className={styles.detail}><span>Destination</span><span>New address</span></div><div className={styles.detail}><span>Policy</span><span>Strict mode</span></div><p className={styles.note}>Awaiting guardian approval and timelock.</p><div className={styles.actions} aria-hidden="true"><span>Approve <Icon as={Check} /></span><span>Cancel</span></div>
               </div>}

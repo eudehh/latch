@@ -10,10 +10,10 @@ import { useGuardianSign } from "./use-guardian-sign";
 
 const REFUSALS = {
   empty: "This request contains no instructions.",
-  "foreign-program": "This request includes an instruction for a program other than Veto. It was not built by the Veto app, so it will not be signed.",
+  "foreign-program": "This request includes an instruction for a program other than Latch. It was not built by the Latch app, so it will not be signed.",
   "durable-nonce":
-    "This request uses a durable nonce, so it would never expire and could be replayed later. Veto refuses it. Ask the owner to start over from the app.",
-  undecodable: "This request could not be read as a Veto instruction, so it will not be signed.",
+    "This request uses a durable nonce, so it would never expire and could be replayed later. Latch refuses it. Ask the owner to start over from the app.",
+  undecodable: "This request could not be read as a Latch instruction, so it will not be signed.",
 } as const;
 
 export function GuardianSignPage() {
@@ -33,7 +33,7 @@ export function GuardianSignPage() {
   if (!result.ok) {
     return (
       <Surface>
-        <ErrorState title="Veto will not sign this">{REFUSALS[result.reason]}</ErrorState>
+        <ErrorState title="Latch will not sign this">{REFUSALS[result.reason]}</ErrorState>
       </Surface>
     );
   }

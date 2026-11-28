@@ -12,7 +12,7 @@ export function PublicLayout() {
       <Atmosphere variant="hero" />
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link to="/" aria-label="VETO home" className={styles.brand}><Logo /></Link>
+          <Link to="/" aria-label="Latch home" className={styles.brand}><Logo /></Link>
           <nav aria-label="Main">
             <ul className={styles.links}>
               <li><a href="/#how-it-works">How it works</a></li>
@@ -26,7 +26,7 @@ export function PublicLayout() {
       <main id="main" className={styles.main}><Outlet /></main>
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <Link to="/" aria-label="VETO home" className={styles.brand}><Logo /></Link>
+          <Link to="/" aria-label="Latch home" className={styles.brand}><Logo /></Link>
           <p className={styles.fine}>Prototype - unaudited - do not use with real funds</p>
           <a className={styles.topLink} href="#main">Back to top ↑</a>
         </div>

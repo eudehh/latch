@@ -16,7 +16,7 @@ export function PoliciesPanel({ vault, access }: { vault: VaultModel; access: Va
     <PageContainer>
       <PageIntro
         title="The rules this vault enforces"
-        meta={<span>Every rule here is enforced by the Veto program on-chain. This app only reads and proposes changes.</span>}
+        meta={<span>Every rule here is enforced by the Latch program on-chain. This app only reads and proposes changes.</span>}
       />
       <section className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)]">
         <PolicySummary vault={vault} />

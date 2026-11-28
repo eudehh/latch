@@ -8,7 +8,7 @@ import styles from "./PageHeader.module.css";
 export function PageHeader() {
   return (
     <header className={styles.header}>
-      <Link to="/v2" aria-label="Veto home" className={styles.brand}><Logo /></Link>
+      <Link to="/v2" aria-label="Latch home" className={styles.brand}><Logo /></Link>
       <nav aria-label="Main" className={styles.nav}>
         <a href="#how-it-works">How it works</a>
         <a href="#guardian">Guardian</a>

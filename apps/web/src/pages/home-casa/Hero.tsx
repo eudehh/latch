@@ -18,7 +18,7 @@ export function Hero() {
         <div className={styles.actions}><CasaLink /><CasaLink href="#how-it-works" secondary>How it works</CasaLink></div>
         <p className={styles.disclosure}>Devnet prototype · unaudited</p>
       </div>
-      <a href="#how-it-works" aria-label="Explore how Veto works" className={styles.scroll}><Icon as={ChevronDown} /></a>
+      <a href="#how-it-works" aria-label="Explore how Latch works" className={styles.scroll}><Icon as={ChevronDown} /></a>
     </section>
   );
 }

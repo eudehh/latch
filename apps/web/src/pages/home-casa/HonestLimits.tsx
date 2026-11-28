@@ -7,9 +7,9 @@ import styles from "./HonestLimits.module.css";
 
 const LIMITS = [
   { icon: FlaskConical, title: "A prototype, not a promise.", copy: "Built for devnet testing. Unaudited. Do not use with real funds. Deployment and network availability depend on the app configuration." },
-  { icon: Wallet, title: "Protection starts with a deposit.", copy: "Only funds deposited in a Veto vault follow its rules. Connecting your wallet alone does not protect its assets." },
+  { icon: Wallet, title: "Protection starts with a deposit.", copy: "Only funds deposited in a Latch vault follow its rules. Connecting your wallet alone does not protect its assets." },
   { icon: ScanLine, title: "A deliberately narrow MVP.", copy: "One supported SPL mint, using the classic SPL Token program. No coverage for every token, NFT, or asset in your wallet." },
-  { icon: KeyRound, title: "Your keys still need care.", copy: "Keep the guardian and safe-address keys separate from your owner seed. Veto does not solve the loss or compromise of all your keys." },
+  { icon: KeyRound, title: "Your keys still need care.", copy: "Keep the guardian and safe-address keys separate from your owner seed. Latch does not solve the loss or compromise of all your keys." },
 ];
 
 export function HonestLimits() {
