@@ -1,0 +1,12 @@
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.check input {
+  margin-top: 0.2rem;
+  accent-color: var(--carbon);
+}

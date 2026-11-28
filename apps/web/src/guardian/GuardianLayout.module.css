@@ -1,0 +1,47 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-6);
+  padding: var(--space-6) clamp(var(--space-4), 5vw, var(--space-16));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.main {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  max-width: 52rem;
+  width: 100%;
+  margin: 0 auto;
+}

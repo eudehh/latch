@@ -1,0 +1,22 @@
+.frame {
+  display: grid;
+  place-items: center;
+  width: 17rem;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--frost);
+  border: 1px solid var(--rim);
+  overflow: hidden;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pending {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
