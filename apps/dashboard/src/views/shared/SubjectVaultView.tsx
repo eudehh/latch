@@ -24,7 +24,15 @@ export interface VaultAccess {
 }
 
 /** Loading, error, disconnected and no-vault states shared by every vault page. */
-export function SubjectVaultView({ children, empty }: { children: (vault: VaultModel, access: VaultAccess) => ReactNode; empty?: ReactNode }) {
+export function SubjectVaultView({
+  children,
+  empty,
+  disconnectedIntro,
+}: {
+  children: (vault: VaultModel, access: VaultAccess) => ReactNode;
+  empty?: ReactNode;
+  disconnectedIntro?: ReactNode;
+}) {
   const subject = useSubjectVault();
   const wallet = useConnectedAddress();
   const { config } = useIntegrations();
@@ -41,6 +49,7 @@ export function SubjectVaultView({ children, empty }: { children: (vault: VaultM
   if (subject.idle) {
     return (
       <PageContainer>
+        {disconnectedIntro}
         <ConnectGate />
       </PageContainer>
     );
