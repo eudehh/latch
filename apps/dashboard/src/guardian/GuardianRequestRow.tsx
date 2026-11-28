@@ -4,31 +4,37 @@ import { useState } from "react";
 
 import { StatusPill } from "@/components/latch/StatusPill";
 import { Button } from "@/components/ui/button";
-import type { RequestModel } from "@/contracts/models";
+import type { RequestModel, VaultModel } from "@/contracts/models";
 import { formatAmount, formatCountdown, shortAddress } from "@/domain/amount";
+import { trustedDestinationOwner } from "@/domain/withdrawal";
 
 import { ConfirmDialog } from "./ConfirmDialog";
 
 export interface GuardianRequestRowProps {
   request: RequestModel;
-  strict: boolean;
+  vault: VaultModel;
   now: number;
   busy: boolean;
   onApprove: () => void;
   onCancel: () => void;
 }
 
-export function GuardianRequestRow({ request, strict, now, busy, onApprove, onCancel }: GuardianRequestRowProps) {
+export function GuardianRequestRow({ request, vault, now, busy, onApprove, onCancel }: GuardianRequestRowProps) {
   const [confirming, setConfirming] = useState(false);
   const approved = request.status === "approved";
   const amount = formatAmount(request.amount);
   const canApprove = request.live && !approved;
+  const strict = vault.policy.mode === "strict";
+  const trustedWallet = trustedDestinationOwner(request.destination, vault);
 
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 py-3 first:border-t-0">
       <div className="min-w-0">
         <p className="text-sm font-medium">
-          {amount} <span className="font-normal text-muted-foreground">to {shortAddress(request.destination)}</span>
+          {amount}{" "}
+          <span className="font-normal text-muted-foreground" title={trustedWallet ?? request.destination}>
+            to {shortAddress(trustedWallet ?? request.destination)} · {trustedWallet ? "trusted wallet" : "untrusted account"}
+          </span>
         </p>
         <p className="text-xs text-muted-foreground">
           {!request.live ? "Stale after a freeze or policy change" : approved ? "Approved" : strict ? "Needs your approval" : "Timelock running"}

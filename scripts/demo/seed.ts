@@ -78,7 +78,10 @@ async function topUp(connection: Connection, payer: Keypair, to: PublicKey, sol:
   await sendAndConfirmTransaction(connection, tx, [payer]);
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-});
+main()
+  .catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  })
+  // The RPC websocket used for confirmations keeps the event loop alive.
+  .finally(() => setTimeout(() => process.exit(), 100));

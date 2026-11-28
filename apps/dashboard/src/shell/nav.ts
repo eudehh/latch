@@ -1,3 +1,4 @@
+import { CodeXml } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
 import * as Icons from "@/components/latch/icons";
@@ -49,7 +50,10 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Account",
     collapsible: true,
-    items: [{ name: "Wallets", href: "/app/wallets", icon: Icons.IdentificationBadgeIcon, summary: "Every vault you own or guard." }],
+    items: [
+      { name: "Wallets", href: "/app/wallets", icon: Icons.IdentificationBadgeIcon, summary: "Every vault you own or guard." },
+      { name: "Developers", href: "/app/developers", icon: CodeXml, summary: "Program, token and watchtower details for integrating Latch." },
+    ],
   },
 ];
 

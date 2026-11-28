@@ -8,6 +8,7 @@ describe("navigation", () => {
   it("finds the page for exact and nested paths", () => {
     expect(currentNavItem("/app/requests").name).toBe("Requests");
     expect(currentNavItem("/guardian/sign").name).toBe("Co-sign");
+    expect(currentNavItem("/app/developers").name).toBe("Developers");
     expect(currentNavItem("/somewhere").name).toBe("Overview");
   });
 

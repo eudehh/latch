@@ -8,6 +8,7 @@
     "smoke": "tsx smoke.ts",
     "seed": "tsx seed.ts",
     "e2e": "tsx e2e.ts",
+    "reset": "tsx reset.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test scenario.test.ts",
     "check": "pnpm typecheck && pnpm test"

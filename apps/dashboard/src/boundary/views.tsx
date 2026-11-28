@@ -38,3 +38,7 @@ export const GuardianSignScreen = dynamic(() => import("@/polyfills").then(() =>
   ssr: false,
   loading: ViewLoading,
 });
+export const DevelopersScreen = dynamic(() => import("@/polyfills").then(() => import("@/views/developers/DevelopersView")).then((m) => m.DevelopersView), {
+  ssr: false,
+  loading: ViewLoading,
+});

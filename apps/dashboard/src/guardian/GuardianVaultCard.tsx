@@ -87,7 +87,7 @@ export function GuardianVaultCard({ vault }: { vault: VaultModel }) {
               <GuardianRequestRow
                 key={r.address}
                 request={r}
-                strict={vault.policy.mode === "strict"}
+                vault={vault}
                 now={now}
                 busy={busy}
                 onApprove={() => void run("Approve withdrawal", () => actions.approve(signer, r.address))}

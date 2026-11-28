@@ -2,7 +2,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction } from "@solana/web3.js";
+import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
 import { createMint, getAccount, getAssociatedTokenAddressSync, getOrCreateAssociatedTokenAccount, mintTo } from "@solana/spl-token";
 import { Veto, findRequestPda, keypairSigner } from "@veto/sdk";
 import { chromium, type BrowserContext, type Page } from "playwright-core";
@@ -24,6 +24,10 @@ const { values } = parseArgs({
 });
 
 const connection = new Connection(values.rpc, "confirmed");
+const localnet = ["localhost", "127.0.0.1"].includes(new URL(values.rpc).hostname);
+/** Devnet confirms slower and its public RPC throttles, so every wait gets more room there. */
+const WAIT_MS = localnet ? 30_000 : 90_000;
+let funder: Keypair | null = null;
 let shot = 0;
 const pages: Page[] = [];
 
@@ -34,17 +38,22 @@ async function main(): Promise<void> {
   await mkdir(values.shots, { recursive: true });
 
   const key = (name: string) => loadKeypair(join(values.keys, `${name}.json`));
-  const [mintAuthority, mintKey, savings, safe, watchtower] = await Promise.all(["mint-authority", "mint", "savings", "safe", "watchtower"].map(key));
+  const [mintAuthority, mintKey, savings, safe, watchtower, demoOwner] = await Promise.all(
+    ["mint-authority", "mint", "savings", "safe", "watchtower", "owner"].map(key),
+  );
+  // Off localnet there is no airdrop to lean on: the demo owner wallet pays for every other key.
+  funder = demoOwner!;
   // A fresh owner per run, so every run starts without a vault on the same validator.
   const owner = Keypair.generate();
   const mint = await prepare(owner, mintAuthority!, mintKey!);
-  await airdrop(watchtower!.publicKey, 1);
+  await fund(watchtower!.publicKey, 0.2);
   console.log(`mint ${mint.toBase58()} (NEXT_PUBLIC_VETO_MINT must match)`);
 
   const browser = await chromium.launch({ executablePath: CHROME, headless: !values.headed });
   try {
     const ownerCtx = await walletContext(browser, owner, "Latch Test Owner");
     const guardianCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    for (const ctx of [ownerCtx, guardianCtx]) ctx.setDefaultTimeout(WAIT_MS);
     const app = await ownerCtx.newPage();
     const guardianPage = await guardianCtx.newPage();
     pages.push(app, guardianPage);
@@ -57,7 +66,7 @@ async function main(): Promise<void> {
       await snap(guardianPage, "guardian-home");
     });
     const guardian = await guardianAddress(guardianPage);
-    await airdrop(guardian, 2);
+    await fund(guardian, 0.05);
 
     await step("owner connects the wallet", async () => {
       await app.goto(`${values.app}/app`);
@@ -88,8 +97,8 @@ async function main(): Promise<void> {
 
     await cosign(app, guardianPage, "create");
     const veto = new Veto(connection);
+    await until(async () => (await veto.accounts.fetchVaultFor(owner.publicKey, mint)) !== null, "vault exists on chain");
     const vault = await veto.accounts.fetchVaultFor(owner.publicKey, mint);
-    expect(vault !== null, "vault exists on chain");
     expect(vault!.guardian.equals(guardian) && vault!.watchtower !== null, "guardian and watchtower are set on chain");
     const vaultBalance = async () => (await getAccount(connection, vault!.tokenAccount)).amount;
     const savingsBefore = await tokenBalance(savings!.publicKey, mint);
@@ -137,7 +146,7 @@ async function main(): Promise<void> {
         await getOrCreateAssociatedTokenAccount(connection, owner, mint, attacker.publicKey);
         await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), 300n * UNIT);
       });
-      await until(async () => (await vaultState()).status === "frozen", "vault frozen by the watchtower", 20_000);
+      await until(async () => (await vaultState()).status === "frozen", "vault frozen by the watchtower");
       console.log(`     frozen ${Date.now() - started} ms after the attack request`);
       await app.goto(`${values.app}/app`);
       await app.getByText(/frozen/i).first().waitFor();
@@ -165,7 +174,7 @@ async function main(): Promise<void> {
 
     await step("activity shows the history", async () => {
       await app.goto(`${values.app}/app/activity`);
-      await app.getByText(/rescue/i).first().waitFor({ timeout: 20_000 });
+      await app.getByText(/rescue/i).first().waitFor();
       await snap(app, "activity");
     });
     console.log("ALL PASSED");
@@ -182,7 +191,7 @@ async function cosign(app: Page, guardianPage: Page, name: string): Promise<void
     await guardianPage.goto(link);
     await snap(guardianPage, `${name}-guardian-review`);
     await guardianPage.getByRole("button", { name: "Sign and submit" }).click();
-    await app.getByLabel("Guardian signing link").waitFor({ state: "detached", timeout: 30_000 });
+    await app.getByLabel("Guardian signing link").waitFor({ state: "detached" });
     await snap(app, `${name}-done`);
   });
 }
@@ -204,7 +213,7 @@ function expect(condition: boolean, what: string): void {
   if (!condition) throw new Error(`expected: ${what}`);
 }
 
-async function until(check: () => Promise<boolean>, what: string, timeoutMs = 30_000): Promise<void> {
+async function until(check: () => Promise<boolean>, what: string, timeoutMs = WAIT_MS): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     if (await check().catch(() => false)) return;
@@ -276,8 +285,8 @@ const TEST_WALLET_SOURCE = `function ({ name, address, publicKey }) {
 }`;
 
 async function prepare(owner: Keypair, mintAuthority: Keypair, mintKey: Keypair): Promise<PublicKey> {
-  await airdrop(owner.publicKey, 10);
-  await airdrop(mintAuthority.publicKey, 1);
+  await fund(owner.publicKey, 0.3);
+  await fund(mintAuthority.publicKey, 0.05);
   const existing = await connection.getAccountInfo(mintKey.publicKey);
   const mint = existing ? mintKey.publicKey : await createMint(connection, mintAuthority, mintAuthority.publicKey, null, DECIMALS, mintKey);
   const tokens = await getOrCreateAssociatedTokenAccount(connection, owner, mint, owner.publicKey);
@@ -294,10 +303,18 @@ async function tokenBalance(wallet: PublicKey, mint: PublicKey): Promise<bigint>
   }
 }
 
-async function airdrop(to: PublicKey, sol: number): Promise<void> {
-  if ((await connection.getBalance(to)) >= sol * LAMPORTS_PER_SOL) return;
-  const signature = await connection.requestAirdrop(to, sol * LAMPORTS_PER_SOL);
-  await connection.confirmTransaction({ signature, ...(await connection.getLatestBlockhash()) }, "confirmed");
+async function fund(to: PublicKey, sol: number): Promise<void> {
+  const target = Math.round(sol * LAMPORTS_PER_SOL);
+  const balance = await connection.getBalance(to);
+  if (balance >= target) return;
+  if (localnet) {
+    const signature = await connection.requestAirdrop(to, target - balance);
+    await connection.confirmTransaction({ signature, ...(await connection.getLatestBlockhash()) }, "confirmed");
+    return;
+  }
+  if (!funder) throw new Error("No funder wallet loaded.");
+  const tx = new Transaction().add(SystemProgram.transfer({ fromPubkey: funder.publicKey, toPubkey: to, lamports: target - balance }));
+  await sendAndConfirmTransaction(connection, tx, [funder], { commitment: "confirmed" });
 }
 
 async function step(name: string, run: () => Promise<void>): Promise<void> {

@@ -127,4 +127,6 @@ void main().catch((error: unknown) => {
     : "Setup or RPC failed. Check endpoint connectivity, program deployment and owner SOL for fees/rent.";
   report(false, message);
   process.exitCode = 1;
-});
+})
+  // The RPC websocket used for confirmations keeps the event loop alive after the last step.
+  .finally(() => setTimeout(() => process.exit(), 100));
