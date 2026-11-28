@@ -40,6 +40,8 @@ export interface VaultModel {
   /** Reserved by live pending requests. */
   outstanding: TokenAmount;
   windowSpent: TokenAmount;
+  /** Unix seconds when the current 24h spending window opened. */
+  windowStartedAt?: number;
   policyVersion: bigint;
 }
 

@@ -1,0 +1,54 @@
+.card {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.header,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.amount {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-title);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.details div {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.details dt,
+.note {
+  color: var(--text-secondary);
+}
+
+.details dd,
+.note {
+  margin: 0;
+  line-height: var(--leading-body);
+}
+
+.note {
+  font-size: var(--text-sm);
+}

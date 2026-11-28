@@ -61,6 +61,7 @@ export function createVetoGateway(veto: Veto, connection: Connection, token: Tok
       balance: await balanceOf(v),
       outstanding: amt(v.outstanding),
       windowSpent: amt(v.window.spent),
+      windowStartedAt: v.window.startedAt,
       policyVersion: v.policyVersion,
     };
   }

@@ -1,0 +1,12 @@
+.page,
+.loading {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.intro {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+  font-size: var(--text-md);
+}
