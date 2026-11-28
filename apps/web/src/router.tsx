@@ -32,7 +32,15 @@ export const routes: RouteObject[] = [
           { path: "*", lazy: lazy("NotFound") },
         ],
       },
-          ...(import.meta.env.DEV || import.meta.env.VITE_INTERNAL_PREVIEW === "true" ? [{ path: "/_system", lazy: lazy("SystemPreview") }] : []),
+      {
+        path: "/guardian",
+        lazy: lazy("GuardianLayout"),
+        children: [
+          { index: true, lazy: lazy("GuardianPage") },
+          { path: "sign", lazy: lazy("GuardianSignPage") },
+        ],
+      },
+      ...(import.meta.env.DEV || import.meta.env.VITE_INTERNAL_PREVIEW === "true" ? [{ path: "/_system", lazy: lazy("SystemPreview") }] : []),
     ],
   },
   { element: <PublicLayout />, children: [{ path: "*", element: <NotFound /> }] },

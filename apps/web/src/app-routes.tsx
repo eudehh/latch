@@ -15,5 +15,13 @@ export function SolanaBoundary() {
 
 export { AppShell } from "@/shell/AppShell";
 export { SystemPreview } from "@/pages/SystemPreview";
-export * from "@/pages/placeholders";
+export { OverviewPage } from "@/pages/overview/OverviewPage";
+export { RequestsPage } from "@/pages/requests/RequestsPage";
+export { ActivityPage } from "@/pages/activity/ActivityPage";
+export { PoliciesPage } from "@/pages/policies";
+export { EmergencyPage } from "@/pages/emergency";
+export { WalletsPage } from "@/pages/wallets";
 export { NotFound } from "@/pages/NotFound";
+export { GuardianLayout } from "@/guardian/GuardianLayout";
+export { GuardianPage } from "@/guardian/GuardianPage";
+export { GuardianSignPage } from "@/guardian/sign/GuardianSignPage";
