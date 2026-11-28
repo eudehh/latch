@@ -11,8 +11,8 @@ export function Hero() {
           <h1 id="hero-title" className={styles.title}>Your seed leaked.<br />{" "}<span>Your funds didn&apos;t.</span></h1>
           <p className={styles.lede}>Move only when you allow it.</p>
           <p className={styles.description}>A Solana vault with rules enforced on-chain. Keep your wallet. Give your guardian time to step in.</p>
-          <div className={styles.actions}><LandingLink>Try the prototype</LandingLink><LandingLink secondary>How it works</LandingLink></div>
-          <p className={styles.disclosure}>Devnet prototype · unaudited</p>
+          <div className={styles.actions}><LandingLink>Try Latch</LandingLink><LandingLink secondary>How it works</LandingLink></div>
+          <p className={styles.disclosure}>Devnet · unaudited</p>
         </div>
         <HeroVault />
       </div>

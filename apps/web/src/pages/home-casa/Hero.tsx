@@ -16,7 +16,7 @@ export function Hero() {
         <h1 id="hero-title">Your seed leaked.<br />{" "}Your funds <span>didn&apos;t.</span></h1>
         <p className={styles.lede}>A Solana vault with rules enforced on-chain.<br className={styles.desktopBreak} /> Keep your wallet. Give your guardian time to step in.</p>
         <div className={styles.actions}><CasaLink /><CasaLink href="#how-it-works" secondary>How it works</CasaLink></div>
-        <p className={styles.disclosure}>Devnet prototype · unaudited</p>
+        <p className={styles.disclosure}>Devnet · unaudited</p>
       </div>
       <a href="#how-it-works" aria-label="Explore how Latch works" className={styles.scroll}><Icon as={ChevronDown} /></a>
     </section>

@@ -18,8 +18,8 @@ export const GUARDIAN_FEATURES = [
   },
   {
     id: "duress", title: "Duress PIN", icon: Fingerprint,
-    body: "Planned concept, not implemented: a second PIN would silently request a freeze and show a normal screen. This prototype provides no duress protection or silent-freeze guarantee.",
-    href: "#limits", screenTitle: "Your guardian", screenNote: "Duress PIN is not available in this prototype.",
+    body: "Planned concept, not implemented: a second PIN would silently request a freeze and show a normal screen. This version provides no duress protection or silent-freeze guarantee.",
+    href: "#limits", screenTitle: "Your guardian", screenNote: "Duress PIN is not available in this version.",
   },
 ] as const;
 

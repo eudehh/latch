@@ -11,7 +11,7 @@ export function UnlockScreen({ connected, busy, error, onConnect, onUnlock }: {
     <Text style={styles.title}>Your second key.</Text><Text style={styles.subtitle}>{connected ? 'Enter your local demo PIN.' : 'Connect the guardian wallet to get started.'}</Text>
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {connected ? <PinPad onComplete={onUnlock} busy={busy} /> : <Button label="Connect guardian wallet" onPress={onConnect} busy={busy} secondary />}
-    <Text style={styles.footnote}>Demo device lock · Not wallet security\nHackathon prototype · Unaudited</Text>
+    <Text style={styles.footnote}>Demo device lock · Not wallet security\nUnaudited</Text>
   </View>;
 }
 const styles = StyleSheet.create({

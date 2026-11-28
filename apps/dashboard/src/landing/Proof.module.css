@@ -12,7 +12,6 @@
 .programIcon { display: grid; place-items: center; padding: var(--space-2); border: var(--proof-border) solid var(--proof-accent-line); border-radius: var(--l-widget); color: var(--code-keyword); background: var(--proof-accent-wash); }
 .programIcon svg { width: var(--space-5); height: var(--space-5); }
 .eyebrow { color: var(--l-inverse-muted); font-size: var(--text-2xs); font-weight: var(--l-semibold); letter-spacing: var(--proof-tracking); text-transform: uppercase; }
-.stage { margin-left: auto; padding: var(--space-1) var(--space-2); border: var(--proof-border) solid var(--l-dark-line); border-radius: var(--l-pill); color: var(--l-inverse-muted); font-size: var(--text-2xs); }
 .statement { margin-top: var(--space-5); color: var(--l-white); font-size: var(--text-lg); font-weight: var(--weight-medium); line-height: var(--leading-snug); }
 .description { margin-top: var(--space-2); color: var(--l-inverse-muted); font-size: var(--text-sm); line-height: var(--leading-body); }
 .facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); padding: 0; list-style: none; }

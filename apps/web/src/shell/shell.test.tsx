@@ -49,10 +49,10 @@ describe("app shell", () => {
     expect(screen.getByText(/Connecting a wallet doesn't protect it/)).toBeInTheDocument();
   });
 
-  it("keeps the network and prototype status visible", () => {
+  it("keeps the network and audit status visible", () => {
     renderApp();
     expect(screen.getAllByText("Localnet").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Prototype · unaudited/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Unaudited/).length).toBeGreaterThan(0);
   });
 
   it("surfaces missing configuration instead of failing silently", () => {

@@ -17,7 +17,7 @@ export function SettingsScreen({ address, mint, rpc, busy, onDisconnect, onLock,
       <Text nativeID="handoff-label" style={shared.body}>Owner handoff</Text><TextInput accessibilityLabel="Owner handoff link or base64url transaction" accessibilityLabelledBy="handoff-label" autoCapitalize="none" autoCorrect={false} value={handoff} onChangeText={setHandoff} placeholder="Paste guardian sign link" placeholderTextColor={theme.colors.muted} multiline style={styles.input} />
       <Button label="Review co-sign request" onPress={() => onReview(handoff)} disabled={busy || !handoff.trim()} secondary />
     </View>
-    <View style={shared.card}><Text style={shared.title}>Demo device lock</Text><Text style={shared.muted}>PINs are stored only on this device. They do not secure the wallet or replace its authorization. Demo setup and duress limitations are documented in the README.</Text><Text style={shared.muted}>Hackathon prototype · Unaudited · No production security claim</Text></View>
+    <View style={shared.card}><Text style={shared.title}>Demo device lock</Text><Text style={shared.muted}>PINs are stored only on this device. They do not secure the wallet or replace its authorization. Demo setup and duress limitations are documented in the README.</Text><Text style={shared.muted}>Unaudited · No production security claim</Text></View>
   </>;
 }
 const styles = StyleSheet.create({

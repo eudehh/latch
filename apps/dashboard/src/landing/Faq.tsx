@@ -7,7 +7,7 @@ import styles from "./Faq.module.css";
 const QUESTIONS = [
   {
     question: "Is Latch audited?",
-    answer: "No. It is a hackathon prototype running on Solana devnet. Do not use it with real funds.",
+    answer: "No. It runs on Solana devnet and has not been audited. Do not use it with real funds.",
   },
   {
     question: "Do I have to change wallets?",
@@ -23,7 +23,7 @@ const QUESTIONS = [
   },
   {
     question: "Which tokens are supported?",
-    answer: "One SPL token in this prototype (USDC-dev on devnet), using the classic SPL Token program.",
+    answer: "One SPL token for now (USDC-dev on devnet), using the classic SPL Token program.",
   },
 ] as const;
 

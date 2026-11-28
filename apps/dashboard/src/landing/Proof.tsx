@@ -18,7 +18,6 @@ export function Proof() {
             <div className={styles.cardHeading}>
               <span className={styles.programIcon}><Braces aria-hidden="true" /></span>
               <span className={styles.eyebrow}>On-chain program</span>
-              <span className={styles.stage}>Prototype</span>
             </div>
             <p className={styles.statement}>The rules travel with the vault.</p>
             <p className={styles.description}>Freeze stops withdrawals. Only the guardian can rescue to the registered safe address.</p>

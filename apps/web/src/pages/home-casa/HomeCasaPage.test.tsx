@@ -53,14 +53,14 @@ describe("second public landing page", () => {
 
   it("discloses protection limits and never presents the Seeker concept as shipped", async () => {
     renderPage();
-    expect(screen.getByText("Devnet prototype · unaudited")).toBeInTheDocument();
+    expect(screen.getByText("Devnet · unaudited")).toBeInTheDocument();
     expect(screen.getByText(/Connecting your wallet alone does not protect its assets/)).toBeInTheDocument();
-    expect(screen.getByText("Prototype · unaudited · do not use with real funds")).toBeInTheDocument();
+    expect(screen.getByText("Unaudited · do not use with real funds")).toBeInTheDocument();
     expect(screen.getByText(/Native Seeker app concept; not shipped/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Duress PIN" }));
     expect(screen.getByText(/Planned concept, not implemented/)).toBeVisible();
     const phone = screen.getByRole("figure", { name: "Illustrative guardian phone" });
     expect(within(phone).getByText("Sample data")).toBeVisible();
-    expect(within(phone).getByText("Duress PIN is not available in this prototype.")).toBeVisible();
+    expect(within(phone).getByText("Duress PIN is not available in this version.")).toBeVisible();
   });
 });

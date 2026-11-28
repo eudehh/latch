@@ -27,7 +27,7 @@ export function PublicLayout() {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <Link to="/" aria-label="Latch home" className={styles.brand}><Logo /></Link>
-          <p className={styles.fine}>Prototype - unaudited - do not use with real funds</p>
+          <p className={styles.fine}>Unaudited - do not use with real funds</p>
           <a className={styles.topLink} href="#main">Back to top ↑</a>
         </div>
       </footer>

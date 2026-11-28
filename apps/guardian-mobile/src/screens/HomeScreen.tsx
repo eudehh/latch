@@ -33,6 +33,6 @@ export function HomeScreen({ vaults, requests, decimals, onRequests, onFreeze, o
     </DarkPanel>
     {ready && vaults.length === 0 && <DataState title="Your guardian key is ready" detail="No supported vault names this wallet as guardian yet. Share its address from Settings when the owner creates a vault." />}
     <View style={shared.section}><SectionHeader title="Pending requests" onSeeAll={onRequests} />{ready && <RequestList rows={live.slice(0, 4)} onSelect={onSelectRequest} />}</View>
-    <Text style={shared.muted}>Devnet · Hackathon prototype · Unaudited</Text>
+    <Text style={shared.muted}>Devnet · Unaudited</Text>
   </>;
 }

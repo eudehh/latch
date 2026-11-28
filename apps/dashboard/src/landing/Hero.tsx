@@ -17,7 +17,7 @@ export function Hero() {
           <LandingLink>Try Latch <span aria-hidden="true">↗</span></LandingLink>
           <LandingLink href="#demo" secondary>Watch the demo</LandingLink>
         </div>
-        <p className={styles.strip}>Built on Solana · Open source · Unaudited prototype</p>
+        <p className={styles.strip}>Built on Solana · Open source · Devnet</p>
       </div>
     </section>
   );

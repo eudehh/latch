@@ -9,7 +9,7 @@ export function FinalCta() {
       <LogoMark className={styles.mark} />
       <p className={styles.eyebrow}>Calm by design.</p>
       <h2 id="cta-title">Your assets.<br />{" "}Your rules. Your control.</h2>
-      <p className={styles.copy}>Explore the prototype with devnet tokens.</p>
+      <p className={styles.copy}>Explore Latch with devnet tokens.</p>
       <CasaLink />
     </section>
   );

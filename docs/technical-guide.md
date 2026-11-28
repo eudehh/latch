@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-This guide describes the checked-in prototype. Source review does not establish that a deployed binary matches this checkout, and recorded measurements are not production guarantees.
+This guide describes the checked-in code. Source review does not establish that a deployed binary matches this checkout, and recorded measurements are not production guarantees.
 
 ## Program layout
 
@@ -30,7 +30,7 @@ Existing implementation boundaries:
 - **Independent accounts:** `Vault` holds per-owner/mint state without a global state account; request PDAs derive from vault + nonce. The trusted list is bounded by `MAX_TRUSTED_ADDRESSES` (10) ([vault.rs:21](../programs/veto/src/state/vault.rs#L21), [pda.ts:18](../sdk/src/pda.ts#L18), [constants.rs:18](../programs/veto/src/constants.rs#L18)).
 - **One outflow helper:** `transfer_from_vault` signs `transfer_checked` with vault PDA seeds ([token.rs:9](../programs/veto/src/token.rs#L9)).
 - **Emergency behavior:** `Vault.freeze` is idempotent; `FreezeAll.handle` rejects an unauthorized account and fails the whole transaction ([vault.rs:93](../programs/veto/src/state/vault.rs#L93), [freeze_all.rs:18](../programs/veto/src/instructions/emergency/freeze_all.rs#L18)).
-- **Token boundary:** `CreateVault.token_program` accepts classic SPL Token, excluding Token-2022 extension behavior in this prototype ([create_vault.rs:45](../programs/veto/src/instructions/lifecycle/create_vault.rs#L45)).
+- **Token boundary:** `CreateVault.token_program` accepts classic SPL Token, excluding Token-2022 extension behavior in this version ([create_vault.rs:45](../programs/veto/src/instructions/lifecycle/create_vault.rs#L45)).
 
 See the [README roles table](../README.md#what-it-is) for signer requirements and the [README withdrawal paths](../README.md#withdrawal-paths) for request invalidation.
 

@@ -12,7 +12,7 @@ export function PageFooter() {
         <p>Move only when you allow it.</p>
         <nav aria-label="Footer"><a href="#security-model">Security model</a><a href="#limits">Honest limits</a><a href="#developers">Developers</a></nav>
       </div>
-      <div className={styles.fine}><p>Prototype · unaudited · do not use with real funds</p><p>Only assets deposited in a vault follow its rules.</p></div>
+      <div className={styles.fine}><p>Unaudited · do not use with real funds</p><p>Only assets deposited in a vault follow its rules.</p></div>
     </footer>
   );
 }

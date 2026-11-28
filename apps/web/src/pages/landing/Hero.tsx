@@ -15,7 +15,7 @@ export function Hero() {
           <LandingLink>Try it on devnet <span aria-hidden="true">↗</span></LandingLink>
           <LandingLink href="#demo" secondary>Watch the demo</LandingLink>
         </div>
-        <p className={styles.strip}>Solana devnet prototype · Open source · Unaudited</p>
+        <p className={styles.strip}>Solana devnet · Open source · Unaudited</p>
         <AttackCard />
       </div>
       <a href="#how" className={styles.scroll} aria-label="Explore how Latch works"><span aria-hidden="true">↓</span></a>

@@ -44,7 +44,7 @@ Latch is a wallet-agnostic defense protocol for assets deposited into Solana vau
 
 **In standard mode, a stolen owner key can still withdraw after the timelock unless someone cancels the request or freezes the vault. Strict mode also requires guardian approval of that exact delayed request.** In either mode, existing trusted destinations remain eligible for instant withdrawals within the cumulative limit. Guardian rotation also requires the new guardian to sign.
 
-> Hackathon prototype. Not audited. Do not use with real funds.
+> Not audited. Do not use with real funds.
 
 ## Screens
 
@@ -126,7 +126,7 @@ make sdk                                     # SDK typecheck + unit / validator 
 make watchtower                              # Watchtower typecheck + unit / validator tests
 ```
 
-`make build` uses `anchor build --arch v0`; keep that target for the prototype's devnet-compatible build. `make setup` optionally enables the repository's secret-blocking pre-commit hook.
+`make build` uses `anchor build --arch v0`; keep that target for the devnet-compatible build. `make setup` optionally enables the repository's secret-blocking pre-commit hook.
 
 Start the Watchtower in another terminal, after building the SDK:
 
@@ -187,7 +187,7 @@ Health and counters are available at `GET /healthz` and `GET /metrics`, includin
 |---|---|
 | [Technical guide](docs/technical-guide.md) | Program layout, SDK example, Watchtower rules, build and test coverage |
 | [Attack demo guide](scripts/demo/README.md) | Scenario setup, replay, exit conditions and devnet smoke test |
-| [Product brief](PRODUCT.md) | Brand, voice, product constraints and prototype boundaries; its localnet-only deployment note predates the recorded devnet deployment |
+| [Product brief](PRODUCT.md) | Brand, voice, product constraints and boundaries; its localnet-only deployment note predates the recorded devnet deployment |
 | [Working guide](AGENTS.md) | Repository conventions and verification commands |
 
 ## Secrets policy
@@ -203,7 +203,7 @@ Never commit keypairs, wallets, `.env` files or API tokens. `.gitignore` exclude
 - Watchtower authorization does not enforce key distinctness. Use a separate restricted key; reusing an owner or guardian key also gives it that role's permissions. Automation depends on RPC availability, service operation and fees.
 - Trusted recipients, the safe address, the mint's freeze authority and the program upgrade authority remain trust assumptions.
 - There is no unilateral owner bypass if the guardian is lost. A guardian-loss recovery mechanism remains unspecified.
-- The MVP uses classic SPL Token; Token-2022 extensions, price feeds, audits and production guarantees are outside the current prototype.
+- The MVP uses classic SPL Token; Token-2022 extensions, price feeds, audits and production guarantees are outside the current scope.
 
 Inspired by [BTC Guard](https://devpost.com/software/btc-guard), adapted to Solana's programmable authorization instead of a mempool fee race.
 
@@ -219,7 +219,7 @@ The repository records the Dev3pack Global Hackathon as 27–29 November 2026. A
 
 ## Roadmap
 
-- [x] Anchor program, wallet-agnostic SDK and restricted Watchtower prototype.
+- [x] Anchor program, wallet-agnostic SDK and restricted Watchtower.
 - [x] Owner web app and browser guardian with co-signing.
 - [x] Recorded devnet deployment and smoke flow.
 - [ ] Publish the live app URL and demo video.

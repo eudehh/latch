@@ -28,7 +28,7 @@ Protection enforced on-chain by the Latch program (`veto` in code): destination 
 
 - Users connect an existing wallet; the guardian often uses a second device.
 - Key moments: creating a vault (owner + guardian co-sign), depositing, reviewing a pending withdrawal, an emergency (freeze → rescue).
-- Network: prototype runs on localnet; the program is not yet deployed to devnet. The active cluster must always be visible.
+- Network: it runs on localnet; the program is not yet deployed to devnet. The active cluster must always be visible.
 
 ## Capabilities and Constraints
 
@@ -42,7 +42,7 @@ Not available, must not be faked:
 Rules the UI must keep:
 - Connecting a wallet never implies protection. Only assets deposited in a vault are protected.
 - Distinguish: connected wallet · SDK/RPC status · configured vault · deposited assets · vault status · Watchtower monitoring · owner/guardian permissions.
-- Prototype, unaudited. Never imply production readiness or an audit.
+- Unaudited. Never imply production readiness or an audit.
 - MVP: one supported SPL mint, classic SPL Token program only.
 
 ## Brand Commitments
@@ -53,7 +53,7 @@ Rules the UI must keep:
 
 ## Evidence on Hand
 
-No customers, testimonials, audits, TVL, or usage numbers exist; none may be invented. Measured: Watchtower detection-to-freeze ~0.5 s on a local validator (not a mainnet guarantee). Hackathon prototype.
+No customers, testimonials, audits, TVL, or usage numbers exist; none may be invented. Measured: Watchtower detection-to-freeze ~0.5 s on a local validator (not a mainnet guarantee).
 
 ## Product Principles
 
