@@ -1,0 +1,20 @@
+.problem {
+  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+  font-weight: var(--weight-display);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-title);
+}
+
+.problem > span {
+  display: block;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  letter-spacing: var(--tracking-ui);
+}
+
+.problem strong {
+  color: var(--text-secondary);
+  font-weight: var(--weight-display);
+}

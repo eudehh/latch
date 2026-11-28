@@ -1,0 +1,10 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.card { padding: var(--space-8); border-radius: var(--casa-radius-card); background: var(--casa-dark-card); }
+.card > svg { color: var(--casa-violet-light); margin-bottom: var(--space-12); }
+.device { color: var(--casa-inverse-muted); font-size: var(--text-xs); margin-bottom: var(--space-3); }
+.card h3 { font-family: var(--casa-serif); font-size: var(--casa-card-title); font-weight: var(--weight-regular); line-height: var(--casa-card-leading); letter-spacing: var(--casa-display-tracking); }
+.permission { margin-top: var(--space-6); }
+.permission h4 { margin: 0 0 var(--space-2); color: var(--casa-inverse-muted); font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: var(--casa-eyebrow-tracking); }
+.permission p { color: var(--casa-inverse-body); font-size: var(--text-md); }
+.note { margin-top: var(--space-8); max-width: 58rem; color: var(--casa-inverse-muted); font-size: var(--text-sm); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .card > svg { margin-bottom: var(--space-6); } }

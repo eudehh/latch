@@ -1,0 +1,33 @@
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(var(--casa-hero-height), calc(100svh - var(--space-12)));
+  margin: 0 var(--casa-inset);
+  top: var(--casa-inset);
+  padding: calc(var(--space-16) * 3) var(--space-6) calc(var(--space-16) * 2);
+  overflow: hidden;
+  border-radius: var(--casa-radius-hero);
+  background: var(--casa-warm);
+}
+.copy { position: relative; z-index: 1; max-width: 58rem; text-align: center; }
+.eyebrow { margin-bottom: var(--space-8); font-size: var(--text-2xs); font-weight: var(--casa-weight-bold); letter-spacing: var(--casa-eyebrow-tracking); text-transform: uppercase; }
+.copy h1 { font-family: var(--casa-serif); font-size: var(--casa-display); font-weight: var(--weight-regular); line-height: var(--casa-display-leading); letter-spacing: var(--casa-display-tracking); }
+.copy h1 span { color: var(--casa-violet); }
+.lede { margin-top: var(--space-8); font-size: var(--text-lg); line-height: var(--casa-lede-leading); color: var(--casa-muted); }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.disclosure { margin-top: var(--space-5); color: var(--casa-muted); font-size: var(--text-xs); }
+.leftArt, .rightArt { position: absolute; width: 29rem; pointer-events: none; }
+.leftArt { left: -13rem; bottom: -1rem; transform: rotate(-16deg); }
+.rightArt { right: -13rem; top: 8rem; transform: rotate(18deg); }
+.scroll { position: absolute; bottom: var(--space-8); left: calc(50% - var(--space-6)); display: grid; place-items: center; width: var(--space-12); height: var(--space-12); border: 1px solid var(--casa-line); border-radius: var(--casa-pill); }
+@media (min-width: 1600px) { .leftArt { left: -5rem; } .rightArt { right: -5rem; } }
+@media (max-width: 1050px) { .leftArt, .rightArt { opacity: 0.25; width: 24rem; } .leftArt { left: -15rem; } .rightArt { right: -15rem; } }
+@media (max-width: 600px) {
+  .hero { min-height: 49rem; padding-inline: var(--space-5); }
+  .eyebrow { font-size: var(--text-2xs); }
+  .desktopBreak { display: none; }
+  .lede { font-size: var(--text-md); }
+  .leftArt { bottom: -7rem; left: -12rem; }
+  .rightArt { top: auto; bottom: -7rem; right: -12rem; }
+}

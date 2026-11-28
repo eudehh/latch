@@ -1,0 +1,34 @@
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-md);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--surface-ink);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-ink);
+}
+
+.primary:hover {
+  background: var(--surface-ink-hover);
+}
+
+.secondary {
+  padding-inline: var(--space-2);
+  color: var(--text-secondary);
+}
+
+.secondary:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.primary:focus-visible, .secondary:focus-visible {
+  box-shadow: var(--focus-ring);
+}

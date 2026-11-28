@@ -1,0 +1,125 @@
+.hero {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.inner {
+  position: relative;
+  width: var(--public-width);
+  margin-inline: auto;
+  padding: calc(var(--space-16) * 2) var(--public-inset);
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.inner::before, .inner::after {
+  content: "+";
+  position: absolute;
+  bottom: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  transform: translate(-50%, 50%);
+  color: var(--text-secondary);
+  z-index: 3;
+}
+
+.inner::before {
+  left: 0;
+}
+
+.inner::after {
+  left: 100%;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.eyebrow span {
+  font-size: var(--text-xl);
+}
+
+.title {
+  font-size: clamp(var(--text-3xl), 5.5vw, var(--text-display));
+  font-weight: var(--weight-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: nowrap;
+}
+
+.title span {
+  color: var(--text-secondary);
+}
+
+.lede {
+  margin-top: var(--space-8);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+}
+
+.description {
+  max-width: calc(var(--space-16) * 7);
+  margin-top: var(--space-3);
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.disclosure {
+  margin-top: var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    grid-template-columns: 1fr;
+    padding-block: calc(var(--space-16) + var(--space-8));
+  }
+  .inner > :last-child {
+    max-width: calc(var(--space-16) * 7);
+    width: 100%;
+    justify-self: center;
+  }
+  .title {
+    font-size: clamp(var(--text-2xl), 7.5vw, var(--text-display));
+  }
+}
+
+@media (max-width: 700px) {
+  .inner {
+    padding-block: var(--space-16);
+    gap: var(--space-8);
+  }
+  .title {
+    font-size: clamp(var(--text-2xl), 8.5vw, var(--text-3xl));
+  }
+  .eyebrow {
+    font-size: var(--text-xs);
+  }
+  .lede {
+    font-size: var(--text-lg);
+  }
+  .actions {
+    gap: var(--space-3);
+  }
+}

@@ -1,0 +1,5 @@
+.section { display: flex; flex-direction: column; align-items: center; padding: var(--casa-section-space) var(--space-6); margin-inline: var(--casa-inset); border-radius: var(--casa-radius-hero); text-align: center; background: var(--casa-warm); }
+.mark { color: var(--casa-violet); width: var(--space-12); height: var(--space-12); margin-bottom: var(--space-6); }
+.eyebrow { margin-bottom: var(--space-6); font-size: var(--text-2xs); font-weight: var(--casa-weight-bold); text-transform: uppercase; letter-spacing: var(--casa-eyebrow-tracking); }
+.section h2 { font-family: var(--casa-serif); font-size: var(--casa-heading); font-weight: var(--weight-regular); line-height: var(--casa-heading-leading); letter-spacing: var(--tracking-title); }
+.copy { margin-block: var(--space-6) var(--space-8); color: var(--casa-muted); font-size: var(--text-lg); }

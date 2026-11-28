@@ -1,0 +1,18 @@
+.rows { display: grid; gap: var(--space-12); }
+.row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-16); }
+.copy { max-width: 26rem; }
+.copy h3 { font-size: var(--text-xl); font-weight: var(--casa-weight-semibold); letter-spacing: var(--tracking-ui); line-height: var(--casa-ui-leading); }
+.copy p { margin-top: var(--space-5); color: var(--casa-muted); }
+.copy a { display: inline-flex; gap: var(--space-4); margin-top: var(--space-6); color: var(--casa-violet); font-weight: var(--weight-medium); text-decoration: none; }
+.copy a:hover { text-decoration: underline; }
+.visual { padding: var(--space-8); background: var(--casa-warm); border-radius: var(--casa-radius-card); }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); color: var(--casa-muted); font-size: var(--text-xs); margin-bottom: var(--space-6); }
+.sheet { background: var(--casa-white); border-radius: var(--casa-radius-chip); box-shadow: var(--casa-shadow-card); padding: var(--space-6); }
+.sheetHeading { display: flex; gap: var(--space-3); align-items: center; margin-bottom: var(--space-6); font-weight: var(--casa-weight-semibold); }
+.policy { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; padding-block: var(--space-4); border-top: 1px solid var(--casa-line); font-size: var(--text-sm); }
+.policy > span:last-child { display: inline-flex; gap: var(--space-2); align-items: center; }
+.timeline { display: flex; justify-content: space-between; gap: var(--space-2); list-style: none; padding: var(--space-5) 0; margin: 0; font-size: var(--text-xs); }
+.timeline li { padding-top: var(--space-3); border-top: 2px solid var(--casa-violet); flex: 1; }
+.guardian { display: flex; gap: var(--space-3); align-items: center; background: var(--casa-warm); border-radius: var(--casa-radius-chip); padding: var(--space-4); font-size: var(--text-sm); }
+.guardian p { margin-top: var(--space-1); color: var(--casa-muted); font-size: var(--text-xs); }
+@media (max-width: 800px) { .row { grid-template-columns: 1fr; gap: var(--space-6); } .visual { padding: var(--space-5); } .copy { max-width: none; } }

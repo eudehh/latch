@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12) var(--space-16); }
+.limit { display: flex; align-items: flex-start; gap: var(--space-5); }
+.limit > svg { flex-shrink: 0; margin-top: var(--space-1); color: var(--casa-violet); }
+.limit h3 { font-size: var(--text-xl); font-weight: var(--casa-weight-semibold); line-height: var(--casa-ui-leading); }
+.limit p { margin-top: var(--space-4); color: var(--casa-muted); font-size: var(--text-md); max-width: 30rem; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: var(--space-8); } }

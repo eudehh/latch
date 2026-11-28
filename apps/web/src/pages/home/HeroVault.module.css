@@ -1,0 +1,133 @@
+.visual {
+  position: relative;
+  padding: var(--space-10) var(--space-4) var(--space-4);
+}
+
+.contours {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--space-16) * 8);
+  height: calc(var(--space-16) * 8);
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  color: var(--mist);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.vault {
+  position: relative;
+  border: 1px solid var(--rim);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-2);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.label > :last-child {
+  margin-left: auto;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+}
+
+.identity p {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-snug);
+}
+
+.identity p span {
+  color: var(--text-secondary);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-xs);
+}
+
+.rule > span {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+}
+
+.waiting > :last-child {
+  margin-left: auto;
+}
+
+.waiting strong {
+  font-weight: var(--weight-medium);
+}
+
+.guardian {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: calc(-1 * var(--space-2));
+  margin-left: var(--space-8);
+  margin-right: calc(-1 * var(--space-2));
+  padding: var(--space-4);
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-1);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+}
+
+.guardian strong {
+  color: var(--text-secondary);
+  font-weight: var(--weight-regular);
+}
+
+.fingerprint {
+  padding: var(--space-3);
+  background: var(--lavender);
+  border-radius: var(--radius-xs);
+}
+
+.visual figcaption {
+  position: relative;
+  text-align: center;
+  margin-top: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  .visual {
+    width: 100%;
+    max-width: calc(var(--space-16) * 6);
+    margin-inline: auto;
+  }
+  .contours {
+    width: calc(var(--space-16) * 6);
+    height: calc(var(--space-16) * 6);
+  }
+}
