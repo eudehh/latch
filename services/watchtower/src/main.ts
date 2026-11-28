@@ -49,7 +49,7 @@ async function main() {
   );
 
   await watchtower.start();
-  const http = await startHttpServer(watchtower, cfg.httpPort);
+  const http = await startHttpServer(watchtower, cfg.httpPort, cfg.httpHost);
   logger.info("http listening", { port: cfg.httpPort });
 
   const shutdown = async (signal: string) => {

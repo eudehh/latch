@@ -17,6 +17,7 @@ export interface Config {
   keypairPath?: string;
   webhookUrl?: string;
   shard: Shard;
+  httpHost: string;
   httpPort: number;
   dataDir: string;
   concurrency: number;
@@ -31,6 +32,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     keypairPath: env.VETO_WATCHTOWER_KEYPAIR || undefined,
     webhookUrl: env.VETO_WEBHOOK_URL || undefined,
     shard: parseShard(env.VETO_SHARD),
+    httpHost: env.VETO_HTTP_HOST || "127.0.0.1",
     httpPort: int(env, "VETO_HTTP_PORT", 9464),
     dataDir: env.VETO_DATA_DIR || ".watchtower-data",
     concurrency: int(env, "VETO_CONCURRENCY", 16),
