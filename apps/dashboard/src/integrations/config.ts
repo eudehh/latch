@@ -7,6 +7,8 @@ import type { Cluster } from "@/contracts/models";
 export interface AppConfig {
   cluster: Cluster;
   rpcUrl: string;
+  /** Set when RPC goes through this app's proxy, which cannot carry websocket subscriptions. */
+  wsUrl?: string;
   /** The single supported mint, or null when not configured yet. */
   mint: string | null;
   mintSymbol: string;
@@ -20,6 +22,9 @@ export interface AppConfig {
 }
 
 type Env = Record<string, string | undefined>;
+
+const PUBLIC_RPC: Record<Cluster, string> = { devnet: "https://api.devnet.solana.com", localnet: "http://127.0.0.1:8899" };
+const PUBLIC_WS: Record<Cluster, string> = { devnet: "wss://api.devnet.solana.com", localnet: "ws://127.0.0.1:8900" };
 
 // Next inlines NEXT_PUBLIC_* only for static `process.env.NAME` reads, so each one is listed.
 const PUBLIC_ENV: Env = {
@@ -35,7 +40,10 @@ const PUBLIC_ENV: Env = {
 export function readConfig(env: Env = PUBLIC_ENV): AppConfig {
   const issues: string[] = [];
   const cluster: Cluster = env.NEXT_PUBLIC_SOLANA_CLUSTER === "devnet" ? "devnet" : "localnet";
-  const rpcUrl = env.NEXT_PUBLIC_RPC_URL || (cluster === "devnet" ? "https://api.devnet.solana.com" : "http://127.0.0.1:8899");
+  const configured = env.NEXT_PUBLIC_RPC_URL || PUBLIC_RPC[cluster];
+  // A path such as "/api/rpc" targets this app's server-side proxy, which keeps the provider key off the client.
+  const proxied = configured.startsWith("/");
+  const rpcUrl = !proxied ? configured : typeof window === "undefined" ? PUBLIC_RPC[cluster] : `${window.location.origin}${configured}`;
 
   const mint = validKey(env.NEXT_PUBLIC_VETO_MINT);
   if (!mint) issues.push("No supported token mint is configured (NEXT_PUBLIC_VETO_MINT).");
@@ -45,6 +53,7 @@ export function readConfig(env: Env = PUBLIC_ENV): AppConfig {
   return {
     cluster,
     rpcUrl,
+    wsUrl: proxied ? PUBLIC_WS[cluster] : undefined,
     mint,
     mintSymbol: env.NEXT_PUBLIC_MINT_SYMBOL || "TOKEN",
     mintDecimals: Number.isInteger(decimals) && decimals >= 0 && decimals <= 18 ? decimals : 6,

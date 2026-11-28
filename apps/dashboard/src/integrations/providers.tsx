@@ -37,7 +37,7 @@ const queryClient = new QueryClient({
 export function AppProviders({ children, config = readConfig() }: { children: ReactNode; config?: AppConfig }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <ConnectionProvider endpoint={config.rpcUrl} config={{ commitment: "confirmed" }}>
+      <ConnectionProvider endpoint={config.rpcUrl} config={{ commitment: "confirmed", wsEndpoint: config.wsUrl }}>
         {/* Empty list: Wallet Standard wallets (Phantom, Solflare, Backpack, Seed Vault) register themselves. */}
         <WalletProvider wallets={[]} autoConnect>
           <IntegrationsBridge config={config}>{children}</IntegrationsBridge>
