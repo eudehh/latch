@@ -27,3 +27,4 @@ sdk/dist
 apps/web/dist
 apps/web/.preview-tmp/
 .pnpm-store/
+.vercel

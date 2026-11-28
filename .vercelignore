@@ -1,0 +1,14 @@
+node_modules
+.pnpm-store
+target
+.anchor
+test-ledger
+.watchtower-data
+apps/web/dist
+apps/web/.preview-tmp
+**/.env
+**/.env.*
+!**/.env.example
+**/*keypair*.json
+**/id.json
+**/wallet*.json
