@@ -1,0 +1,17 @@
+.title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-title);
+}
+
+.body {
+  margin: var(--space-2) 0 var(--space-5);
+  color: var(--text-secondary);
+  max-width: 44rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

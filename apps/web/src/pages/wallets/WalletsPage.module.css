@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 64rem;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-title);
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-4);
+}
