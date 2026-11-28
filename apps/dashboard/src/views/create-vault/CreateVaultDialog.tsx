@@ -7,12 +7,12 @@ import { useState } from "react";
 
 import { Modal } from "@/components/latch/Modal";
 import { CosignDialog } from "@/cosign/CosignDialog";
-import { validateVaultForm, type ValidatedVaultForm, type VaultFormErrors, type VaultFormInput } from "@/domain/vault-form";
+import type { ValidatedVaultForm } from "@/domain/vault-form";
 import { useIntegrations } from "@/integrations/providers";
 import { qk } from "@/queries/hooks";
 import { setLabel } from "@/state/app-state";
 
-import { VaultForm } from "./VaultForm";
+import { VaultWizard } from "./VaultWizard";
 
 export interface CreateVaultDialogProps {
   owner: string;
@@ -23,32 +23,13 @@ export interface CreateVaultDialogProps {
 export function CreateVaultDialog({ owner, onClose, onCreated }: CreateVaultDialogProps) {
   const { config, veto, reads } = useIntegrations();
   const { signTransaction } = useWallet();
-  const [input, setInput] = useState<VaultFormInput>({
-    guardian: "",
-    safeAddress: "",
-    dailyLimit: "100",
-    delaySeconds: 86_400,
-    mode: "strict",
-    trusted: [],
-    watchtower: false,
-  });
-  const [errors, setErrors] = useState<VaultFormErrors>({ destinations: [] });
   const [review, setReview] = useState<ValidatedVaultForm | null>(null);
   const mint = config.mint;
   const disabledReason = !mint
     ? "A supported token mint must be configured before creating a vault."
     : !signTransaction
       ? "Connect an owner wallet that can sign transactions."
-      : input.watchtower && !config.watchtower
-        ? "A watchtower key must be configured before opting in."
-        : undefined;
-
-  function submit() {
-    if (disabledReason) return;
-    const result = validateVaultForm(input, owner, config.mintDecimals);
-    if (result.ok) setReview(result.value);
-    else setErrors(result.errors);
-  }
+      : undefined;
 
   if (review && mint) {
     const guardian = new PublicKey(review.guardian);
@@ -92,15 +73,15 @@ export function CreateVaultDialog({ owner, onClose, onCreated }: CreateVaultDial
   }
 
   return (
-    <Modal open onClose={onClose} wide title="Create your vault" description="Set the rules on-chain. Your owner wallet and guardian must both sign before the vault exists.">
-      <VaultForm
-        input={input}
-        onChange={setInput}
-        errors={errors}
-        onSubmit={submit}
+    <Modal open onClose={onClose} wide title="Create your vault" description="Four short steps. Your rules are enforced on-chain, not by this app.">
+      <VaultWizard
+        owner={owner}
+        decimals={config.mintDecimals}
         symbol={config.mintSymbol}
         watchtowerConfigured={config.watchtower !== null}
         disabledReason={disabledReason}
+        onCancel={onClose}
+        onReady={setReview}
       />
     </Modal>
   );
