@@ -9,6 +9,9 @@ import type { Address, Reachability, VaultModel, WatchtowerService } from "@/con
 import { parseWatchTarget, type WatchTarget } from "@/domain/viewer";
 import { useIntegrations } from "@/integrations/providers";
 
+// The vault changes from other devices (guardian co-sign, watchtower freeze), so mutations here cannot be the only refresh.
+const VAULT_POLL_MS = 5_000;
+
 export const qk = {
   vault: (address: Address) => ["vault", address] as const,
   vaultsByOwner: (owner: Address) => ["vaults", "owner", owner] as const,
@@ -56,6 +59,7 @@ export function useSubjectVault() {
     queryKey: qk.vault(address ?? "none"),
     queryFn: () => reads.getVault(address as string),
     enabled: address !== null,
+    refetchInterval: VAULT_POLL_MS,
   });
   const watching = target !== null;
   const resolving = watching && resolved.isPending;
@@ -89,6 +93,7 @@ export function useOwnVault() {
     queryKey: qk.vault(address ?? "none"),
     queryFn: () => reads.getVault(address!),
     enabled: address !== null,
+    refetchInterval: VAULT_POLL_MS,
   });
 }
 
