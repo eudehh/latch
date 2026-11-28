@@ -2,6 +2,7 @@ import { PublicKey } from "@solana/web3.js";
 import type { TransactionSigner, VaultRef, Veto } from "@veto/sdk";
 
 import type { VaultModel } from "@/contracts/models";
+import { rescueToSafeAddress } from "@/integrations/token-accounts";
 
 export function refOf(vault: VaultModel): VaultRef {
   return {
@@ -18,7 +19,7 @@ export function guardianActions(veto: Veto, vault: VaultModel) {
   return {
     freeze: (signer: TransactionSigner) => veto.freeze(ref.address, signer),
     unfreeze: (signer: TransactionSigner, revokeWatchtower: boolean) => veto.unfreeze(ref, signer, revokeWatchtower),
-    rescue: (signer: TransactionSigner) => veto.rescue(ref, signer, new PublicKey(vault.policy.safeAddress)),
+    rescue: (signer: TransactionSigner) => rescueToSafeAddress(veto, ref, signer, new PublicKey(vault.policy.safeAddress)),
     approve: (signer: TransactionSigner, request: string) => veto.approveWithdrawal(ref, signer, new PublicKey(request)),
     cancel: (signer: TransactionSigner, request: string) => veto.cancelWithdrawal(ref, signer, new PublicKey(request)),
     revokeWatchtower: async (signer: TransactionSigner) =>

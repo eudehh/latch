@@ -3,10 +3,12 @@ import { useState } from "react";
 
 import type { VaultModel } from "@/contracts/models";
 import { parseAmount } from "@/domain/amount";
-import { destinationTokenAccount, validateWithdrawal, withdrawalPath } from "@/domain/withdrawal";
+import { validateWithdrawal, withdrawalPath } from "@/domain/withdrawal";
 import { useIntegrations } from "@/integrations/providers";
+import { requestWithdrawalTo, withdrawTrustedTo } from "@/integrations/token-accounts";
 import { qk, useConnectedAddress } from "@/queries/hooks";
 import { useTransaction } from "@/queries/use-transaction";
+import { refOf } from "@/guardian/guardian-actions";
 import { useNow } from "@/pages/requests/useNow";
 import { Button, Dialog } from "@/ui";
 
@@ -39,12 +41,12 @@ export function WithdrawDialog({ open, onClose, vault }: WithdrawDialogProps) {
   async function submit() {
     if (transaction.busy || validation.raw === undefined || !validation.address || !path) return;
     const raw = validation.raw;
-    const target = new PublicKey(destinationTokenAccount(validation.address, vault.mint));
+    const target = new PublicKey(validation.address);
     const confirmed = await transaction.execute({
       title: path.kind === "instant" ? "Withdraw tokens" : "Request withdrawal",
       run: (signer) => path.kind === "instant"
-        ? veto.withdrawTrusted({ address: new PublicKey(vault.address), owner: new PublicKey(vault.owner), mint: new PublicKey(vault.mint), tokenAccount: new PublicKey(vault.tokenAccount) }, signer, target, raw)
-        : veto.requestWithdrawal(new PublicKey(vault.address), signer, target, raw),
+        ? withdrawTrustedTo(veto, refOf(vault), signer, target, raw)
+        : requestWithdrawalTo(veto, new PublicKey(vault.address), signer, target, raw),
       invalidate: [qk.vault(vault.address), qk.requests(vault.address), qk.activity(vault.address)],
     });
     if (confirmed) {

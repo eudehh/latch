@@ -5,7 +5,6 @@ import type { TransactionSigner } from "@veto/sdk";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { VaultModel } from "@/contracts/models";
-import { destinationTokenAccount } from "@/domain/withdrawal";
 import type { TransactionSpec } from "@/queries/use-transaction";
 
 import { WithdrawDialog } from "./WithdrawDialog";
@@ -18,7 +17,8 @@ vi.mock("@/queries/hooks", () => ({
   useConnectedAddress: mocks.connected,
   qk: { vault: (id: string) => ["vault", id], requests: (id: string) => ["requests", id], activity: (id: string) => ["activity", id] },
 }));
-vi.mock("@/integrations/providers", () => ({ useIntegrations: () => ({ veto: { withdrawTrusted: mocks.instant, requestWithdrawal: mocks.delayed } }) }));
+vi.mock("@/integrations/providers", () => ({ useIntegrations: () => ({ veto: {} }) }));
+vi.mock("@/integrations/token-accounts", () => ({ withdrawTrustedTo: mocks.instant, requestWithdrawalTo: mocks.delayed }));
 vi.mock("@/queries/use-transaction", () => ({ useTransaction: () => ({ busy: false, execute: mocks.execute }) }));
 
 const key = (n: number) => new PublicKey(new Uint8Array(32).fill(n)).toBase58();
@@ -46,14 +46,14 @@ async function fill(destination: string, value: string) {
 }
 
 describe("withdraw dialog", () => {
-  it("previews instant routing and sends exact base units to the wallet's token account", async () => {
+  it("previews instant routing and sends exact base units to the trusted wallet", async () => {
     const close = vi.fn();
     render(<WithdrawDialog open vault={vault} onClose={close} />);
     await fill(key(6), "0.1");
     expect(screen.getByText("Instant")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Withdraw now" }));
     await waitFor(() => expect(close).toHaveBeenCalledOnce());
-    expect(mocks.instant).toHaveBeenCalledWith(expect.any(Object), signer, new PublicKey(destinationTokenAccount(key(6), vault.mint)), 100_000n);
+    expect(mocks.instant).toHaveBeenCalledWith(expect.any(Object), expect.any(Object), signer, new PublicKey(key(6)), 100_000n);
     expect(mocks.delayed).not.toHaveBeenCalled();
   });
 
