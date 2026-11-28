@@ -1,0 +1,71 @@
+.identity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, var(--pearl) 55%, var(--lavender));
+  border: 1px solid var(--rim);
+  box-shadow: var(--highlight);
+  color: var(--carbon);
+}
+
+.md .avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.sm .avatar {
+  width: 2rem;
+  height: 2rem;
+}
+
+.avatar img {
+  border-radius: 6px;
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+  line-height: var(--leading-snug);
+}
+
+.name {
+  font-weight: var(--weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.copy {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-tertiary);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.copy:hover {
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+}
+
+.copy:focus-visible {
+  border-radius: var(--radius-pill);
+}

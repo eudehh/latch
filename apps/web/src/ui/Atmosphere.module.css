@@ -1,0 +1,97 @@
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(165deg, #efe5ef 0%, var(--pearl) 38%, #f4e7e0 72%, #ece3f0 100%);
+}
+
+/* Soft light fields: lavender upper-left, peach low, mist right. */
+.field {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(38% 32% at 18% 22%, rgb(221 212 236 / 0.95), transparent 70%),
+    radial-gradient(34% 30% at 62% 92%, rgb(245 220 201 / 0.9), transparent 70%),
+    radial-gradient(30% 40% at 96% 48%, rgb(195 184 203 / 0.55), transparent 72%),
+    radial-gradient(26% 24% at 52% 30%, rgb(250 248 246 / 0.7), transparent 70%);
+  filter: blur(30px);
+  animation: drift 60s var(--ease-in-out) infinite alternate;
+}
+
+/* Liquid orbs: translucent spheres with a warm rim of refracted light. */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 30%, rgb(255 255 255 / 0.55), transparent 34%),
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.08), rgb(221 212 236 / 0.25) 70%, rgb(255 255 255 / 0.4) 99%);
+  box-shadow:
+    inset -28px -40px 80px rgb(245 220 201 / 0.55),
+    inset 18px 26px 60px rgb(255 255 255 / 0.65),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 40px 120px -40px rgb(140 120 170 / 0.35);
+  animation: float 48s var(--ease-in-out) infinite alternate;
+}
+
+.orbA {
+  width: 46vmax;
+  height: 46vmax;
+  top: -24vmax;
+  left: -20vmax;
+}
+
+.orbB {
+  width: 62vmax;
+  height: 62vmax;
+  right: -30vmax;
+  bottom: -40vmax;
+  animation-delay: -24s;
+}
+
+.app .orb {
+  opacity: 0.7;
+}
+
+.hero .orbA {
+  width: 54vmax;
+  height: 54vmax;
+  top: -20vmax;
+  left: -24vmax;
+}
+
+.hero .orbB {
+  width: 70vmax;
+  height: 70vmax;
+  right: -26vmax;
+  bottom: -46vmax;
+}
+
+/* Fine grain prevents gradient banding on wide-gamut displays. */
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translate3d(2vmax, 1.5vmax, 0) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .orb {
+    animation: none;
+  }
+}

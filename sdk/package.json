@@ -26,7 +26,8 @@
     "@anchor-lang/core": "^1.2.2",
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "^1.98",
-    "bn.js": "^5.2"
+    "bn.js": "^5.2",
+    "buffer": "^6.0.3"
   },
   "devDependencies": {
     "@types/bn.js": "^5.2.0",

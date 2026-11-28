@@ -1,0 +1,24 @@
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 2.5rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--rim);
+  box-shadow: var(--highlight);
+  white-space: nowrap;
+}
+
+.sep {
+  width: 1px;
+  height: 1rem;
+  background: var(--divider);
+}
+
+@media (max-width: 640px) {
+  .status {
+    display: none;
+  }
+}

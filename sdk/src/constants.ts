@@ -1,3 +1,6 @@
+// Explicit import: browsers have no global Buffer (Node resolves this to its builtin).
+import { Buffer } from "buffer";
+
 import { PublicKey } from "@solana/web3.js";
 
 import idl from "./idl/veto.json" with { type: "json" };

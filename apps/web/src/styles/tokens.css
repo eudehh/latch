@@ -1,0 +1,142 @@
+/*
+ * VETO design tokens. Semantic first: components reference roles
+ * (--surface-*, --text-*, --state-*), never raw palette values.
+ * Light mode only, by brief.
+ */
+:root {
+  /* ---------- palette (brief-pinned) ---------- */
+  --pearl: #f2e8e6;
+  --lavender: #ddd4ec;
+  --peach: #f5dcc9;
+  --mist: #c3b8cb;
+  --frost: #faf8f6;
+  --carbon: #24221f;
+
+  /* ---------- functional (state only, never decoration) ---------- */
+  --protected: #568b73;
+  --pending: #c39a50;
+  --emergency: #ba565c;
+  /* Raw functional colors are FILLS (dots, washes, bars), always paired with icon + text.
+     Pending (#C39A50, brand-pinned) is too light for a mark on its own: its strokes use --pending-ink.
+     Ink variants: same hues, darkened to pass 4.5:1 as text on any glass surface. */
+  --protected-ink: #2f5a47;
+  --pending-ink: #6a4f20;
+  --emergency-ink: #8a333a;
+  --protected-wash: rgb(86 139 115 / 0.13);
+  --pending-wash: rgb(195 154 80 / 0.16);
+  --emergency-wash: rgb(186 86 92 / 0.12);
+
+  /* ---------- text ---------- */
+  --text-primary: var(--carbon);
+  --text-secondary: #4e4750; /* tinted from carbon toward mist, not neutral gray */
+  --text-tertiary: #5b535a;
+  --text-inverse: var(--frost);
+
+  /* ---------- surfaces: liquid glass ---------- */
+  --glass-blur: 28px;
+  --glass-saturate: 1.45;
+  --surface-1: rgb(250 248 246 / 0.62); /* panels */
+  --surface-2: rgb(255 255 255 / 0.5); /* rows, inner fields inside a panel */
+  --surface-3: rgb(250 248 246 / 0.8); /* floating: nav, menus, dialogs, toasts */
+  --surface-solid: #f6f1f0; /* fallback when blur/transparency is unavailable or reduced */
+  --surface-sunken: rgb(195 184 203 / 0.18);
+  --surface-hover: rgb(255 255 255 / 0.55);
+  --surface-pressed: rgb(195 184 203 / 0.28);
+  --surface-ink: var(--carbon); /* primary action */
+  --surface-ink-hover: #3a3733;
+
+  --rim: rgb(255 255 255 / 0.72);
+  --hairline: rgb(36 34 31 / 0.08);
+  --divider: rgb(36 34 31 / 0.07);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(195 184 203 / 0.22);
+
+  /* Depth: offset + soft blur, tinted with the atmosphere (violet-brown), never pure black. */
+  --shadow-1: 0 1px 2px rgb(64 46 76 / 0.05), 0 16px 40px -20px rgb(64 46 76 / 0.22);
+  --shadow-2: 0 2px 6px rgb(64 46 76 / 0.06), 0 28px 64px -24px rgb(64 46 76 / 0.3);
+  --shadow-ink: 0 1px 1px rgb(36 34 31 / 0.25), 0 10px 24px -10px rgb(36 34 31 / 0.45);
+
+  /* ---------- focus ---------- */
+  --focus-ring: 0 0 0 2px var(--frost), 0 0 0 4px var(--carbon);
+
+  /* ---------- type ---------- */
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --weight-display: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --tracking-display: -0.035em;
+  --tracking-title: -0.02em;
+  --tracking-ui: -0.005em;
+  /* Fixed rem scale (product UI): ~1.2 ratio for UI, larger jumps for display. */
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-md: 0.9375rem; /* 15: body */
+  --text-lg: 1.125rem; /* 18 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 2.25rem; /* 36: page titles */
+  --text-3xl: 3.25rem; /* 52: key figures */
+  --text-display: 5rem; /* 80: public hero */
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+
+  /* ---------- space (4px base) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---------- shape: organic, generous ---------- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px; /* panels */
+  --radius-xl: 36px; /* floating shell surfaces */
+  --radius-pill: 999px;
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* exponential ease-out */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+
+  /* ---------- layout ---------- */
+  --sidebar-width: 15rem;
+  --content-max: 82rem;
+  --z-shell: 10;
+  --z-overlay: 50;
+  --z-toast: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+/* Users who ask for less transparency get solid surfaces with the same hierarchy. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface-1: var(--surface-solid);
+    --surface-2: #fbf9f8;
+    --surface-3: #fbf9f8;
+    --glass-blur: 0px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --surface-1: var(--surface-solid);
+    --surface-2: #fbf9f8;
+    --surface-3: #fbf9f8;
+  }
+}
