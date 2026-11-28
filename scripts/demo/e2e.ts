@@ -1,0 +1,327 @@
+import { mkdir, readFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction } from "@solana/web3.js";
+import { createMint, getAccount, getAssociatedTokenAddressSync, getOrCreateAssociatedTokenAccount, mintTo } from "@solana/spl-token";
+import { Veto, findRequestPda, keypairSigner } from "@veto/sdk";
+import { chromium, type BrowserContext, type Page } from "playwright-core";
+
+const usage = "pnpm --filter @veto/demo e2e [--app http://localhost:3217] [--rpc http://127.0.0.1:8899] [--keys <dir>] [--shots <dir>] [--headed]";
+const DECIMALS = 6;
+const UNIT = 10n ** BigInt(DECIMALS);
+const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+const { values } = parseArgs({
+  options: {
+    app: { type: "string", default: "http://localhost:3217" },
+    rpc: { type: "string", default: "http://127.0.0.1:8899" },
+    keys: { type: "string", default: join(homedir(), ".config", "latch-demo") },
+    shots: { type: "string", default: "e2e-shots" },
+    headed: { type: "boolean", default: false },
+    help: { type: "boolean", short: "h" },
+  },
+});
+
+const connection = new Connection(values.rpc, "confirmed");
+let shot = 0;
+const pages: Page[] = [];
+
+async function main(): Promise<void> {
+  if (values.help) return console.log(usage);
+  const host = new URL(values.app).hostname;
+  if (!["localhost", "127.0.0.1"].includes(host)) throw new Error("The test wallet only runs against a local app.");
+  await mkdir(values.shots, { recursive: true });
+
+  const key = (name: string) => loadKeypair(join(values.keys, `${name}.json`));
+  const [mintAuthority, mintKey, savings, safe, watchtower] = await Promise.all(["mint-authority", "mint", "savings", "safe", "watchtower"].map(key));
+  // A fresh owner per run, so every run starts without a vault on the same validator.
+  const owner = Keypair.generate();
+  const mint = await prepare(owner, mintAuthority!, mintKey!);
+  await airdrop(watchtower!.publicKey, 1);
+  console.log(`mint ${mint.toBase58()} (NEXT_PUBLIC_VETO_MINT must match)`);
+
+  const browser = await chromium.launch({ executablePath: CHROME, headless: !values.headed });
+  try {
+    const ownerCtx = await walletContext(browser, owner, "Latch Test Owner");
+    const guardianCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const app = await ownerCtx.newPage();
+    const guardianPage = await guardianCtx.newPage();
+    pages.push(app, guardianPage);
+    app.on("pageerror", (e) => console.log(`[app] ${e.message}`));
+    app.on("console", (m) => ["error", "warning"].includes(m.type()) && console.log(`[app:${m.type()}] ${m.text().slice(0, 300)}`));
+
+    await step("guardian opens the guardian app", async () => {
+      await guardianPage.goto(`${values.app}/guardian`);
+      await guardianPage.waitForFunction(() => localStorage.getItem("veto.guardian.key.v1"));
+      await snap(guardianPage, "guardian-home");
+    });
+    const guardian = await guardianAddress(guardianPage);
+    await airdrop(guardian, 2);
+
+    await step("owner connects the wallet", async () => {
+      await app.goto(`${values.app}/app`);
+      await app.getByRole("button", { name: "Connect wallet" }).first().click();
+      await app.getByRole("button", { name: /Latch Test Owner/ }).click();
+      await app.getByRole("button", { name: /Create vault/ }).first().waitFor();
+      await snap(app, "connected");
+    });
+
+    await step("owner fills the four-step wizard", async () => {
+      await app.getByRole("button", { name: /Create vault/ }).first().click();
+      await app.getByLabel("Guardian address").fill(guardian.toBase58());
+      await snap(app, "wizard-guardian");
+      await app.getByRole("button", { name: "Continue" }).click();
+      await app.getByRole("radio", { name: "100" }).click();
+      await app.getByRole("radio", { name: "1 hour" }).click();
+      await snap(app, "wizard-rules");
+      await app.getByRole("button", { name: "Continue" }).click();
+      await app.getByLabel("Safe address").fill(safe!.publicKey.toBase58());
+      await app.getByRole("button", { name: "Add destination" }).click();
+      await snap(app, "wizard-safety-add");
+      await fillTrusted(app, savings!.publicKey.toBase58());
+      await snap(app, "wizard-safety");
+      await app.getByRole("button", { name: "Continue" }).click();
+      await snap(app, "wizard-review");
+      await app.getByRole("button", { name: "Create and send to guardian" }).click();
+    });
+
+    await cosign(app, guardianPage, "create");
+    const veto = new Veto(connection);
+    const vault = await veto.accounts.fetchVaultFor(owner.publicKey, mint);
+    expect(vault !== null, "vault exists on chain");
+    expect(vault!.guardian.equals(guardian) && vault!.watchtower !== null, "guardian and watchtower are set on chain");
+    const vaultBalance = async () => (await getAccount(connection, vault!.tokenAccount)).amount;
+    const savingsBefore = await tokenBalance(savings!.publicKey, mint);
+    const safeBefore = await tokenBalance(safe!.publicKey, mint);
+    const vaultState = async () => (await veto.accounts.fetchVault(vault!.address))!;
+
+    await step("owner deposits 500", async () => {
+      await app.getByRole("button", { name: "Deposit", exact: true }).click();
+      await app.getByLabel(/^Amount/).fill("500");
+      await snap(app, "deposit");
+      await app.getByRole("button", { name: "Deposit into vault" }).click();
+      await until(async () => (await vaultBalance()) === 500n * UNIT, "vault holds 500");
+      await snap(app, "deposited");
+    });
+
+    await step("instant withdrawal of 50 to the trusted savings wallet", async () => {
+      await withdraw(app, savings!.publicKey.toBase58(), "50", "Withdraw now");
+      await until(async () => (await tokenBalance(savings!.publicKey, mint)) - savingsBefore === 50n * UNIT, "savings received 50");
+      expect((await vaultBalance()) === 450n * UNIT, "vault holds 450");
+    });
+
+    await step("withdrawal above the remaining limit becomes a delayed request", async () => {
+      await withdraw(app, savings!.publicKey.toBase58(), "100", "Request withdrawal");
+      await until(async () => (await vaultState()).nextRequestNonce === 1n, "request opened on chain");
+      expect((await vaultBalance()) === 450n * UNIT, "nothing left the vault yet");
+      await app.goto(`${values.app}/app/requests`);
+      await app.getByText(/100(\.00)? USDC-dev/).first().waitFor();
+      await snap(app, "requests");
+    });
+
+    await step("guardian approves the request from the guardian console", async () => {
+      await guardianPage.goto(`${values.app}/guardian`);
+      await guardianPage.getByRole("button", { name: "Approve", exact: true }).first().click();
+      await snap(guardianPage, "guardian-approve");
+      await guardianPage.getByRole("dialog").getByRole("button", { name: "Approve withdrawal" }).click();
+      const request = findRequestPda(vault!.address, 0n);
+      await until(async () => (await veto.accounts.fetchRequest(request))?.status === "approved", "request approved on chain");
+      await snap(guardianPage, "guardian-approved");
+    });
+
+    const attacker = Keypair.generate();
+    await step("stolen key: attacker requests 300, watchtower freezes the vault", async () => {
+      const started = Date.now();
+      await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), 300n * UNIT).catch(async () => {
+        await getOrCreateAssociatedTokenAccount(connection, owner, mint, attacker.publicKey);
+        await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), 300n * UNIT);
+      });
+      await until(async () => (await vaultState()).status === "frozen", "vault frozen by the watchtower", 20_000);
+      console.log(`     frozen ${Date.now() - started} ms after the attack request`);
+      await app.goto(`${values.app}/app`);
+      await app.getByText(/frozen/i).first().waitFor();
+      await snap(app, "frozen");
+    });
+
+    await step("owner cannot withdraw while frozen", async () => {
+      const error = await veto.requestWithdrawal(vault!.address, keypairSigner(owner), attackerAccount(attacker.publicKey, mint), 1n * UNIT).then(
+        () => null,
+        (err: unknown) => String(err),
+      );
+      expect(error?.includes("VaultFrozen") ?? false, `program rejects withdrawals from a frozen vault (got ${error})`);
+    });
+
+    await step("guardian rescues everything to the safe address", async () => {
+      await guardianPage.goto(`${values.app}/guardian`);
+      await guardianPage.getByRole("button", { name: "Rescue to safe address" }).click();
+      await snap(guardianPage, "guardian-rescue");
+      await guardianPage.getByRole("dialog").getByRole("button", { name: /^Rescue/ }).click();
+      await until(async () => (await tokenBalance(safe!.publicKey, mint)) - safeBefore === 450n * UNIT, "safe address received 450");
+      expect((await vaultBalance()) === 0n, "vault is empty");
+      expect((await tokenBalance(attacker.publicKey, mint)) === 0n, "attacker received nothing");
+      await snap(guardianPage, "guardian-rescued");
+    });
+
+    await step("activity shows the history", async () => {
+      await app.goto(`${values.app}/app/activity`);
+      await app.getByText(/rescue/i).first().waitFor({ timeout: 20_000 });
+      await snap(app, "activity");
+    });
+    console.log("ALL PASSED");
+  } finally {
+    await browser.close();
+  }
+}
+
+async function cosign(app: Page, guardianPage: Page, name: string): Promise<void> {
+  await step(`${name}: owner signs, guardian co-signs`, async () => {
+    await app.getByRole("button", { name: "Sign with wallet" }).click();
+    const link = await app.getByLabel("Guardian signing link").inputValue();
+    await snap(app, `${name}-link`);
+    await guardianPage.goto(link);
+    await snap(guardianPage, `${name}-guardian-review`);
+    await guardianPage.getByRole("button", { name: "Sign and submit" }).click();
+    await app.getByLabel("Guardian signing link").waitFor({ state: "detached", timeout: 30_000 });
+    await snap(app, `${name}-done`);
+  });
+}
+
+async function withdraw(app: Page, destination: string, amount: string, action: string): Promise<void> {
+  await app.goto(`${values.app}/app`);
+  await app.getByRole("button", { name: "Withdraw", exact: true }).click();
+  await app.getByLabel("Destination wallet").fill(destination);
+  await app.getByLabel("Amount").fill(amount);
+  await snap(app, `withdraw-${amount}`);
+  await app.getByRole("button", { name: action }).click();
+}
+
+function attackerAccount(wallet: PublicKey, mint: PublicKey): PublicKey {
+  return getAssociatedTokenAddressSync(mint, wallet);
+}
+
+function expect(condition: boolean, what: string): void {
+  if (!condition) throw new Error(`expected: ${what}`);
+}
+
+async function until(check: () => Promise<boolean>, what: string, timeoutMs = 30_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await check().catch(() => false)) return;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`timed out waiting: ${what}`);
+}
+
+async function fillTrusted(app: Page, address: string): Promise<void> {
+  await app.getByLabel("Destination 1 label (optional)").fill("Savings");
+  await app.getByLabel("Destination 1 address").fill(address);
+}
+
+async function guardianAddress(page: Page): Promise<PublicKey> {
+  const raw = await page.evaluate(() => localStorage.getItem("veto.guardian.key.v1"));
+  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(raw!) as number[])).publicKey;
+}
+
+/** Registers a Wallet Standard wallet whose signatures are made here, in Node: the key never enters the page. */
+async function walletContext(browser: import("playwright-core").Browser, keypair: Keypair, name: string): Promise<BrowserContext> {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.exposeFunction("__latchSign", (bytes: number[]) => {
+    const tx = Transaction.from(Buffer.from(bytes));
+    tx.partialSign(keypair);
+    return Array.from(tx.serialize({ requireAllSignatures: false, verifySignatures: false }));
+  });
+  const args = { name, address: keypair.publicKey.toBase58(), publicKey: Array.from(keypair.publicKey.toBytes()) };
+  // A string, not a function: tsx injects helpers (`__name`) that do not exist inside the page.
+  await ctx.addInitScript({ content: `(${TEST_WALLET_SOURCE})(${JSON.stringify(args)});` });
+  return ctx;
+}
+
+const TEST_WALLET_SOURCE = `function ({ name, address, publicKey }) {
+  const chains = ["solana:localnet", "solana:devnet"];
+  const account = { address, publicKey: new Uint8Array(publicKey), chains, features: ["solana:signTransaction"], label: name };
+  const listeners = [];
+  const setAccounts = (accounts) => {
+    wallet.accounts = accounts;
+    listeners.forEach((listener) => listener({ accounts }));
+    return { accounts };
+  };
+  const wallet = {
+    version: "1.0.0",
+    name,
+    icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxIDEiLz4=",
+    chains,
+    accounts: [],
+    features: {
+      "standard:connect": { version: "1.0.0", connect: async () => setAccounts([account]) },
+      "standard:disconnect": { version: "1.0.0", disconnect: async () => { setAccounts([]); } },
+      "standard:events": {
+        version: "1.0.0",
+        on: (event, listener) => {
+          listeners.push(listener);
+          return () => listeners.splice(listeners.indexOf(listener), 1);
+        },
+      },
+      "solana:signTransaction": {
+        version: "1.0.0",
+        supportedTransactionVersions: ["legacy", 0],
+        signTransaction: (...inputs) =>
+          Promise.all(inputs.map(async (input) => ({ signedTransaction: new Uint8Array(await window.__latchSign(Array.from(input.transaction))) }))),
+      },
+    },
+  };
+  const register = (api) => api.register(wallet);
+  window.addEventListener("wallet-standard:app-ready", (event) => register(event.detail));
+  window.dispatchEvent(new CustomEvent("wallet-standard:register-wallet", { detail: register }));
+}`;
+
+async function prepare(owner: Keypair, mintAuthority: Keypair, mintKey: Keypair): Promise<PublicKey> {
+  await airdrop(owner.publicKey, 10);
+  await airdrop(mintAuthority.publicKey, 1);
+  const existing = await connection.getAccountInfo(mintKey.publicKey);
+  const mint = existing ? mintKey.publicKey : await createMint(connection, mintAuthority, mintAuthority.publicKey, null, DECIMALS, mintKey);
+  const tokens = await getOrCreateAssociatedTokenAccount(connection, owner, mint, owner.publicKey);
+  const target = 1000n * UNIT;
+  if (tokens.amount < target) await mintTo(connection, mintAuthority, mint, tokens.address, mintAuthority, target - tokens.amount);
+  return mint;
+}
+
+async function tokenBalance(wallet: PublicKey, mint: PublicKey): Promise<bigint> {
+  try {
+    return (await getAccount(connection, getAssociatedTokenAddressSync(mint, wallet))).amount;
+  } catch {
+    return 0n;
+  }
+}
+
+async function airdrop(to: PublicKey, sol: number): Promise<void> {
+  if ((await connection.getBalance(to)) >= sol * LAMPORTS_PER_SOL) return;
+  const signature = await connection.requestAirdrop(to, sol * LAMPORTS_PER_SOL);
+  await connection.confirmTransaction({ signature, ...(await connection.getLatestBlockhash()) }, "confirmed");
+}
+
+async function step(name: string, run: () => Promise<void>): Promise<void> {
+  const started = Date.now();
+  try {
+    await run();
+    console.log(`PASS ${name} (${Date.now() - started} ms)`);
+  } catch (error) {
+    console.log(`FAIL ${name}`);
+    for (const [index, page] of pages.entries()) await snap(page, `fail-${index}`).catch(() => {});
+    throw error;
+  }
+}
+
+async function snap(page: Page, name: string): Promise<void> {
+  shot += 1;
+  await page.screenshot({ path: join(values.shots, `${String(shot).padStart(2, "0")}-${name}.png`), fullPage: true });
+}
+
+async function loadKeypair(path: string): Promise<Keypair> {
+  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(await readFile(path, "utf8")) as number[]));
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});

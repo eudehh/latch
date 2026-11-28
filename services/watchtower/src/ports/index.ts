@@ -21,8 +21,19 @@ export interface Cursor {
 export interface EventSource {
   /** Live stream. Returns an unsubscribe function. */
   subscribe(onTx: (tx: ObservedTransaction) => void): Promise<() => Promise<void>>;
-  /** Everything after `since` (exclusive), oldest first. Used at startup and to heal stream gaps. */
+  /**
+   * Everything after `since` (exclusive), oldest first. Used at startup and to heal stream gaps.
+   * Throws `CursorNotFoundError` when the node no longer knows `since`.
+   */
   backfill(since: Cursor | null, limit: number): Promise<ObservedTransaction[]>;
+}
+
+/** The checkpoint's transaction is gone from the node's history (pruned ledger, reset localnet). */
+export class CursorNotFoundError extends Error {
+  constructor(readonly signature: string) {
+    super(`checkpoint transaction ${signature} is not in the node's history`);
+    this.name = "CursorNotFoundError";
+  }
 }
 
 export interface VaultDirectory {

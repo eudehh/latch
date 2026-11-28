@@ -27,6 +27,7 @@ import type {
   ObservedTransaction,
   VaultDirectory,
 } from "../ports/index.js";
+import { CursorNotFoundError } from "../ports/index.js";
 import { Deduper } from "./dedupe.js";
 import { KeyedExecutor } from "./keyed-executor.js";
 import { Metrics } from "./metrics.js";
@@ -118,10 +119,19 @@ export class Watchtower {
   }
 
   private async doReconcile(): Promise<void> {
-    const { source, checkpoints, activity, clock } = this.deps;
+    const { source, checkpoints, activity, clock, logger } = this.deps;
     const limit = this.opts.backfillLimit ?? 500;
     for (;;) {
-      const txs = await source.backfill(this.cursor, limit);
+      let txs: ObservedTransaction[];
+      try {
+        txs = await source.backfill(this.cursor, limit);
+      } catch (err) {
+        if (!(err instanceof CursorNotFoundError)) throw err;
+        // Without this the watchtower would retry the same unknown cursor forever.
+        logger.warn("checkpoint not found on the node; resuming from recent history", { checkpoint: err.signature });
+        this.cursor = null;
+        continue;
+      }
       for (const tx of txs) {
         await this.ingest(tx);
         this.cursor = { signature: tx.signature, slot: tx.slot };
