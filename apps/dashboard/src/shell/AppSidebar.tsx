@@ -13,17 +13,17 @@ import { SidebarNavGroup } from "./SidebarNavGroup";
 import { WalletMenu } from "./WalletMenu";
 
 export function AppSidebar() {
-  const { state, toggleSidebar } = useSidebar();
+  const { state, toggleSidebar, isMobile, setOpenMobile } = useSidebar();
   return (
     <Sidebar collapsible="icon" className="border-r-0!">
       <SidebarHeader className="relative h-20 flex-row items-center justify-between gap-3 px-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-        <Link href="/app" aria-label="Latch overview" className="min-w-0 rounded-md group-data-[collapsible=icon]:hidden">
+        <Link href="/app" aria-label="Latch overview" onClick={() => { if (isMobile) setOpenMobile(false); }} className="flex min-h-11 min-w-0 items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none group-data-[collapsible=icon]:hidden">
           <LatchLogo />
         </Link>
         <Button
           variant="ghost"
           onClick={toggleSidebar}
-          aria-label={state === "expanded" ? "Collapse sidebar" : "Expand sidebar"}
+          aria-label={isMobile ? "Close sidebar" : state === "expanded" ? "Collapse sidebar" : "Expand sidebar"}
           className="size-10"
         >
           <SidebarCollapseIcon className="size-5 transition-transform group-data-[collapsible=icon]:rotate-180" />
@@ -36,7 +36,7 @@ export function AppSidebar() {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="gap-3 px-4 py-3">
+      <SidebarFooter className="gap-3 px-4 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))]">
         <NetworkBadge />
         <WalletMenu />
       </SidebarFooter>

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { CommandIcon, SearchIcon } from "@/components/latch/icons";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Button } from "@/components/ui/button";
 import { parseAddress } from "@/domain/viewer";
 import { useWatchTarget } from "@/queries/hooks";
 
@@ -42,14 +43,14 @@ export function WatchSearch() {
   }
 
   return (
-    <form role="search" onSubmit={submit} className="relative flex items-center gap-2">
-      <InputGroup className="h-9 w-80 shrink-0 rounded-full border border-input bg-background py-1 pr-2 pl-2.5">
+    <form role="search" onSubmit={submit} className="flex w-full min-w-0 flex-col gap-2 xl:w-72">
+      <InputGroup className="h-12 rounded-full border border-input bg-background pr-1 pl-2.5 xl:h-9 pointer-coarse:min-h-12">
         <InputGroupAddon className="gap-1.5 p-0 text-muted-foreground">
           {target ? <EyeIcon className="size-3.5" /> : <SearchIcon className="size-3" />}
         </InputGroupAddon>
         <InputGroupInput
           ref={input}
-          className="h-full p-0 px-1 font-mono text-xs placeholder:font-sans placeholder:text-muted-foreground"
+          className="h-full p-0 px-1 font-mono text-base placeholder:font-sans placeholder:text-muted-foreground xl:text-xs"
           aria-label="Watch a vault by vault or owner address"
           aria-invalid={error ? true : undefined}
           placeholder="Watch a vault or owner address"
@@ -63,7 +64,7 @@ export function WatchSearch() {
             <button
               type="button"
               aria-label="Stop watching"
-              className="flex size-6 items-center justify-center rounded-md bg-background text-muted-foreground hover:text-foreground"
+              className="flex size-8 items-center justify-center rounded-full bg-background text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none pointer-coarse:size-11"
               onClick={() => {
                 setQuery("");
                 router.push(base);
@@ -73,16 +74,21 @@ export function WatchSearch() {
             </button>
           </InputGroupAddon>
         ) : query === "" ? (
-          <InputGroupAddon align="inline-end" className="p-0 text-muted-foreground">
+          <InputGroupAddon align="inline-end" className="hidden p-0 text-muted-foreground xl:flex">
             <div className="flex h-6 w-9.5 items-center justify-center gap-1 rounded-md bg-background p-1.5">
               <CommandIcon className="size-3" />
               <span className="text-xs leading-none">K</span>
             </div>
           </InputGroupAddon>
         ) : null}
+        <InputGroupAddon align="inline-end" className="p-0">
+          <Button type="submit" variant="ghost" size="icon-sm" aria-label="Look up vault">
+            <SearchIcon aria-hidden className="size-3.5" />
+          </Button>
+        </InputGroupAddon>
       </InputGroup>
       {error ? (
-        <p role="alert" className="absolute top-full right-0 mt-1 text-xs text-emergency-ink">
+        <p role="alert" className="text-xs text-emergency-ink">
           {error}
         </p>
       ) : null}

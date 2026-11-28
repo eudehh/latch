@@ -19,7 +19,7 @@ export function SystemStatus() {
           ? ["neutral", "Watchtower…"]
           : ["neutral", "No watchtower"];
   return (
-    <div role="status" aria-label="System status" className="flex h-6 items-center gap-3">
+    <div role="status" aria-label="System status" className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <StatusDot tone={rpcView[0]} label={rpcView[1]} />
       <StatusDot tone={wtView[0]} label={wtView[1]} />
     </div>

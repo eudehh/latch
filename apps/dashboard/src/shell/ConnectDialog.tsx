@@ -2,7 +2,7 @@
 
 import { WalletReadyState, type WalletName } from "@solana/wallet-adapter-base";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, WalletIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { EmptyState } from "@/components/latch/EmptyState";
@@ -33,7 +33,7 @@ export function ConnectDialog({ open, onClose }: { open: boolean; onClose: () =>
       description="Connecting lets Latch read your vaults and ask you to sign. It doesn't move or protect anything by itself."
     >
       {available.length === 0 ? (
-        <EmptyState title="No wallet detected" seed="no-wallet">
+        <EmptyState icon={WalletIcon} title="No wallet detected">
           Open this page in a browser with a Solana wallet extension (Phantom, Solflare, Backpack), then try again.
         </EmptyState>
       ) : (

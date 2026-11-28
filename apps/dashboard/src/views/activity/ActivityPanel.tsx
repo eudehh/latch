@@ -1,5 +1,7 @@
 "use client";
 
+import { HistoryIcon } from "lucide-react";
+
 import { DashboardCard } from "@/components/latch/DashboardCard";
 import { EmptyState } from "@/components/latch/EmptyState";
 import { ErrorState } from "@/components/latch/ErrorState";
@@ -32,22 +34,22 @@ export function ActivityPanel({ vault }: { vault: VaultModel }) {
         <LoadingCard label="Loading activity" rows={5} />
       ) : activity.data.length === 0 ? (
         <DashboardCard>
-          <EmptyState title="No recorded events">No program events were found in the recent transactions returned by the network.</EmptyState>
+          <EmptyState icon={HistoryIcon} title="No recorded events">No program events were found in the recent transactions returned by the network.</EmptyState>
         </DashboardCard>
       ) : (
         <DashboardCard className="px-0 pb-0">
-          <div className="no-scrollbar overflow-x-auto">
-            <table className="w-full min-w-200 table-fixed text-left">
-              <thead>
+          <div className="relative min-w-0">
+            <table className="block w-full text-left md:table md:table-fixed">
+              <thead className="hidden md:table-header-group">
                 <tr className="h-12 text-sm text-muted-foreground">
-                  <th className="w-[11%] px-4 font-medium">When</th>
-                  <th className="w-[37%] px-4 font-medium">Event</th>
-                  <th className="w-[19%] px-4 font-medium">Actor</th>
-                  <th className="w-[19%] px-4 font-medium">Counterparty</th>
-                  <th className="w-[14%] px-4 text-right font-medium">Proof</th>
+                  <th scope="col" className="w-[12%] px-2 font-medium lg:px-4">When</th>
+                  <th scope="col" className="w-[30%] px-2 font-medium lg:px-4">Event</th>
+                  <th scope="col" className="w-[19%] px-2 font-medium lg:px-4">Actor</th>
+                  <th scope="col" className="w-[19%] px-2 font-medium lg:px-4">Counterparty</th>
+                  <th scope="col" className="w-[20%] px-2 text-right font-medium lg:px-4">Proof</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="block md:table-row-group">
                 {newestActivity(activity.data).map((event) => (
                   <ActivityRow key={event.id} event={event} vault={vault} now={now} />
                 ))}

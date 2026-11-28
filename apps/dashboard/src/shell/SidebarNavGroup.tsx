@@ -36,7 +36,7 @@ export function SidebarNavGroup({ group }: { group: NavGroup }) {
     <Collapsible defaultOpen className="group/collapsible">
       <SidebarGroup className="gap-1 p-0">
         <SidebarGroupLabel asChild className={groupLabelClassName}>
-          <CollapsibleTrigger className="flex w-full items-center justify-between transition-colors hover:text-foreground">
+          <CollapsibleTrigger className="flex w-full items-center justify-between rounded-md transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
             <span>{group.label}</span>
             <ChevronRight className="ml-auto size-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
           </CollapsibleTrigger>

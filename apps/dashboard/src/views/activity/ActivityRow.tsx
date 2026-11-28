@@ -16,22 +16,25 @@ export function ActivityRow({ event, vault, now }: { event: ActivityItem; vault:
   const { config } = useIntegrations();
   const actorLabel = useLabel(event.actor);
   const role = roleOf(vault, event.actor);
+  const counterpartyRole = roleOf(vault, event.counterparty);
   return (
-    <tr className="h-17.5 border-t border-border/60 align-middle transition-colors hover:bg-foreground/5">
-      <td className="px-4 text-sm font-medium">
+    <tr className="grid min-w-0 gap-3 border-t border-border/60 px-4 py-4 align-middle motion-safe:transition-colors hover:bg-foreground/5 md:table-row md:h-17.5 md:p-0">
+      <td className="order-2 block min-w-0 text-sm font-medium md:table-cell md:px-2 md:py-3 lg:px-4">
         <time dateTime={event.blockTime === null ? undefined : new Date(event.blockTime * 1_000).toISOString()}>{relativeEventTime(event.blockTime, now)}</time>
       </td>
-      <td className="px-4 text-sm text-foreground/90">{activityLine(event)}</td>
-      <td className="px-4">
-        {event.actor ? <WalletIdentity address={event.actor} name={actorLabel ?? (role ? ROLE[role] : null)} size="sm" copyable={false} /> : <span className="text-sm text-muted-foreground">Not in event</span>}
+      <td className="order-1 block min-w-0 text-sm text-foreground/90 [overflow-wrap:anywhere] md:table-cell md:px-2 md:py-3 lg:px-4">{activityLine(event)}</td>
+      <td className="order-3 block min-w-0 md:table-cell md:px-2 md:py-3 lg:px-4 [&>span]:max-w-full">
+        <span className="mb-1 block text-xs text-muted-foreground md:hidden">Actor</span>
+        {event.actor ? <WalletIdentity kind={role ?? "wallet"} address={event.actor} name={actorLabel ?? (role ? ROLE[role] : null)} size="sm" copyable={false} /> : <span className="text-sm text-muted-foreground">Not in event</span>}
       </td>
-      <td className="px-4">
-        {event.counterparty ? <WalletIdentity address={event.counterparty} size="sm" copyable={false} /> : <span className="text-sm text-muted-foreground">None</span>}
+      <td className="order-4 block min-w-0 md:table-cell md:px-2 md:py-3 lg:px-4 [&>span]:max-w-full">
+        <span className="mb-1 block text-xs text-muted-foreground md:hidden">Counterparty</span>
+        {event.counterparty ? <WalletIdentity kind={counterpartyRole ?? "wallet"} address={event.counterparty} name={counterpartyRole ? ROLE[counterpartyRole] : null} size="sm" copyable={false} /> : <span className="text-sm text-muted-foreground">None</span>}
       </td>
-      <td className="px-4 text-right">
-        <a className="inline-flex items-center gap-1 text-sm underline-offset-3 hover:underline" href={explorerUrl(config, "tx", event.signature)} target="_blank" rel="noreferrer">
+      <td className="order-5 block min-w-0 md:table-cell md:px-2 md:py-3 md:text-right lg:px-4">
+        <a className="relative inline-flex min-h-11 items-center gap-1 rounded-md text-sm underline-offset-3 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" href={explorerUrl(config, "tx", event.signature)} target="_blank" rel="noreferrer">
           Transaction <ExternalLinkIcon aria-hidden className="size-3.5" />
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only top-0 left-0"> (opens in a new tab)</span>
         </a>
       </td>
     </tr>

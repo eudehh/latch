@@ -21,7 +21,7 @@ export function ToastItem({ toast }: { toast: TxToast }) {
   const Glyph = toast.phase === "confirmed" ? Check : toast.phase === "failed" ? AlertCircle : Loader;
 
   return (
-    <li className="flex items-start gap-3 rounded-xl bg-popover p-3 text-sm border border-border shadow-[0_1px_2px_rgba(16,16,32,0.04)]">
+    <li className="pointer-events-auto flex items-start gap-3 rounded-xl border border-border bg-popover p-3 text-sm shadow-sm">
       <span
         className={cn(
           "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-muted",
@@ -35,7 +35,7 @@ export function ToastItem({ toast }: { toast: TxToast }) {
         <p className="font-medium">
           {toast.title} <span className="font-normal text-muted-foreground">· {PHASE_LABEL[toast.phase]}</span>
         </p>
-        {toast.message ? <p className="mt-0.5 text-muted-foreground">{toast.message}</p> : null}
+        {toast.message ? <p className="mt-0.5 wrap-anywhere text-muted-foreground">{toast.message}</p> : null}
         {toast.signature ? (
           <a className="mt-1 inline-flex items-center gap-1 text-xs underline-offset-2 hover:underline" href={explorerUrl(config, "tx", toast.signature)} target="_blank" rel="noreferrer">
             View transaction <ExternalLink aria-hidden className="size-3" />

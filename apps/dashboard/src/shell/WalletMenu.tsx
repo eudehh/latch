@@ -4,7 +4,6 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { LogOutIcon, WalletIcon } from "lucide-react";
 import { useState } from "react";
 
-import { ContourGlyph } from "@/components/latch/ContourGlyph";
 import { CopyButton } from "@/components/latch/CopyButton";
 import {
   DropdownMenu,
@@ -29,7 +28,7 @@ export function WalletMenu() {
   if (!publicKey) {
     return (
       <>
-        <Button className="h-11 w-full gap-2 group-data-[collapsible=icon]:size-11 group-data-[collapsible=icon]:p-0" disabled={connecting} onClick={() => setOpen(true)}>
+        <Button aria-label={connecting ? "Connecting…" : "Connect wallet"} className="h-11 w-full gap-2 group-data-[collapsible=icon]:size-11 group-data-[collapsible=icon]:p-0" disabled={connecting} onClick={() => setOpen(true)}>
           <WalletIcon aria-hidden />
           <span className="group-data-[collapsible=icon]:hidden">{connecting ? "Connecting…" : "Connect wallet"}</span>
         </Button>
@@ -51,7 +50,7 @@ export function WalletMenu() {
             // eslint-disable-next-line @next/next/no-img-element -- wallet icons are data URIs from the extension
             <img src={wallet.adapter.icon} alt="" width={20} height={20} />
           ) : (
-            <ContourGlyph seed={address} size={20} />
+            <WalletIcon aria-hidden className="size-5" />
           )}
         </span>
         <span className="truncate text-sm group-data-[collapsible=icon]:hidden">{shortAddress(address)}</span>
