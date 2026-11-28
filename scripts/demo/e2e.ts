@@ -2,7 +2,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
+import { ComputeBudgetProgram, Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
 import { createMint, getAccount, getAssociatedTokenAddressSync, getOrCreateAssociatedTokenAccount, mintTo } from "@solana/spl-token";
 import { Veto, findRequestPda, keypairSigner } from "@veto/sdk";
 import { chromium, type BrowserContext, type Page } from "playwright-core";
@@ -246,6 +246,8 @@ async function walletContext(browser: import("playwright-core").Browser, keypair
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.exposeFunction("__latchSign", (bytes: number[]) => {
     const tx = Transaction.from(Buffer.from(bytes));
+    // Phantom adds these to an unsigned transaction; the guardian must still accept it.
+    tx.instructions.unshift(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1000 }), ComputeBudgetProgram.setComputeUnitLimit({ units: 300_000 }));
     tx.partialSign(keypair);
     return Array.from(tx.serialize({ requireAllSignatures: false, verifySignatures: false }));
   });
