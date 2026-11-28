@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/media/logo.svg" alt="Latch logo" width="88" />
+  <img src="docs/media/logo-badge.svg" alt="Latch logo" width="88" />
   <h1>Latch</h1>
   <p><strong>Your seed leaked. Your funds didn't.</strong></p>
   <p>
