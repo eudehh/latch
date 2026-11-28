@@ -18,12 +18,10 @@ export function LearnCard({ article, onOpen }: { article: LearnArticle; onOpen: 
           sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 80vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <div className="absolute inset-x-0 top-0 flex flex-col gap-1.5 bg-gradient-to-b from-white via-white/80 to-transparent p-4 pb-10">
-          <span className="font-mono text-[0.68rem] tracking-[0.12em] text-indigo uppercase">{article.kicker}</span>
-          <h3 className="text-xl leading-[1.15] font-medium tracking-[-0.03em] text-foreground">{article.title}</h3>
-        </div>
       </div>
       <div className="flex flex-col gap-1 px-1">
+        <span className="font-mono text-[0.68rem] tracking-[0.12em] text-indigo uppercase">{article.kicker}</span>
+        <h3 className="text-lg leading-[1.2] font-medium tracking-[-0.02em] text-foreground">{article.title}</h3>
         <p className="text-sm text-muted-foreground">{article.dek}</p>
         <p className="font-mono text-xs text-muted-foreground/80">Read · {article.readMinutes} min</p>
       </div>

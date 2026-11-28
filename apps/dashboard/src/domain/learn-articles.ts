@@ -57,7 +57,7 @@ export const learnArticles: readonly LearnArticle[] = [
     title: "Someone keeps watch while you sleep.",
     dek: "An automated watcher that can freeze a vault in seconds but never move funds.",
     readMinutes: 1,
-    cover: { src: "/learn/watchtower.jpg", alt: "Engraving of a lighthouse casting a beam across the water" },
+    cover: { src: "/learn/lighthouse.jpg", alt: "Engraving of a lighthouse casting a beam across the water" },
     paragraphs: [
       "A timelock only helps if someone notices the request in time. You can't watch the chain around the clock.",
       "The watchtower is a service that follows your vault's requests. When one looks suspicious, it flags it and can freeze the vault within seconds.",

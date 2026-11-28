@@ -3,10 +3,10 @@
 import { WalletIcon } from "lucide-react";
 import { useState } from "react";
 
-import { ContourGlyph } from "@/components/latch/ContourGlyph";
 import { DashboardCard } from "@/components/latch/DashboardCard";
 import { Button } from "@/components/ui/button";
 import { useIntegrations } from "@/integrations/providers";
+import { LogoMark } from "@/landing/LogoMark";
 import { ConnectDialog } from "@/shell/ConnectDialog";
 
 /** Disconnected state. Honest about what connecting does and doesn't do. */
@@ -15,7 +15,7 @@ export function ConnectGate() {
   const { config } = useIntegrations();
   return (
     <DashboardCard className="flex flex-col items-center gap-4 px-6 py-14 text-center">
-      <ContourGlyph seed="latch-gate" size={80} rings={4} strokeWidth={1.8} className="text-indigo/60" />
+      <LogoMark className="size-12 text-foreground" />
       <h2 className="text-xl font-medium">Connect to see your vault</h2>
       <p className="max-w-lg text-sm text-muted-foreground">
         Latch reads the vault your wallet owns. Connecting doesn&apos;t protect anything: only assets you deposit into a vault move under its rules. To look
