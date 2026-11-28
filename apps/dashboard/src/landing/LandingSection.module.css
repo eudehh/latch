@@ -6,3 +6,6 @@
 .tint { background: var(--l-panel); }
 .dark { --l-muted: var(--l-inverse-muted); --l-line: var(--l-dark-line); background: var(--l-dark); color: var(--l-white); }
 .inner h2 { font: var(--weight-regular) var(--l-heading)/var(--l-heading-leading) var(--l-serif); letter-spacing: var(--tracking-title); }
+.dark { z-index: 4; }
+.dark .inner { border-inline: 1px solid var(--l-line); }
+.dark .inner::before, .dark .inner::after { background: var(--l-dark); }
