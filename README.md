@@ -18,10 +18,17 @@
 
 | | |
 |---|---|
-| Program ID | `CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1` (pending devnet deploy) |
-| Explorer | pending |
-| Demo token (USDC-dev, 6 decimals) | pending |
+| Program ID | `CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1` (deployed, SBPF v0) |
+| Explorer | [program on devnet](https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet) |
+| Demo token (USDC-dev, 6 decimals) | [`HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd`](https://explorer.solana.com/address/HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd?cluster=devnet) (classic SPL Token) |
+| Smoke test | 10/10 on devnet: create, deposit, trusted withdrawal, attacks rejected, watchtower freeze, rescue |
 | Live demo | pending |
+
+Check the deployment yourself at any time; it uses throwaway keys and returns leftover SOL to the payer:
+
+```bash
+pnpm --filter @veto/demo smoke --rpc https://api.devnet.solana.com --mint HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd
+```
 
 ## How it works
 

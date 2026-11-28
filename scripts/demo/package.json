@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "attack": "tsx attack.ts",
+    "smoke": "tsx smoke.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test scenario.test.ts",
     "check": "pnpm typecheck && pnpm test"
