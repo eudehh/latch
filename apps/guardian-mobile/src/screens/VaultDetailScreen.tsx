@@ -21,7 +21,7 @@ export function VaultDetailScreen({ row, requests, onBack, onAction, onRequest, 
   return <>
     <DarkPanel>
       <PanelHeader title="Vault detail" subtitle="Guardian · devnet" onBack={onBack} onPress={() => onAction(vault.status === 'frozen' ? 'unfreeze' : 'freeze')} icon={vault.status === 'frozen' ? 'vault' : 'freeze'} actionLabel={vault.status === 'frozen' ? 'Unfreeze vault' : 'Freeze vault'} />
-      <View style={styles.vaultCard}><View style={shared.spread}><LogoMark /><Text style={styles.brand}>Veto</Text><StatusPill status={vault.status === 'frozen' ? 'Frozen' : 'Protected'} dark /></View>
+      <View style={styles.vaultCard}><View style={shared.spread}><LogoMark /><Text style={styles.brand}>Latch</Text><StatusPill status={vault.status === 'frozen' ? 'Frozen' : 'Protected'} dark /></View>
         <Text style={styles.label}>Vault {shortAddress(vault.address.toBase58())}</Text><Text style={shared.darkMuted}>Owner {shortAddress(vault.owner.toBase58())} · {vault.policy.mode} mode</Text></View>
       <BalanceDisplay label="Available balance" amount={availableBalance(balance, vault.outstanding)} decimals={token.decimals} symbol={token.symbol} />
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: showPolicy }} accessibilityLabel={showPolicy ? 'Hide policy' : 'Show policy'} onPress={() => setShowPolicy(value => !value)} style={styles.policyButton}><Text style={shared.light}>{showPolicy ? 'Hide policy' : 'Show policy'}  ◉</Text></Pressable>

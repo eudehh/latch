@@ -18,12 +18,13 @@ const eventCopy: Partial<Record<VetoEvent['name'], { title: string; status: stri
   rescued: { title: 'Rescued to safe address', status: 'Rescued' },
 };
 
-export function createGuardianGateway(veto: Veto, mint: PublicKey) {
+export function createGuardianGateway(veto: Veto, mint: PublicKey, configuredToken: TokenInfo) {
   async function vaults(guardian: PublicKey): Promise<GuardedVault[]> {
     const [all, mintInfo] = await Promise.all([
       veto.accounts.listVaultsByGuardian(guardian), getMint(veto.connection, mint, 'confirmed', TOKEN_PROGRAM_ID),
     ]);
-    const token: TokenInfo = { decimals: mintInfo.decimals, symbol: 'USDC-dev' };
+    if (mintInfo.decimals !== configuredToken.decimals) throw new Error('Configured token precision does not match the devnet mint.');
+    const token: TokenInfo = { decimals: mintInfo.decimals, symbol: configuredToken.symbol };
     return Promise.all(all.filter(v => v.mint.equals(mint)).map(async vault => {
       try {
         const response = await veto.connection.getTokenAccountBalance(vault.tokenAccount, 'confirmed');

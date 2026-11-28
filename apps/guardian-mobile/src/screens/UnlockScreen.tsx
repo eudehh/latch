@@ -7,7 +7,7 @@ import { shared, theme } from '../theme';
 export function UnlockScreen({ connected, busy, error, onConnect, onUnlock }: {
   connected: boolean; busy: boolean; error: string | null; onConnect: () => void; onUnlock: (pin: string) => Promise<void>;
 }) {
-  return <View style={styles.screen}><View style={styles.brand}><LogoMark size={48} /><Text style={styles.word}>Veto</Text><Text style={shared.darkMuted}>Guardian · devnet</Text></View>
+  return <View style={styles.screen}><View style={styles.brand}><LogoMark size={48} /><Text style={styles.word}>Latch</Text><Text style={shared.darkMuted}>Guardian · devnet</Text></View>
     <Text style={styles.title}>Your second key.</Text><Text style={styles.subtitle}>{connected ? 'Enter your local demo PIN.' : 'Connect the guardian wallet to get started.'}</Text>
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
     {connected ? <PinPad onComplete={onUnlock} busy={busy} /> : <Button label="Connect guardian wallet" onPress={onConnect} busy={busy} secondary />}

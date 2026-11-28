@@ -10,7 +10,7 @@ import { shared } from '../theme';
 
 export function VaultsScreen({ rows, ready, onSelect, onRequests }: { rows: readonly GuardedVault[]; ready: boolean; onSelect: (row: GuardedVault) => void; onRequests: () => void }) {
   return <>
-    <DarkPanel><PanelHeader title="Your vaults" subtitle="Veto Guardian · devnet" onPress={onRequests} /><Text style={shared.heading}>{'A second key.\nA calmer day.'}</Text><Text style={shared.darkMuted}>You can intervene in these vaults. Their owners keep the everyday key.</Text></DarkPanel>
+    <DarkPanel><PanelHeader title="Your vaults" subtitle="Latch Guardian · devnet" onPress={onRequests} /><Text style={shared.heading}>{'A second key.\nA calmer day.'}</Text><Text style={shared.darkMuted}>You can intervene in these vaults. Their owners keep the everyday key.</Text></DarkPanel>
     <View style={shared.section}><SectionHeader title="Vaults you guard" />
       {ready && !rows.length && <DataState title="No protected vaults yet" detail="Connect the wallet registered as guardian. Only the configured devnet mint is listed." />}
       {rows.map(row => <ListRow key={row.vault.address.toBase58()} title={`Vault ${shortAddress(row.vault.address.toBase58())}`} subtitle={`Owner ${shortAddress(row.vault.owner.toBase58())}`}

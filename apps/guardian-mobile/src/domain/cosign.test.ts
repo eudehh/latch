@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer';
-import { Connection, Keypair, SystemProgram, Transaction } from '@solana/web3.js';
+import { ComputeBudgetProgram, Connection, Keypair, SystemProgram, Transaction } from '@solana/web3.js';
 import { Veto } from '@veto/sdk';
 import { describe, expect, it } from 'vitest';
 import { decodeHandoff, inspectHandoff } from './cosign';
@@ -35,7 +35,7 @@ describe('Native guardian co-sign handoff', () => {
     const tx = await creation();
     tx.add(SystemProgram.transfer({ fromPubkey: owner.publicKey, toPubkey: guardian.publicKey, lamports: 1 }));
     tx.partialSign(owner);
-    await expect(inspectHandoff(veto, tx, guardian.publicKey, mint)).rejects.toThrow(/single Veto instruction/i);
+    await expect(inspectHandoff(veto, tx, guardian.publicKey, mint)).rejects.toThrow(/single Latch instruction/i);
   });
   it('rejects the wrong guardian and missing owner authorization', async () => {
     const tx = await creation();
@@ -47,10 +47,19 @@ describe('Native guardian co-sign handoff', () => {
     const tx = await creation();
     tx.instructions.unshift(SystemProgram.nonceAdvance({ noncePubkey: safe, authorizedPubkey: owner.publicKey }));
     tx.partialSign(owner);
-    await expect(inspectHandoff(veto, tx, guardian.publicKey, mint)).rejects.toThrow(/single Veto instruction/i);
+    await expect(inspectHandoff(veto, tx, guardian.publicKey, mint)).rejects.toThrow(/single Latch instruction/i);
     const tampered = await creation();
     tampered.recentBlockhash = Keypair.generate().publicKey.toBase58();
     await expect(inspectHandoff(veto, tampered, guardian.publicKey, mint)).rejects.toThrow(/owner signature/i);
     await expect(inspectHandoff(veto, await creation(), guardian.publicKey, safe)).rejects.toThrow(/configured devnet mint/i);
+  });
+  it('accepts the priority fee an owner wallet adds, but not other compute budget instructions', async () => {
+    const tx = await creation();
+    tx.instructions.unshift(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1_000 }), ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 }));
+    tx.partialSign(owner);
+    expect((await inspectHandoff(veto, tx, guardian.publicKey, mint)).title).toBe('Create protected vault');
+    tx.instructions.unshift(ComputeBudgetProgram.requestHeapFrame({ bytes: 64 * 1024 }));
+    tx.partialSign(owner);
+    await expect(inspectHandoff(veto, tx, guardian.publicKey, mint)).rejects.toThrow(/single Latch instruction/i);
   });
 });

@@ -2,4 +2,5 @@ packages:
   - sdk
   - services/*
   - apps/*
+  - '!apps/guardian-mobile'
   - scripts/*

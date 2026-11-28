@@ -11,8 +11,8 @@ import { RequestList } from '../components/RequestList';
 import { DataState } from '../components/DataState';
 import { shared } from '../theme';
 
-export function HomeScreen({ vaults, requests, decimals, onRequests, onFreeze, onVaults, onSelectRequest, ready }: {
-  vaults: readonly GuardedVault[]; requests: readonly GuardedRequest[]; decimals: number; onRequests: () => void;
+export function HomeScreen({ vaults, requests, decimals, symbol, onRequests, onFreeze, onVaults, onSelectRequest, ready }: {
+  vaults: readonly GuardedVault[]; requests: readonly GuardedRequest[]; decimals: number; symbol: string; onRequests: () => void;
   onFreeze: () => void; onVaults: () => void; onSelectRequest: (request: GuardedRequest) => void; ready: boolean;
 }) {
   const live = requests.filter(row => isRequestLive(row.request, row.vault) && row.request.status === 'pending');
@@ -21,8 +21,8 @@ export function HomeScreen({ vaults, requests, decimals, onRequests, onFreeze, o
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   return <>
     <DarkPanel>
-      <PanelHeader title={greeting} subtitle="Veto Guardian · devnet" onPress={onRequests} />
-      <BalanceDisplay label="Protected balance" amount={balance} decimals={decimals} symbol="USDC-dev" />
+      <PanelHeader title={greeting} subtitle="Latch Guardian · devnet" onPress={onRequests} />
+      <BalanceDisplay label="Protected balance" amount={balance} decimals={decimals} symbol={symbol} />
       <View style={shared.row}>
         <RoundAction icon="approve" label="Approve" onPress={onRequests} disabled={!ready || live.length === 0} />
         <RoundAction icon="freeze" label="Freeze" onPress={onFreeze} primary disabled={!ready || !vaults.some(row => row.vault.status === 'active')} />

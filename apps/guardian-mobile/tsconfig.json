@@ -1,0 +1,36 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@veto/sdk": [
+        "../../sdk/src/index.ts"
+      ],
+      "@solana/web3.js": [
+        "./node_modules/@solana/web3.js"
+      ],
+      "@solana/spl-token": [
+        "./node_modules/@solana/spl-token"
+      ],
+      "@anchor-lang/core": [
+        "./node_modules/@anchor-lang/core"
+      ],
+      "bn.js": [
+        "./node_modules/@types/bn.js/index.d.ts"
+      ],
+      "buffer": [
+        "./node_modules/buffer"
+      ]
+    },
+    "target": "ES2022"
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
+}

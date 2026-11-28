@@ -3,7 +3,7 @@ import { LogoMark } from './LogoMark';
 import { Icon, type IconName } from './Icon';
 import { shared, theme } from '../theme';
 
-export function PanelHeader({ title, subtitle = 'Veto Guardian', onPress, icon = 'bell', actionLabel = 'View pending requests', onBack }: {
+export function PanelHeader({ title, subtitle = 'Latch Guardian', onPress, icon = 'bell', actionLabel = 'View pending requests', onBack }: {
   title: string; subtitle?: string; onPress: () => void; icon?: IconName; actionLabel?: string; onBack?: () => void;
 }) {
   return <View style={shared.spread}>
