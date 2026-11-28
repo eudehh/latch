@@ -1,0 +1,22 @@
+{
+  "name": "@veto/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "attack": "tsx attack.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test scenario.test.ts",
+    "check": "pnpm typecheck && pnpm test"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.98",
+    "@veto/sdk": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
