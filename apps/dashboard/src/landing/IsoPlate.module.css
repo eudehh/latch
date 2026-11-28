@@ -1,0 +1,7 @@
+.plate { width: var(--iso-full); min-width: var(--iso-zero); margin: var(--space-6) var(--iso-zero); color: var(--iso-line); font: var(--weight-medium) var(--iso-caption-size)/var(--leading-body) var(--l-mono); letter-spacing: var(--iso-caption-tracking); text-transform: uppercase; }
+.row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-2); row-gap: var(--space-1); }
+.number { text-transform: none; }
+.drawing { display: block; width: var(--iso-full); height: var(--iso-stage-height); overflow: visible; }
+.caption { display: flex; flex-direction: column; gap: var(--space-2); }
+.readout { margin-left: auto; color: var(--iso-live); letter-spacing: var(--iso-readout-tracking); text-align: right; text-transform: none; overflow-wrap: anywhere; }
+.walletCaption { text-transform: none; letter-spacing: var(--iso-readout-tracking); }

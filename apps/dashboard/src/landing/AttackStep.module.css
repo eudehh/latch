@@ -1,0 +1,17 @@
+.step { position: relative; display: flex; align-items: flex-start; gap: var(--space-4); min-height: var(--attack-step-height); isolation: isolate; }
+.step:not(:last-child)::before, .step:not(:last-child)::after { content: ""; position: absolute; z-index: var(--attack-rail-layer); top: var(--space-10); bottom: var(--attack-zero); left: var(--attack-rail-left); width: var(--attack-rail-width); background: var(--l-line); }
+.step:not(:last-child)::after { background: var(--l-muted); transform: scaleY(var(--attack-zero)); transform-origin: top; transition: transform var(--attack-motion); }
+.step[data-filled='true']::after { transform: scaleY(var(--attack-one)); }
+.chip { position: relative; display: grid; place-items: center; flex-shrink: var(--attack-zero); width: var(--space-10); height: var(--space-10); border: var(--attack-hairline) solid var(--l-line); border-radius: var(--l-pill); background: var(--l-panel); color: var(--l-muted); transition: color var(--attack-motion), background var(--attack-motion), border-color var(--attack-motion); }
+.chip > svg { width: var(--space-5); height: var(--space-5); }
+.copy { display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-1); padding-bottom: var(--space-4); }
+.copy strong { font-size: var(--text-sm); line-height: var(--leading-snug); font-weight: var(--l-semibold); color: var(--l-muted); transition: color var(--attack-motion); }
+.copy > span { font-size: var(--text-xs); line-height: var(--leading-body); color: var(--l-muted); }
+.step[data-reached='true'] .copy strong { color: var(--l-ink); }
+.step[data-reached='true'] .chip { color: var(--l-ink); }
+.step[data-active='true'] .chip { animation: activate var(--attack-motion) both; border-color: var(--attack-tone); }
+.step[data-complete='true'] .chip { background: var(--l-panel); border-color: var(--l-line); }
+.chip > .ring { position: absolute; inset: var(--attack-ring-inset); width: var(--attack-ring-size); height: var(--attack-ring-size); transform: rotate(var(--attack-ring-rotation)); fill: none; stroke: var(--attack-tone); stroke-width: var(--attack-ring-stroke); opacity: var(--attack-zero); }
+.step[data-active='true'] .ring { opacity: var(--attack-one); }
+@keyframes activate { from { opacity: var(--attack-chip-faint); transform: translateY(var(--space-1)) scale(var(--attack-chip-scale)); } to { opacity: var(--attack-one); transform: translateY(var(--attack-zero)) scale(var(--attack-one)); } }
+@media (prefers-reduced-motion: reduce) { .chip, .copy strong, .step:not(:last-child)::after { transition: none; } .step[data-active='true'] .chip { animation: none; } }

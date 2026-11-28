@@ -54,7 +54,7 @@ describe("guardian sign page", () => {
   it("refuses a durable-nonce transaction and offers no way to sign it", () => {
     result = { ok: false, reason: "durable-nonce" };
     renderPage();
-    expect(screen.getByText("Veto will not sign this")).toBeInTheDocument();
+    expect(screen.getByText("Latch will not sign this")).toBeInTheDocument();
     expect(screen.getByText(/durable nonce/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Sign and submit" })).not.toBeInTheDocument();
   });

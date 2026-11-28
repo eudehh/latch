@@ -7,7 +7,7 @@
 
 import type { Commitment, Connection, PublicKey } from "@solana/web3.js";
 
-import type { Cursor, EventSource, ObservedTransaction } from "../../ports/index.js";
+import { CursorNotFoundError, type Cursor, type EventSource, type ObservedTransaction } from "../../ports/index.js";
 import { toDomainEvents } from "./decode.js";
 
 const PAGE = 1_000; // RPC max for getSignaturesForAddress
@@ -44,11 +44,12 @@ export class RpcEventSource implements EventSource {
     const sigs: { signature: string; slot: number; blockTime: number | null }[] = [];
     let before: string | undefined;
     for (;;) {
-      const page = await this.connection.getSignaturesForAddress(
-        this.programId,
-        { before, until: since?.signature, limit: PAGE },
-        this.commitment,
-      );
+      const page = await this.connection
+        .getSignaturesForAddress(this.programId, { before, until: since?.signature, limit: PAGE }, this.commitment)
+        .catch((err: unknown) => {
+          if (since && String(err).includes(`${since.signature} not found`)) throw new CursorNotFoundError(since.signature);
+          throw err;
+        });
       for (const s of page) if (!s.err) sigs.push({ signature: s.signature, slot: s.slot, blockTime: s.blockTime ?? null });
       // Fresh start (no cursor): only look at the most recent `limit` transactions.
       if (page.length < PAGE || (!since && sigs.length >= limit)) break;

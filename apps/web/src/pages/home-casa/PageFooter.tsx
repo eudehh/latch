@@ -8,7 +8,7 @@ export function PageFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.top}>
-        <Link to="/v2" aria-label="Veto home"><Logo /></Link>
+        <Link to="/v2" aria-label="Latch home"><Logo /></Link>
         <p>Move only when you allow it.</p>
         <nav aria-label="Footer"><a href="#security-model">Security model</a><a href="#limits">Honest limits</a><a href="#developers">Developers</a></nav>
       </div>

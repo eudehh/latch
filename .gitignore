@@ -28,3 +28,4 @@ apps/web/dist
 apps/web/.preview-tmp/
 .pnpm-store/
 .vercel
+scripts/demo/e2e-shots/

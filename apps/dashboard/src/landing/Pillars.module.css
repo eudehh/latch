@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-12) var(--iso-zero) var(--iso-zero); padding: var(--iso-zero); list-style: none; }
+.card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-width: var(--iso-zero); min-height: var(--iso-pillar-height); padding: var(--space-8); border-radius: var(--l-card); background: var(--l-panel); box-shadow: var(--l-soft-shadow); }
+.eyebrow { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--iso-eyebrow-tracking); text-transform: uppercase; }
+.card h3 { max-width: var(--iso-card-heading-width); font: var(--weight-regular) var(--iso-card-heading-size)/var(--iso-card-heading-leading) var(--l-serif); letter-spacing: var(--iso-card-heading-tracking); }
+.card p { margin-top: var(--space-3); font-size: var(--text-md); line-height: var(--iso-card-copy-leading); color: var(--l-muted); }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .card { min-height: auto; } .card h3 { max-width: none; } }

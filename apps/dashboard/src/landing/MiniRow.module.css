@@ -1,0 +1,5 @@
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--l-line); font-size: var(--text-sm); }
+.value { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); border-radius: var(--l-pill); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; }
+.ok { color: var(--protected-ink); background: var(--protected-wash); }
+.wait { color: var(--pending-ink); background: var(--pending-wash); }
+.stop { color: var(--emergency-ink); background: var(--emergency-wash); }

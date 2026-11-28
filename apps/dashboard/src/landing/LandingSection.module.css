@@ -1,0 +1,8 @@
+.section { position: relative; border-top: 1px solid var(--l-line); scroll-margin-top: var(--space-8); }
+.inner { position: relative; width: var(--l-frame); margin-inline: auto; padding: var(--l-section) var(--l-inset); }
+.inner::before, .inner::after { content: ""; position: absolute; z-index: 4; top: 0; width: var(--space-2); height: var(--space-2); border: 1px solid var(--l-muted); background: var(--l-white); transform: translate(-50%, -50%); }
+.inner::before { left: 0; }
+.inner::after { left: 100%; }
+.tint { background: var(--l-panel); }
+.dark { --l-muted: var(--l-inverse-muted); --l-line: var(--l-dark-line); background: var(--l-dark); color: var(--l-white); }
+.inner h2 { font: var(--weight-regular) var(--l-heading)/var(--l-heading-leading) var(--l-serif); letter-spacing: var(--tracking-title); }

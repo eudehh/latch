@@ -28,7 +28,7 @@ export function AppShell() {
       <Atmosphere />
 
       <aside className={styles.sidebar} aria-label="Primary">
-        <NavLink to="/" className={styles.brand} aria-label="VETO home">
+        <NavLink to="/" className={styles.brand} aria-label="Latch home">
           <Logo />
         </NavLink>
         <NavList />

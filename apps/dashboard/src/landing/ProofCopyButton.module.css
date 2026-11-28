@@ -1,0 +1,8 @@
+.control { position: relative; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--code-control-height); min-width: var(--code-control-width); padding: var(--space-2) var(--space-3); border: var(--proof-border) solid var(--proof-resource-line); border-radius: var(--l-widget); color: var(--code-punctuation); background: var(--l-code); font: inherit; font-size: var(--text-xs); cursor: pointer; transition: border-color var(--l-motion), color var(--l-motion); }
+.button:hover { color: var(--l-white); border-color: var(--code-comment); }
+.button:focus-visible { outline: var(--code-focus-width) solid var(--code-keyword); outline-offset: var(--code-focus-offset); }
+.button:disabled { cursor: wait; }
+.button svg { width: var(--space-4); height: var(--space-4); }
+.status { position: absolute; z-index: var(--proof-overlay); top: calc(100% + var(--space-2)); right: 0; width: var(--code-status-width); padding: var(--space-3); border: var(--proof-border) solid var(--proof-resource-line); border-radius: var(--l-widget); background: var(--l-code); color: var(--code-identifier); font-size: var(--text-xs); line-height: var(--leading-body); }
+.status:empty { padding: 0; border: 0; }

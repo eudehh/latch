@@ -13,6 +13,7 @@ import type {
   ObservedTransaction,
   VaultDirectory,
 } from "../src/ports/index.js";
+import { CursorNotFoundError } from "../src/ports/index.js";
 
 export const WATCHTOWER = "Watchtower1111111111111111111111111111111111";
 export const T0 = 1_800_000_000_000; // ms
@@ -74,8 +75,10 @@ export class FakeSource implements EventSource {
   }
 
   async backfill(since: Cursor | null, limit: number) {
-    const start = since ? this.history.findIndex((t) => t.signature === since.signature) + 1 : 0;
-    return this.history.slice(start, start + limit);
+    if (!since) return this.history.slice(0, limit);
+    const at = this.history.findIndex((t) => t.signature === since.signature);
+    if (at === -1) throw new CursorNotFoundError(since.signature);
+    return this.history.slice(at + 1, at + 1 + limit);
   }
 }
 

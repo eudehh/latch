@@ -1,0 +1,4 @@
+.link { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-4); min-height: var(--space-12); padding: var(--space-3) var(--space-6); border: 1px solid transparent; border-radius: var(--l-pill); background: var(--l-violet); color: var(--l-white); font-size: var(--text-md); font-weight: var(--weight-medium); text-decoration: none; white-space: nowrap; transition: background var(--l-motion); }
+.link:hover { background: var(--l-violet-hover); }
+.secondary { color: var(--l-ink); background: var(--l-white); border-color: var(--l-line); }
+.secondary:hover { background: var(--l-panel); }

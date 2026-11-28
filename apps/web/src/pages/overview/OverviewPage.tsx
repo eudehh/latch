@@ -15,7 +15,7 @@ export function OverviewPage() {
   const [creating, setCreating] = useState(false);
 
   if (!owner) return <Surface><EmptyState title="Connect your owner wallet">Connect a wallet to see its vault. Connecting alone does not protect assets.</EmptyState></Surface>;
-  if (!config.mint) return <Surface><ErrorState title="Token setup needed">A supported token mint must be configured before VETO can find or create your vault.</ErrorState></Surface>;
+  if (!config.mint) return <Surface><ErrorState title="Token setup needed">A supported token mint must be configured before Latch can find or create your vault.</ErrorState></Surface>;
   if (vault.isError) return <Surface><ErrorState title="Your vault could not be loaded" onRetry={() => void vault.refetch()}>Check the network connection and try again. A failed lookup does not mean you have no vault.</ErrorState></Surface>;
   if (vault.isPending) return (
     <Surface className={styles.loading} aria-label="Loading vault" aria-busy="true">

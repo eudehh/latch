@@ -16,7 +16,7 @@ export function ConnectGate() {
       <ContourGlyph seed="veto-gate" size={88} rings={4} strokeWidth={1.8} className={styles.art} />
       <h2 className={styles.title}>Connect to see your vaults</h2>
       <p className={styles.body}>
-        VETO reads vaults you own or guard. Connecting a wallet doesn't protect it: only assets you deposit into a
+        Latch reads vaults you own or guard. Connecting a wallet doesn't protect it: only assets you deposit into a
         vault move under its rules.
       </p>
       <Button variant="primary" size="lg" onClick={() => setOpen(true)} icon={<Icon as={Wallet} />}>

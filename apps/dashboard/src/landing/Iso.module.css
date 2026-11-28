@@ -1,0 +1,19 @@
+.face { fill: var(--iso-body); stroke: var(--iso-line); stroke-width: var(--iso-stroke); vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.top { fill: var(--iso-deck); }
+.detail { fill: none; stroke: var(--iso-detail); stroke-width: var(--iso-stroke); vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.glass { fill: var(--iso-glass); stroke: var(--iso-detail); stroke-width: var(--iso-stroke); vector-effect: non-scaling-stroke; }
+.label { fill: var(--iso-line); font-family: var(--l-mono); font-size: var(--iso-label-size); letter-spacing: var(--iso-label-tracking); text-anchor: middle; }
+.display { fill: var(--iso-live); font-family: var(--l-mono); font-size: var(--iso-display-size); letter-spacing: var(--iso-label-tracking); }
+.small { fill: var(--iso-live); font-family: var(--l-mono); font-size: var(--iso-small-size); letter-spacing: var(--iso-readout-tracking); }
+.micro { fill: var(--iso-detail); font-family: var(--l-mono); font-size: var(--iso-micro-size); letter-spacing: var(--iso-readout-tracking); }
+.press { cursor: pointer; outline: none; transition: transform var(--iso-press-motion); }
+.down { transform: translateY(var(--iso-press-depth)); }
+.down .face, .selected .face, .press:focus-visible .face { stroke: var(--iso-live); }
+.press:focus-visible .face { stroke-width: var(--iso-focus-stroke); }
+.press[role="button"][tabindex]:focus-visible { outline: none; box-shadow: none; }
+.press[aria-disabled="true"] { cursor: default; }
+.press[aria-disabled="true"] .label { fill: var(--iso-detail); }
+@media (prefers-reduced-motion: reduce) {
+  .press { transition: none; }
+  .down { transform: none; }
+}

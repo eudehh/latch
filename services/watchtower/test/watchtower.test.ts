@@ -133,4 +133,15 @@ describe("Watchtower pipeline", () => {
     await wt.reconcile();
     expect(wt.checkpoint?.signature).toBe(missed.signature);
   });
+
+  it("resumes from recent history when its checkpoint was pruned from the node", async () => {
+    const { wt, source, checkpoints, defender } = build();
+    await checkpoints.save({ signature: "pruned", slot: 1 });
+    const attack = tx(requested({ amount: 1_000n }));
+    source.history.push(attack);
+    await wt.start();
+    await wt.stop();
+    expect(wt.checkpoint?.signature).toBe(attack.signature);
+    expect(defender.freezes).toEqual([["VaultA"]]);
+  });
 });

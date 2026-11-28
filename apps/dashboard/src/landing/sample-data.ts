@@ -1,0 +1,17 @@
+export const SAMPLE_TOKEN = { symbol: "USDC-dev", decimals: 6 } as const;
+export const SAMPLE_REQUEST_AMOUNT = 250_000_000n;
+export const SAMPLE_DESTINATION = "7xK…f9";
+export const SAMPLE_ATTACK_BALANCE = 5_000_000_000n;
+export const ATTACK_STEP_MS = 1_800;
+export const ATTACK_TICK_MS = 100;
+export const ATTACK_DRAIN_MS = 600;
+export const ATTACK_TRANSFER_STEP = 2;
+export const ATTACK_FREEZE_STEP = 3;
+export const ATTACK_RESCUE_STEP = 4;
+export const ATTACK_TOTAL_MS = ATTACK_STEP_MS * ATTACK_RESCUE_STEP;
+export const ATTACK_FINAL_HOLD_MS = 2_500;
+export const ATTACK_CYCLE_MS = ATTACK_TOTAL_MS + ATTACK_FINAL_HOLD_MS;
+export const ATTACK_REVEAL_THRESHOLD = 0.2;
+export const ATTACK_REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+export const ATTACK_RING_LENGTH = 100;
+export const ATTACK_RING_CONSUMED = 75;
