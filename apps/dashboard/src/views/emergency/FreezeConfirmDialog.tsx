@@ -30,14 +30,14 @@ export function FreezeConfirmDialog({ vault, open, onClose }: { vault: VaultMode
       title="Freeze this vault?"
       description="Withdrawals stop immediately. Only your guardian can unfreeze it."
       footer={
-        <>
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
           <ActionButton variant="destructive" loading={busy} onClick={() => void freeze()}>
             Freeze now
           </ActionButton>
-        </>
+        </div>
       }
     >
       <p className="text-sm text-muted-foreground">Pending withdrawal requests will be invalidated and have to be made again after unfreezing.</p>

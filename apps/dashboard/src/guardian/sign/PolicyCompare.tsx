@@ -23,23 +23,27 @@ export function PolicyCompare({ before, after }: { before: PolicyView | null; af
   ];
 
   return (
-    <table className="w-full text-left text-sm">
-      <caption className="sr-only">Policy before and after this change</caption>
-      <thead>
+    <table className="relative block w-full text-left text-sm sm:table sm:table-fixed">
+      <caption className="sr-only top-0 left-0">Policy before and after this change</caption>
+      <thead className="hidden sm:table-header-group">
         <tr className="h-10 text-muted-foreground">
           <th scope="col" className="font-medium">Setting</th>
           <th scope="col" className="font-medium">Now</th>
           <th scope="col" className="font-medium">After signing</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody className="block sm:table-row-group">
         {rows.map((r) => (
-          <tr key={r.label} className="h-11 border-t border-border/60">
-            <th scope="row" className="font-normal text-muted-foreground">{r.label}</th>
-            <td>{r.before ?? "Unknown"}</td>
-            <td className={cn(r.changed && "font-medium text-pending-ink")}>
+          <tr key={r.label} className="grid min-w-0 gap-2 border-t border-border/60 py-3 sm:table-row sm:h-11 sm:py-0">
+            <th scope="row" className="block font-normal text-muted-foreground sm:table-cell">{r.label}</th>
+            <td className="block min-w-0 [overflow-wrap:anywhere] sm:table-cell sm:py-2 sm:pr-3">
+              <span className="mr-2 text-xs text-muted-foreground sm:hidden">Now</span>
+              {r.before ?? "Unknown"}
+            </td>
+            <td className={cn("relative block min-w-0 [overflow-wrap:anywhere] sm:table-cell sm:py-2", r.changed && "font-medium text-pending-ink")}>
+              <span className="mr-2 text-xs font-normal text-muted-foreground sm:hidden">After signing</span>
               {r.after}
-              {r.changed ? <span className="sr-only"> (changed)</span> : null}
+              {r.changed ? <span className="sr-only top-0 left-0"> (changed)</span> : null}
             </td>
           </tr>
         ))}

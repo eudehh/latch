@@ -53,7 +53,7 @@ export function OverviewHeader({ vault, state, activity, watching, isOwner, caps
           ) : (
             <span>{copy.detail}</span>
           )}
-          <WalletIdentity address={vault.address} name="Vault" size="sm" />
+          <span className="basis-full"><WalletIdentity kind="vault" address={vault.address} name="Vault" size="sm" /></span>
         </>
       }
       actions={

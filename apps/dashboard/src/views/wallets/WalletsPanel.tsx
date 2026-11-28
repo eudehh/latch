@@ -1,5 +1,7 @@
 "use client";
 
+import { ShieldUserIcon, VaultIcon } from "lucide-react";
+
 import { DashboardCard } from "@/components/latch/DashboardCard";
 import { EmptyState } from "@/components/latch/EmptyState";
 import { ErrorState } from "@/components/latch/ErrorState";
@@ -27,7 +29,7 @@ export function WalletsPanel({ wallet, own, watching }: { wallet: Address; own: 
           <VaultCard vault={own} wallet={wallet} />
         ) : (
           <DashboardCard>
-            <EmptyState title={watching ? "This wallet has no vault" : "You have no vault"} seed="wallet-no-vault">
+            <EmptyState icon={VaultIcon} title={watching ? "This wallet has no vault" : "You have no vault"}>
               It is not protected: its assets can move with a single signature. Create a vault from Overview to start.
             </EmptyState>
           </DashboardCard>
@@ -47,7 +49,7 @@ export function WalletsPanel({ wallet, own, watching }: { wallet: Address; own: 
           </DashboardCard>
         ) : guardedOnly.length === 0 ? (
           <DashboardCard>
-            <EmptyState title="No other vaults name this wallet as guardian" seed="wallet-no-guarded">
+            <EmptyState icon={ShieldUserIcon} title="No other vaults name this wallet as guardian">
               When another wallet names this one as its guardian, its vault appears here.
             </EmptyState>
           </DashboardCard>

@@ -41,7 +41,7 @@ export function OverviewKpis({ vault, window, requests, activity, service, known
 
   return (
     <section className="@container" aria-label="Key figures">
-      <div className="grid grid-cols-1 gap-3 @min-[36rem]:grid-cols-2 @min-[72rem]:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 @min-[18rem]:grid-cols-2 @min-[52rem]:grid-cols-4">
         <KpiCard
           label="Protected balance"
           highlight

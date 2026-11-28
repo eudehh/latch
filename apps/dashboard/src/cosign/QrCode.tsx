@@ -17,9 +17,9 @@ export function QrCode({ value, label }: { value: string; label: string }) {
   }, [value]);
 
   return (
-    <div className="mx-auto flex size-66 items-center justify-center rounded-xl bg-white ring-1 ring-border">
+    <div className="mx-auto flex aspect-square w-full max-w-66 min-w-0 items-center justify-center rounded-xl bg-background ring-1 ring-border">
       {/* eslint-disable-next-line @next/next/no-img-element -- generated data URI */}
-      {src ? <img src={src} alt={label} width={264} height={264} className="rounded-xl" /> : <span className="text-sm text-muted-foreground">Preparing QR code</span>}
+      {src ? <img src={src} alt={label} width={264} height={264} className="block h-auto w-full max-w-full rounded-xl" /> : <span className="text-sm text-muted-foreground">Preparing QR code</span>}
     </div>
   );
 }

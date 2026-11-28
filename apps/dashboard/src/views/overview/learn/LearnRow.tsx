@@ -18,7 +18,7 @@ export function LearnRow({ action }: { action?: LearnAction }) {
         </h2>
         <p className="text-sm text-muted-foreground">Four short reads on what a vault does when a key goes wrong.</p>
       </div>
-      <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 xl:grid-cols-4">
+      <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pt-1 pb-2 md:grid md:grid-cols-2 md:overflow-visible xl:grid-cols-4">
         {learnArticles.map((article) => (
           <LearnCard key={article.id} article={article} onOpen={() => setOpenId(article.id)} />
         ))}

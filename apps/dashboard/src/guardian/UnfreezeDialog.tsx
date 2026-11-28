@@ -25,8 +25,8 @@ export function UnfreezeDialog({ open, hasWatchtower, busy, onConfirm, onClose }
       onConfirm={() => onConfirm(hasWatchtower && revoke)}
     >
       {hasWatchtower ? (
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" className="mt-0.5 size-4 accent-foreground" checked={revoke} onChange={(e) => setRevoke(e.target.checked)} />
+        <label className="relative flex min-h-11 cursor-pointer items-start gap-2 rounded-lg p-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+          <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-foreground" checked={revoke} onChange={(e) => setRevoke(e.target.checked)} />
           Also revoke the watchtower (use this if its key may be compromised)
         </label>
       ) : null}

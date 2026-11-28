@@ -1,7 +1,7 @@
 "use client";
 
 import { keypairSigner } from "@veto/sdk";
-import { SnowflakeIcon } from "lucide-react";
+import { SnowflakeIcon, KeyRoundIcon } from "lucide-react";
 
 import { ActionButton } from "@/components/latch/ActionButton";
 import { DashboardCard } from "@/components/latch/DashboardCard";
@@ -40,7 +40,7 @@ export function GuardianView() {
         actions={
           active.length > 1 ? (
             <ActionButton
-              className="h-10 px-4"
+              className="min-h-11 w-full px-4 sm:w-auto"
               loading={busy}
               onClick={() =>
                 void execute({
@@ -57,7 +57,8 @@ export function GuardianView() {
         }
       />
       <section className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,25rem)]">
-        <div aria-labelledby="guarded-title" className="flex min-w-0 flex-col gap-3">
+        <div className="min-w-0 xl:col-start-2 xl:row-start-1"><KeyCard /></div>
+        <div aria-labelledby="guarded-title" className="flex min-w-0 flex-col gap-3 xl:col-start-1 xl:row-start-1">
           <h2 id="guarded-title" className="text-lg font-medium">
             Vaults you guard
           </h2>
@@ -71,7 +72,7 @@ export function GuardianView() {
             </DashboardCard>
           ) : vaults.data.length === 0 ? (
             <DashboardCard>
-              <EmptyState title="No vault names this key as guardian" seed={address}>
+              <EmptyState icon={KeyRoundIcon} title="No vault names this key as guardian">
                 Copy the key on the right and give it to the owner when they create their vault. It will show up here once the vault exists.
               </EmptyState>
             </DashboardCard>
@@ -79,7 +80,6 @@ export function GuardianView() {
             vaults.data.map((v) => <GuardianVaultCard key={v.address} vault={v} />)
           )}
         </div>
-        <KeyCard />
       </section>
     </PageContainer>
   );

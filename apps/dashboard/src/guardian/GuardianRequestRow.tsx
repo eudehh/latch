@@ -31,7 +31,7 @@ export function GuardianRequestRow({ request, vault, now, busy, onApprove, onCan
     <li className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 py-3 first:border-t-0">
       <div className="min-w-0">
         <p className="text-sm font-medium">
-          {amount}{" "}
+          <span className="[overflow-wrap:anywhere]">{formatAmount(request.amount, { withSymbol: false })}</span>{" "}<span className="inline-block whitespace-nowrap">{request.amount.symbol}</span>{" "}
           <span className="font-normal text-muted-foreground" title={trustedWallet ?? request.destination}>
             to {shortAddress(trustedWallet ?? request.destination)} · {trustedWallet ? "trusted wallet" : "untrusted account"}
           </span>
@@ -41,18 +41,20 @@ export function GuardianRequestRow({ request, vault, now, busy, onApprove, onCan
           {request.live ? ` · unlocks ${formatCountdown(request.executableAt, now)}` : null}
         </p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
         <StatusPill size="sm" tone={!request.live ? "neutral" : approved ? "protected" : "pending"}>
           {!request.live ? "Stale" : approved ? "Approved" : "Pending"}
         </StatusPill>
         {canApprove ? (
-          <Button size="sm" disabled={busy} onClick={() => setConfirming(true)}>
+          <Button className="min-h-11 flex-1 sm:flex-none" size="sm" disabled={busy} onClick={() => setConfirming(true)}>
             Approve
           </Button>
         ) : null}
-        <Button size="sm" variant="ghost" disabled={busy} onClick={onCancel} aria-label={`Cancel request for ${amount}`}>
-          Cancel
-        </Button>
+        <div className="border-l border-border pl-2">
+          <Button className="min-h-11 text-emergency-ink" size="sm" variant="ghost" disabled={busy} onClick={onCancel} aria-label={`Cancel request for ${amount}`}>
+            Cancel
+          </Button>
+        </div>
       </div>
       <ConfirmDialog
         open={confirming}

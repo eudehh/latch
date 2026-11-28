@@ -15,12 +15,12 @@ export function ModeChoice({ name, value, current, onSelect, title, children }: 
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-background p-3 transition-colors hover:bg-muted",
+        "relative flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border bg-background p-3 motion-safe:transition-colors hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
         selected && "border-indigo bg-lavender hover:bg-lavender",
       )}
     >
-      <input type="radio" name={name} value={value} checked={selected} onChange={() => onSelect(value)} className="mt-0.5 size-4 accent-foreground" />
-      <span className="flex flex-col gap-0.5">
+      <input type="radio" name={name} value={value} checked={selected} onChange={() => onSelect(value)} className="sr-only top-0 left-0" />
+      <span className="flex min-w-0 flex-col gap-0.5">
         <span className="text-sm font-medium">
           {title}
           {selected ? <span className="ml-2 text-xs font-normal text-muted-foreground">Selected</span> : null}

@@ -14,14 +14,14 @@ export function ConnectGate() {
   const [open, setOpen] = useState(false);
   const { config } = useIntegrations();
   return (
-    <DashboardCard className="flex flex-col items-center gap-4 px-6 py-14 text-center">
+    <DashboardCard className="flex flex-col items-center gap-5 px-5 py-10 text-center sm:px-6 sm:py-14">
       <LogoMark className="size-12 text-foreground" />
       <h2 className="text-xl font-medium">Connect to see your vault</h2>
-      <p className="max-w-lg text-sm text-muted-foreground">
+      <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
         Latch reads the vault your wallet owns. Connecting doesn&apos;t protect anything: only assets you deposit into a vault move under its rules. To look
         around first, paste any vault or owner address in the search above and view it read-only.
       </p>
-      <Button className="h-10 px-4" onClick={() => setOpen(true)}>
+      <Button className="h-11 w-full px-4 sm:w-auto" onClick={() => setOpen(true)}>
         <WalletIcon aria-hidden />
         Connect wallet
       </Button>

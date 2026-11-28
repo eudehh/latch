@@ -24,11 +24,11 @@ export function RecoveryPanel({ vault }: { vault: VaultModel }) {
       </ul>
       <div className="flex flex-col gap-2 rounded-lg bg-muted p-3">
         <span className="text-xs text-muted-foreground">Rescue destination (safe address)</span>
-        <WalletIdentity address={vault.policy.safeAddress} />
+        <WalletIdentity kind="safe" address={vault.policy.safeAddress} />
         <span className="text-xs text-muted-foreground">Changing it needs both the owner and the guardian to sign.</span>
       </div>
       <p className="text-sm">
-        <Link className="underline underline-offset-3" href="/guardian">
+        <Link className="inline-flex min-h-11 items-center rounded-md underline underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" href="/guardian">
           Open the guardian console
         </Link>{" "}
         on the second device to unfreeze or rescue.

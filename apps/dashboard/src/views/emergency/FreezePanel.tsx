@@ -14,16 +14,16 @@ import { FreezeConfirmDialog } from "./FreezeConfirmDialog";
 export function FreezePanel({ vault, caps, gate }: { vault: VaultModel; caps: VaultCapabilities; gate: string | undefined }) {
   const [confirming, setConfirming] = useState(false);
   return (
-    <DashboardCard className="flex flex-col gap-4">
+    <DashboardCard className="relative flex flex-col gap-4">
       <CardHeader title="Freeze this vault" />
-      <p className="text-sm text-muted-foreground">
+      <p className="order-2 text-sm text-muted-foreground sm:order-none">
         If you suspect your seed phrase is exposed, freeze first and investigate after. Freezing never moves funds: it blocks every withdrawal and invalidates
         pending requests. The owner, the guardian or the watchtower can do it.
       </p>
       <div>
         <ActionButton
           variant="destructive"
-          className="h-10 px-4"
+          className="min-h-11 w-full px-4 sm:w-auto"
           disabledReason={gate ?? (caps.freeze.allowed ? undefined : caps.freeze.reason)}
           onClick={() => setConfirming(true)}
         >

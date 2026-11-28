@@ -21,10 +21,10 @@ export function SafetyStep({ input, change, errors, watchtowerConfigured }: Step
         hint="The only place a rescue can ever send funds."
       />
       <TrustedDestinations destinations={input.trusted} onChange={(trusted) => change({ trusted })} errors={errors.destinations} error={errors.trusted} />
-      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4 has-[:checked]:border-indigo has-[:checked]:bg-lavender">
+      <label className="relative flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-border p-4 has-[:checked]:border-indigo has-[:checked]:bg-lavender has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
         <input
           type="checkbox"
-          className="mt-0.5 size-4 accent-foreground"
+          className="mt-0.5 size-4 shrink-0 accent-foreground"
           checked={input.watchtower}
           disabled={!watchtowerConfigured}
           onChange={(event) => change({ watchtower: event.target.checked })}

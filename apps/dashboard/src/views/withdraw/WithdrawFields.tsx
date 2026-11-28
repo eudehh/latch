@@ -29,7 +29,7 @@ export function WithdrawFields({ vault, destination, onDestination, input, onInp
   const remaining = formatAmount(amount(remainingInstantLimit(vault, now), vault.policy.dailyLimit));
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-4 [&_input]:scroll-my-6">
       <Field
         label="Destination wallet"
         value={destination}

@@ -60,10 +60,10 @@ export function GuardianSignView() {
         <DashboardCard className="flex flex-col items-start gap-3">
           <h1 className="text-2xl font-normal">Signed and submitted</h1>
           <p className="text-sm text-muted-foreground">Both signatures are on chain. The owner&apos;s screen will update on its own.</p>
-          <a className="text-sm underline underline-offset-3" href={explorerUrl(config, "tx", submit.signature)} target="_blank" rel="noreferrer">
+          <a className="inline-flex min-h-11 items-center rounded-md text-sm underline underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" href={explorerUrl(config, "tx", submit.signature)} target="_blank" rel="noreferrer">
             View transaction
           </a>
-          <Link className="text-sm underline underline-offset-3" href="/guardian">
+          <Link className="inline-flex min-h-11 items-center rounded-md text-sm underline underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" href="/guardian">
             Back to your vaults
           </Link>
         </DashboardCard>
@@ -83,12 +83,12 @@ export function GuardianSignView() {
         }
       />
       <section className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,25rem)]">
-        <ul className="flex flex-col gap-3">
+        <ul className="flex min-w-0 flex-col gap-3">
           {summary.items.map((item, i) => (
             <SummaryItem key={i} item={item} />
           ))}
         </ul>
-        <DashboardCard aria-label="Sign" className="flex flex-col gap-3">
+        <DashboardCard aria-label="Sign" className="relative flex flex-col gap-3">
           {!forMe ? (
             <p role="alert" className="text-sm text-emergency-ink">
               This request is for a different key. Your guardian key here is <code className="font-mono break-all">{guardian}</code>.
@@ -104,7 +104,7 @@ export function GuardianSignView() {
               {submit.error}
             </p>
           ) : null}
-          <ActionButton className="h-10" loading={submit.isPending} disabledReason={blockedReason} onClick={submit.mutate}>
+          <ActionButton className="min-h-11" loading={submit.isPending} disabledReason={blockedReason} onClick={submit.mutate}>
             Sign and submit
           </ActionButton>
           <p className="text-xs text-muted-foreground">Links expire after roughly a minute. If it does, nothing is lost: the owner starts again.</p>

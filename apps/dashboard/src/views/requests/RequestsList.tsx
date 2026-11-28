@@ -1,5 +1,6 @@
 "use client";
 
+import { HourglassIcon } from "lucide-react";
 import { PublicKey } from "@solana/web3.js";
 import Link from "next/link";
 import { useState } from "react";
@@ -50,7 +51,7 @@ export function RequestsList({ vault, requests, access }: { vault: VaultModel; r
     <div className="flex flex-col gap-3">
       {rows.length === 0 ? (
         <DashboardCard>
-          <EmptyState title="No open requests" seed={vault.address}>
+          <EmptyState icon={HourglassIcon} title="No open requests">
             Delayed withdrawals appear here while their timelock runs.
           </EmptyState>
         </DashboardCard>
@@ -71,7 +72,7 @@ export function RequestsList({ vault, requests, access }: { vault: VaultModel; r
       )}
       <p className="text-xs text-muted-foreground">
         Confirmed actions stay visible during this visit. Closed request accounts are removed on-chain; see{" "}
-        <Link className="underline underline-offset-3" href={activityHref}>
+        <Link className="inline-flex min-h-11 items-center rounded-md underline underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" href={activityHref}>
           Activity
         </Link>{" "}
         for recorded cancellations and executions.

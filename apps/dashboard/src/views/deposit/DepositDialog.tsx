@@ -73,7 +73,7 @@ export function DepositDialog({ open, vault, onClose }: DepositDialogProps) {
       description="Move tokens from your owner wallet into the vault. Only deposited assets are protected by its policy."
     >
       <form
-        className="flex flex-col gap-4"
+        className="relative flex min-w-0 flex-col gap-4 [&_input]:scroll-my-6"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
@@ -99,7 +99,7 @@ export function DepositDialog({ open, vault, onClose }: DepositDialogProps) {
         />
         {vault.status === "frozen" ? <p className="text-sm text-muted-foreground">This vault is frozen. Deposits can still enter; withdrawals remain blocked.</p> : null}
         {disabledReason ? <p className="text-sm text-muted-foreground">{disabledReason}</p> : null}
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-end [&>button]:min-h-11">
           <Button variant="secondary" onClick={onClose} disabled={busy}>
             Cancel
           </Button>

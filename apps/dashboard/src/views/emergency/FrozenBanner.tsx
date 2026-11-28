@@ -21,7 +21,7 @@ export function FrozenBanner({ vault, info, loading }: { vault: VaultModel; info
       </p>
       <div className="text-sm">
         {loading ? (
-          <Skeleton className="h-4 w-64" />
+          <Skeleton className="h-4 w-full max-w-64" />
         ) : info ? (
           <>
             Frozen by {info.role ? ROLE_TITLE[info.role] : info.actor ? `an unrecognized key (${shortAddress(info.actor)})` : "an unknown key"}

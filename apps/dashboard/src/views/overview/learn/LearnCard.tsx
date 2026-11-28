@@ -20,7 +20,7 @@ export function LearnCard({ article, onOpen }: { article: LearnArticle; onOpen: 
         />
       </div>
       <div className="flex flex-col gap-1 px-1">
-        <span className="font-mono text-[0.68rem] tracking-[0.12em] text-indigo uppercase">{article.kicker}</span>
+        <span className="font-mono text-xs tracking-[0.12em] text-indigo uppercase">{article.kicker}</span>
         <h3 className="text-lg leading-[1.2] font-medium tracking-[-0.02em] text-foreground">{article.title}</h3>
         <p className="text-sm text-muted-foreground">{article.dek}</p>
         <p className="font-mono text-xs text-muted-foreground/80">Read · {article.readMinutes} min</p>

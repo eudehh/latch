@@ -90,13 +90,13 @@ export function PolicyForm({ vault, caps, wallet, gate }: Props) {
   };
 
   return (
-    <DashboardCard className="flex flex-col gap-4">
+    <DashboardCard className="relative flex flex-col gap-4">
       <CardHeader title="Change policy" />
       <p className="-mt-2 text-sm text-muted-foreground">
         Stricter rules take effect with one signature. Looser rules need the guardian too, so a stolen owner key can&apos;t weaken them.
       </p>
       <form
-        className="flex flex-col gap-4"
+        className="flex min-w-0 flex-col gap-4 [&_input]:scroll-my-6"
         onSubmit={(e) => {
           e.preventDefault();
           void apply();
@@ -141,7 +141,7 @@ export function PolicyForm({ vault, caps, wallet, gate }: Props) {
             )}
           </p>
           <div>
-            <ActionButton type="submit" className="h-10 px-4" loading={busy} disabledReason={blocked}>
+            <ActionButton type="submit" className="min-h-11 w-full px-4 sm:w-auto" loading={busy} disabledReason={blocked}>
               {change?.kind === "relax" ? "Ask guardian to co-sign" : "Apply change"}
             </ActionButton>
           </div>

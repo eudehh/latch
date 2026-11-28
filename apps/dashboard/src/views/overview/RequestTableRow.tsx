@@ -20,7 +20,12 @@ export function RequestTableRow({ request, vault, now }: { request: RequestModel
           <span className="text-xs font-normal text-muted-foreground">{day.format(at)}</span>
         </time>
       </td>
-      <td className="px-4 text-sm font-medium whitespace-nowrap text-foreground">{formatAmount(request.amount)}</td>
+      <td className="px-4 text-sm font-medium text-foreground">
+        <span className="inline-flex flex-wrap gap-x-1">
+          <span className="wrap-anywhere">{formatAmount(request.amount, { withSymbol: false })}</span>
+          <span className="whitespace-nowrap">{request.amount.symbol}</span>
+        </span>
+      </td>
       <td className="px-4">
         <DestinationLabel request={request} vault={vault} />
       </td>

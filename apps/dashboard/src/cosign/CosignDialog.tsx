@@ -38,7 +38,7 @@ export function CosignDialog({ open, title, guardian, buildInstructions, invalid
       title={title}
       description={`This step needs two signatures: yours now, then the guardian's (${shortAddress(guardianAddress)}) on their device.`}
     >
-      <div className="flex flex-col gap-4" aria-live="polite">
+      <div className="relative flex min-w-0 flex-col gap-4" aria-live="polite">
         {phase.name === "idle" || phase.name === "preparing" ? (
           <>
             <ol className="list-decimal space-y-1 pl-5 text-sm text-foreground/90">
@@ -48,9 +48,9 @@ export function CosignDialog({ open, title, guardian, buildInstructions, invalid
             </ol>
             <div className="flex flex-col gap-2 rounded-lg bg-muted p-3">
               <span className="text-xs text-muted-foreground">Only this guardian can complete it</span>
-              <WalletIdentity address={guardianAddress} size="sm" />
+              <WalletIdentity kind="guardian" address={guardianAddress} size="sm" />
             </div>
-            <div className="flex justify-end">
+            <div className="flex justify-end [&>button]:min-h-11 [&>button]:w-full sm:[&>button]:w-auto">
               <ActionButton loading={phase.name === "preparing"} onClick={() => void start()}>
                 Sign with wallet
               </ActionButton>
@@ -61,9 +61,9 @@ export function CosignDialog({ open, title, guardian, buildInstructions, invalid
         {phase.name === "ready" ? (
           <>
             <QrCode value={phase.link} label="QR code that opens the guardian signing page" />
-            <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-2 [&>button]:min-h-11 [&>button]:min-w-11">
               <input
-                className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none"
+                className="min-h-11 min-w-0 flex-1 rounded-md bg-transparent font-mono text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 readOnly
                 value={phase.link}
                 aria-label="Guardian signing link"

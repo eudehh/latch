@@ -67,14 +67,14 @@ export function WithdrawDialog({ open, onClose, vault }: WithdrawDialogProps) {
       title="Withdraw"
       description="Trusted destinations are instant within your remaining limit. Other withdrawals wait."
       footer={
-        <>
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end [&>button]:min-h-11">
           <ActionButton variant="secondary" onClick={close} disabledReason={transaction.busy ? "Wait for the transaction to finish." : undefined}>
             Cancel
           </ActionButton>
           <ActionButton loading={transaction.busy} disabledReason={validation.error} onClick={() => void submit()}>
             {path?.kind === "instant" ? "Withdraw now" : "Request withdrawal"}
           </ActionButton>
-        </>
+        </div>
       }
     >
       <WithdrawFields

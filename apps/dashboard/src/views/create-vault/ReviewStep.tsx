@@ -26,9 +26,9 @@ export function ReviewStep({ input, errors, symbol }: ReviewStepProps) {
       </StepHeading>
       <dl className="divide-y divide-border rounded-xl border border-border">
         {rows.map(([term, value]) => (
-          <div key={term} className="flex items-baseline justify-between gap-4 px-4 py-3">
+          <div key={term} className="grid min-w-0 gap-1 px-4 py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
             <dt className="text-sm text-muted-foreground">{term}</dt>
-            <dd className="text-right text-sm font-medium text-foreground">{value}</dd>
+            <dd className="min-w-0 text-sm font-medium text-foreground [overflow-wrap:anywhere] sm:text-right">{value}</dd>
           </div>
         ))}
       </dl>

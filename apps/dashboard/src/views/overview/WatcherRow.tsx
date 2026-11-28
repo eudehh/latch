@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
-import { ContourGlyph } from "@/components/latch/ContourGlyph";
+import { ADDRESS_ICONS, type AddressKind } from "@/components/latch/address-icons";
 import { CopyButton } from "@/components/latch/CopyButton";
 import { shortAddress } from "@/domain/amount";
 import { cn } from "@/lib/utils";
 
 export interface WatcherRowProps {
+  kind: AddressKind;
   role: string;
   address: string | null;
   you: boolean;
@@ -24,12 +25,13 @@ function StatValue({ value, label }: { value: string; label: string }) {
   );
 }
 
-export function WatcherRow({ role, address, you, can, movesFunds, status, withDivider }: WatcherRowProps) {
+export function WatcherRow({ kind, role, address, you, can, movesFunds, status, withDivider }: WatcherRowProps) {
+  const Icon = ADDRESS_ICONS[kind];
   return (
     <div className={cn("flex flex-col gap-3 px-4 py-3", withDivider && "border-t border-border/60")}>
       <div className="flex min-w-0 items-center gap-3">
         <span className="flex size-11.75 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground/70">
-          {address ? <ContourGlyph seed={address} size={26} /> : <span className="text-xs text-muted-foreground">none</span>}
+          <Icon aria-hidden className={cn("size-5.5", !address && "opacity-40")} strokeWidth={1.75} />
         </span>
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 truncate text-sm font-medium text-foreground/80">

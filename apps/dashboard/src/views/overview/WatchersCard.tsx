@@ -23,8 +23,9 @@ export function WatchersCard({ vault, wallet, service, knownWatchtower }: Watche
     <DashboardCard className="flex flex-col gap-4 px-0 pb-0">
       <CardHeader className="px-4" title="Who is watching" action={<CardLink href="/app/policies">Policy</CardLink>} />
       <div className="flex flex-col">
-        <WatcherRow role="Owner" address={vault.owner} you={wallet === vault.owner} can="Withdraw, freeze" movesFunds="Within policy" withDivider={false} />
+        <WatcherRow kind="owner" role="Owner" address={vault.owner} you={wallet === vault.owner} can="Withdraw, freeze" movesFunds="Within policy" withDivider={false} />
         <WatcherRow
+          kind="guardian"
           role="Guardian"
           address={vault.guardian}
           you={wallet === vault.guardian}
@@ -33,6 +34,7 @@ export function WatchersCard({ vault, wallet, service, knownWatchtower }: Watche
           withDivider
         />
         <WatcherRow
+          kind="watchtower"
           role="Watchtower"
           address={vault.watchtower}
           you={wallet !== null && wallet === vault.watchtower}

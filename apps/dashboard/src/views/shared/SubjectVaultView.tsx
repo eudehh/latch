@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchXIcon, VaultIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -78,8 +79,8 @@ export function SubjectVaultView({
         <PageContainer>
         <DashboardCard>
           <EmptyState
+            icon={SearchXIcon}
             title="No Latch vault at this address"
-            seed={subject.target?.address}
             action={
               <Button asChild variant="secondary">
                 <Link href="/app">Stop watching</Link>
@@ -98,8 +99,8 @@ export function SubjectVaultView({
           <PageContainer>
           <DashboardCard>
             <EmptyState
+              icon={VaultIcon}
               title="No vault for this wallet"
-              seed="no-vault"
               action={
                 <Button asChild>
                   <Link href="/app">Go to Overview</Link>

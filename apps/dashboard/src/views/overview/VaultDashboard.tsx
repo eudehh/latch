@@ -61,9 +61,9 @@ export function VaultDashboard({ vault, access }: { vault: VaultModel; access: V
         knownWatchtower={config.watchtower}
         now={now}
       />
-      <section className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,25rem)]">
+      <section className="grid items-start gap-6">
         <RequestsTableCard vault={vault} requests={requests.data} isError={requests.isError} onRetry={() => void requests.refetch()} now={now} />
-        <div className="grid min-w-0 gap-6 self-start">
+        <div className="grid min-w-0 items-start gap-6 xl:grid-cols-2">
           <WatchersCard vault={vault} wallet={access.wallet} service={service} knownWatchtower={config.watchtower} />
           <PolicyUsageCard vault={vault} spent={spent} />
         </div>

@@ -21,8 +21,9 @@ export function KeyCard() {
   const sol = balance.data === undefined ? null : balance.data / LAMPORTS_PER_SOL;
 
   return (
-    <DashboardCard aria-labelledby="guardian-key-title" className="flex flex-col gap-4">
+    <DashboardCard aria-labelledby="guardian-key-title" className="relative flex flex-col gap-4">
       <CardHeader
+        className="flex-col items-start sm:flex-row sm:items-center xl:flex-col xl:items-start [&>div]:max-w-full [&>div]:shrink"
         title={<span id="guardian-key-title">This device&apos;s guardian key</span>}
         action={
           <span className="rounded-full border border-dashed border-pending px-2.5 py-0.5 text-xs text-pending-ink">
@@ -30,8 +31,8 @@ export function KeyCard() {
           </span>
         }
       />
-      <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2">
-        <code className="min-w-0 flex-1 truncate font-mono text-sm" title={address}>
+      <div className="flex min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-2 [&>button]:min-h-11 [&>button]:min-w-11">
+        <code className="min-w-0 flex-1 font-mono text-sm [overflow-wrap:anywhere]" title={address}>
           {address}
         </code>
         <CopyButton value={address} label="Copy guardian address" />
@@ -45,7 +46,7 @@ export function KeyCard() {
           <span className="text-muted-foreground">Fee balance </span>
           <span className="font-medium">{sol === null ? "Checking" : `${sol.toLocaleString("en-US", { maximumFractionDigits: 4 })} SOL`}</span>
         </p>
-        <ActionButton variant="secondary" loading={airdrop.isPending} onClick={() => airdrop.mutate()}>
+        <ActionButton className="min-h-11 w-full sm:w-auto" variant="secondary" loading={airdrop.isPending} onClick={() => airdrop.mutate()}>
           <DropletsIcon aria-hidden />
           Get test SOL
         </ActionButton>

@@ -1,8 +1,8 @@
 "use client";
 
 import { keypairSigner } from "@veto/sdk";
-import { SnowflakeIcon } from "lucide-react";
-import { useState } from "react";
+import { SnowflakeIcon, HourglassIcon } from "lucide-react";
+import { useState, type ReactNode } from "react";
 
 import { ActionButton } from "@/components/latch/ActionButton";
 import { DashboardCard } from "@/components/latch/DashboardCard";
@@ -42,8 +42,10 @@ export function GuardianVaultCard({ vault }: { vault: VaultModel }) {
   const open = requests.data ?? [];
   const run = (title: string, call: () => Promise<{ signature: string }>) => execute({ title, run: call, invalidate });
   const close = () => setPending(null);
-  const facts: [string, string][] = [
-    ["Balance", vault.balance ? formatAmount(vault.balance) : "Unavailable"],
+  const facts: [string, ReactNode][] = [
+    ["Balance", vault.balance ? (
+      <><span>{formatAmount(vault.balance, { withSymbol: false })}</span>{" "}<span className="inline-block whitespace-nowrap">{vault.balance.symbol}</span></>
+    ) : "Unavailable"],
     ["Mode", vault.policy.mode === "strict" ? "Strict, needs your approval" : "Standard"],
     ["Timelock", formatDuration(vault.policy.delaySeconds)],
     ["Safe address", shortAddress(vault.policy.safeAddress)],
@@ -51,21 +53,21 @@ export function GuardianVaultCard({ vault }: { vault: VaultModel }) {
   ];
 
   return (
-    <DashboardCard aria-label={`Vault of ${vault.owner}`} className="flex flex-col gap-4">
+    <DashboardCard aria-label={`Vault of ${vault.owner}`} className="relative flex flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 max-w-full flex-col gap-1">
           <span className="text-xs text-muted-foreground">Owner</span>
-          <WalletIdentity address={vault.owner} size="sm" />
+          <WalletIdentity kind="owner" address={vault.owner} size="sm" />
         </div>
         <StatusPill tone={copy.tone} icon={frozen ? "frozen" : undefined}>
           {copy.label}
         </StatusPill>
       </header>
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3">
         {facts.map(([label, value]) => (
-          <div key={label} className="flex flex-col gap-1 rounded-lg bg-muted p-3">
+          <div key={label} className="flex min-w-0 flex-col gap-1 rounded-lg bg-muted p-3">
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="text-sm font-medium">{value}</dd>
+            <dd className="text-sm font-medium [overflow-wrap:anywhere]">{value}</dd>
           </div>
         ))}
       </dl>
@@ -78,7 +80,7 @@ export function GuardianVaultCard({ vault }: { vault: VaultModel }) {
             Check the network connection, then try again.
           </ErrorState>
         ) : open.length === 0 ? (
-          <EmptyState title="No open requests" seed={vault.address}>
+          <EmptyState icon={HourglassIcon} title="No open requests">
             Withdrawals the owner requests will appear here for you to approve or cancel.
           </EmptyState>
         ) : (
@@ -97,15 +99,17 @@ export function GuardianVaultCard({ vault }: { vault: VaultModel }) {
           </ul>
         )}
       </section>
-      <footer className="flex flex-wrap gap-2 border-t border-border/60 pt-4">
+      <footer className="flex flex-col gap-3 border-t border-border/60 pt-4 sm:flex-row sm:flex-wrap [&>button]:min-h-11">
         {frozen ? (
           <>
             <Button disabled={busy} onClick={() => setPending("unfreeze")}>
               Unfreeze vault
             </Button>
-            <Button variant="destructive" disabled={busy} onClick={() => setPending("rescue")}>
-              Rescue to safe address
-            </Button>
+            <div className="border-t border-border/60 pt-3 sm:ml-auto sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
+              <Button className="min-h-11 w-full sm:w-auto" variant="destructive" disabled={busy} onClick={() => setPending("rescue")}>
+                Rescue to safe address
+              </Button>
+            </div>
           </>
         ) : (
           <ActionButton loading={busy} onClick={() => void run("Freeze vault", () => actions.freeze(signer))}>
@@ -114,7 +118,7 @@ export function GuardianVaultCard({ vault }: { vault: VaultModel }) {
           </ActionButton>
         )}
         {vault.watchtower ? (
-          <Button variant="ghost" disabled={busy} onClick={() => setPending("revoke")}>
+          <Button className="border border-border" variant="ghost" disabled={busy} onClick={() => setPending("revoke")}>
             Revoke watchtower
           </Button>
         ) : null}

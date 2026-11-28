@@ -27,7 +27,7 @@ export function TrustedDestinations({ destinations, onChange, errors, error }: T
       <p className="-mt-2 text-xs text-muted-foreground">Instant withdrawals can only go to these wallets, within your limit. Labels stay in this browser.</p>
       {destinations.length === 0 ? <p className="text-xs text-muted-foreground">No trusted destinations. Every withdrawal will use the delayed request flow.</p> : null}
       {destinations.map((destination, index) => (
-        <div key={index} className="grid gap-3 rounded-lg bg-muted p-3 sm:grid-cols-[10rem_1fr_auto] sm:items-end">
+        <div key={index} className="grid min-w-0 gap-3 rounded-lg bg-muted p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-end">
           <Field
             label={`Destination ${index + 1} label (optional)`}
             value={destination.label}
@@ -44,7 +44,7 @@ export function TrustedDestinations({ destinations, onChange, errors, error }: T
           />
           <Button
             variant="ghost"
-            className="h-10"
+            className="min-h-11 sm:col-span-2 sm:justify-self-end"
             onClick={() => onChange(destinations.filter((_, current) => current !== index))}
             aria-label={`Remove destination ${index + 1}`}
           >
@@ -60,6 +60,7 @@ export function TrustedDestinations({ destinations, onChange, errors, error }: T
       <div>
         <ActionButton
           variant="secondary"
+          className="min-h-11 w-full sm:w-auto"
           onClick={() => onChange([...destinations, { label: "", address: "" }])}
           disabledReason={destinations.length >= MAX_TRUSTED ? "A vault can have at most 10 trusted destinations." : undefined}
         >

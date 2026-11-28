@@ -29,16 +29,18 @@ export function RequestCard({ request, vault, wallet, gate, now, closedStatus, b
   const cancelReason = closed ?? gate ?? (!capabilities.cancel.allowed ? capabilities.cancel.reason : undefined);
   const waiting = busy ? "Wait for the current transaction to finish." : undefined;
   const created = new Date(request.requestedAt * 1_000);
-  const reasons = [executeReason, cancelReason].filter((reason, index, all): reason is string => !!reason && all.indexOf(reason) === index);
 
   return (
     <DashboardCard aria-label={`Withdrawal request ${request.nonce}`} className="flex flex-col gap-4">
-      <header className="flex items-start justify-between gap-3">
-        <h2 className="text-[1.75rem] leading-none font-medium">{formatAmount(request.amount)}</h2>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <h2 className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-[1.75rem] leading-none font-medium">
+          <span className="[overflow-wrap:anywhere]">{formatAmount(request.amount, { withSymbol: false })}</span>{" "}
+          <span className="whitespace-nowrap">{request.amount.symbol}</span>
+        </h2>
         <StatusPill tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</StatusPill>
       </header>
-      <dl className="grid gap-4 text-sm sm:grid-cols-3">
-        <div className="flex flex-col gap-1">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-4 text-sm">
+        <div className="flex min-w-0 flex-col gap-1">
           <dt className="text-muted-foreground">Destination</dt>
           <dd>
             <DestinationLabel request={request} vault={vault} />
@@ -66,14 +68,19 @@ export function RequestCard({ request, vault, wallet, gate, now, closedStatus, b
       {vault.policy.mode === "strict" && request.status !== "approved" && request.live && !closedStatus ? (
         <p className="text-sm text-muted-foreground">Approve on the guardian device. Only the guardian can approve; approval does not shorten the timelock.</p>
       ) : null}
-      <div className="flex flex-wrap items-center gap-2">
-        <ActionButton disabledReason={executeReason ?? waiting} onClick={() => onAction("execute")}>
-          Execute
-        </ActionButton>
-        <ActionButton variant="secondary" disabledReason={cancelReason ?? waiting} onClick={() => onAction("cancel")}>
-          Cancel
-        </ActionButton>
-        {reasons.length > 0 ? <p className="text-xs text-muted-foreground">{reasons.join(" ")}</p> : null}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+        <div className="relative flex min-w-0 flex-col items-start gap-2 sm:max-w-sm">
+          <ActionButton className="min-h-11 w-full sm:w-auto" disabledReason={executeReason ?? waiting} onClick={() => onAction("execute")}>
+            Execute
+          </ActionButton>
+          {executeReason ?? waiting ? <p className="text-xs text-muted-foreground">{executeReason ?? waiting}</p> : null}
+        </div>
+        <div className="relative flex min-w-0 flex-col items-start gap-2 sm:max-w-sm">
+          <ActionButton className="min-h-11 w-full sm:w-auto" variant="secondary" disabledReason={cancelReason ?? waiting} onClick={() => onAction("cancel")}>
+            Cancel
+          </ActionButton>
+          {cancelReason ?? waiting ? <p className="text-xs text-muted-foreground">{cancelReason ?? waiting}</p> : null}
+        </div>
       </div>
     </DashboardCard>
   );

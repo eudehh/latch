@@ -10,12 +10,12 @@ export interface ConnectFieldProps {
 
 export function ConnectField({ label, value, detail, missing }: ConnectFieldProps) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <dt className="text-sm font-medium text-foreground">{label}</dt>
-      <dd className="flex min-h-10 items-center gap-2 rounded-lg border border-input bg-muted px-3 py-2">
+      <dd className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-input bg-muted px-3 py-2 [&>button]:min-h-11 [&>button]:min-w-11">
         {value ? (
           <>
-            <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground/90" title={value}>
+            <span className="min-w-0 flex-1 font-mono text-xs text-foreground/90 [overflow-wrap:anywhere]" title={value}>
               {value}
             </span>
             <CopyButton value={value} label={`Copy ${label.toLowerCase()}`} />

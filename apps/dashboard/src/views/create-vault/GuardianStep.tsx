@@ -31,7 +31,7 @@ export function GuardianStep({ input, change, errors }: StepProps) {
         href="/guardian"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-between rounded-xl bg-lavender px-4 py-3 text-sm transition-colors hover:bg-lavender-strong"
+        className="flex min-h-11 items-center justify-between gap-3 rounded-xl bg-lavender px-4 py-3 text-sm motion-safe:transition-colors hover:bg-lavender-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         <span className="flex flex-col">
           <span className="font-medium text-foreground">No guardian yet?</span>

@@ -166,3 +166,37 @@
     animation: none;
   }
 }
+
+.latch-dashboard[data-slot="sidebar-wrapper"] {
+  --sidebar-width: 17.25rem;
+  --sidebar-width-icon: 5.125rem;
+}
+
+html:has(.latch-dashboard),
+body:has(.latch-dashboard) {
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  :is(.latch-dashboard, [data-latch-modal], [data-mobile="true"], .latch-toasts)
+    :is(button, [role="button"], a[href]):not(.sr-only):not([data-sidebar="rail"]) {
+    min-height: --spacing(11);
+    min-width: --spacing(11);
+  }
+}
+
+@media (max-width: 767px) {
+  :is(.latch-dashboard, [data-latch-modal], [data-mobile="true"])
+    :is(input:not([type="radio"]):not([type="checkbox"]):not(.sr-only), textarea, select) {
+    font-size: var(--text-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.latch-dashboard, [data-latch-modal], [data-mobile="true"], .latch-toasts),
+  :is(.latch-dashboard, [data-latch-modal], [data-mobile="true"], .latch-toasts) * {
+    animation: none;
+    transition: none;
+  }
+}

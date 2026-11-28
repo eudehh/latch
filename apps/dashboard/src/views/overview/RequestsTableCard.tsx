@@ -1,3 +1,5 @@
+import { HourglassIcon } from "lucide-react";
+
 import { CardHeader } from "@/components/latch/CardHeader";
 import { CardLink } from "@/components/latch/CardLink";
 import { DashboardCard } from "@/components/latch/DashboardCard";
@@ -7,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { RequestModel, VaultModel } from "@/contracts/models";
 
 import { RequestTableRow } from "./RequestTableRow";
+import { RequestMobileRow } from "./RequestMobileRow";
 
 export interface RequestsTableCardProps {
   vault: VaultModel;
@@ -32,28 +35,33 @@ export function RequestsTableCard({ vault, requests, isError, onRetry, now, limi
           <Skeleton className="h-12 w-full" />
         </div>
       ) : rows.length === 0 ? (
-        <EmptyState title="No withdrawal requests" seed={vault.address}>
+        <EmptyState icon={HourglassIcon} title="No withdrawal requests">
           Withdrawals to untrusted destinations, or above the instant limit, wait here through the timelock.
         </EmptyState>
       ) : (
-        <div className="no-scrollbar overflow-x-auto">
-          <table className="w-full min-w-160 table-fixed text-left">
-            <thead>
-              <tr className="h-12 text-sm font-medium text-muted-foreground">
-                <th className="w-[14%] px-4 font-medium">Requested</th>
-                <th className="w-[24%] px-4 font-medium">Amount</th>
-                <th className="w-[26%] px-4 font-medium">Destination</th>
-                <th className="w-[18%] px-4 font-medium">Unlocks</th>
-                <th className="w-[20%] px-4 font-medium">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((request) => (
-                <RequestTableRow key={request.address} request={request} vault={vault} now={now} />
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <ul aria-label="Withdrawal requests" className="md:hidden">
+            {rows.map((request) => <RequestMobileRow key={request.address} request={request} vault={vault} now={now} />)}
+          </ul>
+          <div className="hidden md:block">
+            <table className="w-full table-fixed text-left">
+              <thead>
+                <tr className="h-12 text-sm font-medium text-muted-foreground">
+                  <th className="w-[14%] px-4 font-medium">Requested</th>
+                  <th className="w-[24%] px-4 font-medium">Amount</th>
+                  <th className="w-[26%] px-4 font-medium">Destination</th>
+                  <th className="w-[18%] px-4 font-medium">Unlocks</th>
+                  <th className="w-[20%] px-4 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((request) => (
+                  <RequestTableRow key={request.address} request={request} vault={vault} now={now} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </DashboardCard>
   );

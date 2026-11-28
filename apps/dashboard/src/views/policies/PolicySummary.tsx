@@ -16,8 +16,8 @@ function Row({ label, note, children }: { label: string; note: string; children:
   return (
     <div className="grid gap-1 border-t border-border/60 px-4 py-3 first:border-t-0 sm:grid-cols-[10rem_1fr]">
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="flex flex-col gap-1">
-        <span className="text-sm font-medium">{children}</span>
+      <dd className="flex min-w-0 flex-col gap-1">
+        <span className="text-sm font-medium [overflow-wrap:anywhere] [&>span]:max-w-full">{children}</span>
         <span className="text-xs text-muted-foreground">{note}</span>
       </dd>
     </div>
@@ -29,7 +29,7 @@ export function PolicySummary({ vault }: { vault: VaultModel }) {
   return (
     <DashboardCard className="flex flex-col gap-2 px-0 pb-1">
       <CardHeader
-        className="px-4"
+        className="flex-wrap px-4"
         title="Current policy"
         action={
           <StatusPill tone={vault.status === "frozen" ? "emergency" : "protected"} icon={vault.status === "frozen" ? "frozen" : undefined} size="sm">
@@ -48,13 +48,13 @@ export function PolicySummary({ vault }: { vault: VaultModel }) {
           {formatAmount(policy.dailyLimit)}
         </Row>
         <Row label="Safe address" note="The only place a guardian rescue can send funds.">
-          <WalletIdentity address={policy.safeAddress} size="sm" />
+          <WalletIdentity kind="safe" address={policy.safeAddress} size="sm" />
         </Row>
         <Row label="Guardian" note="Second key: approves, cancels, freezes, unfreezes and rescues.">
-          <WalletIdentity address={vault.guardian} size="sm" />
+          <WalletIdentity kind="guardian" address={vault.guardian} size="sm" />
         </Row>
         <Row label="Watchtower" note="A restricted key that can freeze or cancel, never move funds.">
-          {vault.watchtower ? <WalletIdentity address={vault.watchtower} size="sm" /> : "Not authorized"}
+          {vault.watchtower ? <WalletIdentity kind="watchtower" address={vault.watchtower} size="sm" /> : "Not authorized"}
         </Row>
         <Row label="Policy version" note="Increases with every change; pending requests from an older version are invalidated.">
           {vault.policyVersion.toString()}

@@ -25,7 +25,7 @@ export function ChoiceGroup<T extends string | number>({ label, choices, value, 
             aria-checked={selected}
             onClick={() => onChange(choice.value)}
             className={cn(
-              "h-9 rounded-full border px-4 text-sm font-medium transition-colors",
+              "min-h-11 rounded-full border px-4 py-2 text-sm font-medium motion-safe:transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-safe:active:scale-[0.98]",
               selected ? "border-foreground bg-foreground text-background" : "border-input bg-background hover:bg-muted",
             )}
           >

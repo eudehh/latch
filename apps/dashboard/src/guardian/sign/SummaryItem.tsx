@@ -40,17 +40,17 @@ export function SummaryItem({ item }: { item: InstructionSummary }) {
         {item.kind === "createVault" ? (
           <dl>
             <Row label="Owner">
-              <WalletIdentity address={item.owner} size="sm" />
+              <WalletIdentity kind="owner" address={item.owner} size="sm" />
             </Row>
             <Row label="Guardian (you)">
-              <WalletIdentity address={item.guardian} size="sm" />
+              <WalletIdentity kind="guardian" address={item.guardian} size="sm" />
             </Row>
             <Row label="Token mint">
-              <WalletIdentity address={item.mint} size="sm" />
+              <WalletIdentity kind="mint" address={item.mint} size="sm" />
               {config.mint !== item.mint ? <span className="text-xs text-emergency-ink">Not the mint this app supports.</span> : null}
             </Row>
             <Row label="Safe address">
-              <WalletIdentity address={item.policy.safeAddress} size="sm" />
+              <WalletIdentity kind="safe" address={item.policy.safeAddress} size="sm" />
             </Row>
             <Row label="Daily limit">{formatAmount(amount(item.policy.dailyLimit, { decimals: config.mintDecimals, symbol: config.mintSymbol }))}</Row>
             <Row label="Timelock">{formatDuration(item.policy.delaySeconds)}</Row>
@@ -62,7 +62,7 @@ export function SummaryItem({ item }: { item: InstructionSummary }) {
                 <ul className="flex flex-col gap-1">
                   {item.trusted.map((t) => (
                     <li key={t}>
-                      <WalletIdentity address={t} size="sm" />
+                      <WalletIdentity kind="trusted" address={t} size="sm" />
                     </li>
                   ))}
                 </ul>
@@ -74,21 +74,21 @@ export function SummaryItem({ item }: { item: InstructionSummary }) {
         {item.kind === "addTrustedAddress" || item.kind === "removeTrustedAddress" ? (
           <dl>
             <Row label="Address">
-              <WalletIdentity address={item.wallet} size="sm" />
+              <WalletIdentity kind="trusted" address={item.wallet} size="sm" />
             </Row>
           </dl>
         ) : null}
         {item.kind === "rotateGuardian" ? (
           <dl>
             <Row label="New guardian">
-              <WalletIdentity address={item.newGuardian} size="sm" />
+              <WalletIdentity kind="guardian" address={item.newGuardian} size="sm" />
             </Row>
           </dl>
         ) : null}
         {item.kind === "authorizeWatchtower" ? (
           <dl>
             <Row label="Watchtower key">
-              <WalletIdentity address={item.watchtower} size="sm" />
+              <WalletIdentity kind="watchtower" address={item.watchtower} size="sm" />
             </Row>
           </dl>
         ) : null}

@@ -20,9 +20,9 @@ export function UsageRow({ label, value, unit, icon: Icon, percent, barClassName
         <Icon className="size-4.5" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-4 text-sm">
-          <span className="truncate font-medium text-foreground">{label}</span>
-          <span className="shrink-0 text-muted-foreground">
+        <div className="flex flex-col items-start gap-1 text-sm leading-relaxed">
+          <span className="font-medium text-foreground">{label}</span>
+          <span className="wrap-anywhere text-muted-foreground">
             <span className="font-medium text-foreground/80">{value} </span>
             {unit}
           </span>

@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils";
 
 export function WizardStepper({ current }: { current: number }) {
   return (
-    <ol className="flex items-center gap-2" aria-label="Steps">
+    <ol className="flex min-w-0 items-center gap-2" aria-label="Steps">
       {WIZARD_STEPS.map((step, index) => {
         const done = index < current;
         const active = index === current;
         return (
-          <li key={step.id} className="flex flex-1 items-center gap-2" aria-current={active ? "step" : undefined}>
+          <li key={step.id} aria-label={step.title} className="flex min-w-0 flex-1 items-center gap-2" aria-current={active ? "step" : undefined}>
             <span
               className={cn(
                 "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium",

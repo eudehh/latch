@@ -38,7 +38,7 @@ export function LearnArticle({ article, action, onClose }: { article: Article; a
       <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-border">
         <Image src={article.cover.src} alt={article.cover.alt} fill sizes="(min-width: 640px) 36rem, 100vw" className="object-cover" />
       </div>
-      <p className="font-mono text-[0.68rem] tracking-[0.12em] text-indigo uppercase">
+      <p className="font-mono text-xs tracking-[0.12em] text-indigo uppercase">
         {article.kicker} · Read · {article.readMinutes} min
       </p>
       <div className="flex flex-col gap-3 text-sm leading-relaxed text-foreground">

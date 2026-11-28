@@ -1,7 +1,7 @@
 "use client";
 
 import { PublicKey } from "@solana/web3.js";
-import { Trash2 } from "lucide-react";
+import { Trash2, BadgeCheckIcon } from "lucide-react";
 import { useState } from "react";
 
 import { CosignDialog } from "@/cosign/CosignDialog";
@@ -58,24 +58,25 @@ export function TrustedList({ vault, caps, wallet, gate }: Props) {
     });
 
   return (
-    <DashboardCard className="flex flex-col gap-4">
-      <CardHeader title="Trusted destinations" action={<span className="text-muted-foreground">{vault.trusted.length} of {MAX_TRUSTED}</span>} />
+    <DashboardCard className="relative flex flex-col gap-4">
+      <CardHeader className="flex-wrap" title="Trusted destinations" action={<span className="text-muted-foreground">{vault.trusted.length} of {MAX_TRUSTED}</span>} />
       <p className="-mt-2 text-sm text-muted-foreground">
         The owner can send to these instantly, up to the daily limit. Removing one is a tightening: the owner or the guardian signs alone.
         Adding one loosens the vault, so both sign.
       </p>
 
       {vault.trusted.length === 0 ? (
-        <EmptyState title="No trusted destinations" seed="trusted-empty">
+        <EmptyState icon={BadgeCheckIcon} title="No trusted destinations">
           Every withdrawal waits out the timelock until you trust a destination.
         </EmptyState>
       ) : (
         <ul className="flex flex-col">
           {vault.trusted.map((address) => (
-            <li key={address} className="flex items-center justify-between gap-3 border-t border-border/60 py-3 first:border-t-0">
-              <WalletIdentity address={address} />
+            <li key={address} className="relative flex flex-wrap items-center justify-between gap-3 border-t border-border/60 py-3 first:border-t-0">
+              <div className="min-w-0 max-w-full [&>span]:max-w-full"><WalletIdentity kind="trusted" address={address} /></div>
               <ActionButton
                 variant="secondary"
+                className="min-h-11"
                 loading={busy}
                 disabledReason={gate ?? (caps.removeTrusted.allowed ? undefined : caps.removeTrusted.reason)}
                 onClick={() => void remove(address)}
@@ -107,7 +108,7 @@ export function TrustedList({ vault, caps, wallet, gate }: Props) {
           hint={check?.ok ? check.warning : `Up to ${MAX_TRUSTED}. The guardian co-signs this change.`}
         />
         <div>
-          <ActionButton type="submit" variant="secondary" disabledReason={addBlocked}>
+          <ActionButton type="submit" className="min-h-11 w-full sm:w-auto" variant="secondary" disabledReason={addBlocked}>
             Ask guardian to co-sign
           </ActionButton>
         </div>
