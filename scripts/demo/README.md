@@ -1,6 +1,6 @@
 # Attack demo guide
 
-[Back to the README](../../README.md) · [Watch the demo video](../../docs/media/latch-demo.mp4?raw=true) · [Live app](https://latch-lilac.vercel.app)
+[Back to the README](../../README.md) · [Watch the demo video](https://latch-lilac.vercel.app/latch-demo.mp4) · [Live app](https://latch-lilac.vercel.app)
 
 The devnet recording uses mint `274taBRjCiKgJJBxuuDout9PKPVWkx4qw3QhwUgLU8dk` and the hosted watchtower.
 

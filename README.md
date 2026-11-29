@@ -5,7 +5,7 @@
   <p>
     <a href="https://latch-lilac.vercel.app"><strong>Live app</strong></a>
     &nbsp;·&nbsp;
-    <a href="docs/media/latch-demo.mp4?raw=true"><strong>Demo video (2:43)</strong></a>
+    <a href="https://latch-lilac.vercel.app/latch-demo.mp4"><strong>Demo video (2:43)</strong></a>
     &nbsp;·&nbsp;
     <a href="https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet"><strong>Program on devnet</strong></a>
     &nbsp;·&nbsp;
@@ -21,20 +21,20 @@
 </div>
 
 <p align="center">
-  <a href="docs/media/latch-demo.mp4?raw=true">
+  <a href="https://latch-lilac.vercel.app/latch-demo.mp4">
     <img src="docs/media/latch-demo.gif" alt="Latch demo: a vault is created with a guardian, a stolen key attacks it, the watchtower freezes it and the guardian rescues the funds" width="820" />
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="docs/media/latch-demo.mp4?raw=true">▶ Watch the full narrated demo (2:43)</a></strong><br />
+  <strong><a href="https://latch-lilac.vercel.app/latch-demo.mp4">▶ Watch the full narrated demo (2:43)</a></strong><br />
   <em>The preview above is silent, shortened and sped up. Everything in it ran on Solana devnet.</em>
 </p>
 
 | | |
 |---|---|
 | **Live app** | [latch-lilac.vercel.app](https://latch-lilac.vercel.app): [owner app](https://latch-lilac.vercel.app/app) · [guardian console](https://latch-lilac.vercel.app/guardian) |
-| **Demo video** | [docs/media/latch-demo.mp4](docs/media/latch-demo.mp4?raw=true) (2:43, narrated) |
+| **Demo video** | [docs/media/latch-demo.mp4](https://latch-lilac.vercel.app/latch-demo.mp4) (2:43, narrated) |
 | **Program (devnet)** | [`CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1`](https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet) |
 | **Watchtower** | Hosted and running: [health](https://watchtower-production-a01e3d78.up.railway.app/healthz) · [metrics](https://watchtower-production-a01e3d78.up.railway.app/metrics) |
 
@@ -240,7 +240,7 @@ Health and counters are available at `GET /healthz` and `GET /metrics`, includin
 |---|---|
 | [Technical guide](docs/technical-guide.md) | Program layout, SDK example, Watchtower rules, build and test coverage |
 | [Attack demo guide](scripts/demo/README.md) | Scenario setup, replay, exit conditions and devnet smoke test |
-| [Demo video](docs/media/latch-demo.mp4?raw=true) | Full flow on devnet, narrated, 2:43 |
+| [Demo video](https://latch-lilac.vercel.app/latch-demo.mp4) | Full flow on devnet, narrated, 2:43 |
 | [Android guardian](apps/guardian-mobile/README.md) | Native app setup, wallet flow and build checks |
 | [Product brief](PRODUCT.md) | Brand, voice, product constraints and boundaries |
 | [Working guide](AGENTS.md) | Repository conventions and verification commands |
@@ -292,4 +292,4 @@ The repository records the Dev3pack Global Hackathon as 27–29 November 2026. A
 
 ## License
 
-MIT
+[MIT](LICENSE)
