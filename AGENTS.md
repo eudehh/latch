@@ -10,8 +10,9 @@ Read [`PRODUCT.md`](PRODUCT.md) before touching the web app: brand, voice, visua
 
 ```bash
 pnpm install
-pnpm --filter @veto/web dev        # http://localhost:5173
-pnpm --filter @veto/web check      # typecheck + tests + build — must pass before you report done
+pnpm --filter @veto/dashboard dev    # deployed Next.js app, http://localhost:3000
+pnpm --filter @veto/dashboard check  # typecheck + lint + tests + build — must pass before you report done
+pnpm --filter @veto/web check        # earlier Vite app
 make test                          # program tests (needs Rust, Solana CLI, Anchor 1.2)
 ```
 
@@ -23,7 +24,9 @@ make test                          # program tests (needs Rust, Solana CLI, Anch
 4. **Stay inside the files you own** (see your task). Shared files — `router.tsx`, `app-routes.tsx`, `shell/nav.ts`, `ui/index.ts`, `queries/hooks.ts`, `queries/use-transaction.ts`, `styles/tokens.css`, any `package.json` — are edited only by the integrator. If you need a change there, list it in your final report instead.
 5. **Never fake chain data.** UI state comes from the program via the SDK. Anything that is sample data is visibly labelled with `SampleBadge`.
 
-## Web app conventions (`apps/web`)
+## Web app conventions (`apps/web`, the earlier Vite app)
+
+The deployed app is `apps/dashboard` (Next.js, https://latch-lilac.vercel.app); see [its notes](apps/dashboard/AGENTS.md). `apps/guardian-mobile` uses npm and is excluded from the pnpm workspace; see [its README](apps/guardian-mobile/README.md).
 
 - **Componentization:** one component per file, PascalCase file name, named export. Pages live in `src/pages/<area>/` with their subcomponents next to them. Extract a component once JSX passes ~80 lines or a piece repeats.
 - **Styling:** one `.module.css` per component. Colors, spacing, radii, shadows and type come from the CSS custom properties in `src/styles/tokens.css` — never literal values. No Tailwind, no inline styles, no global CSS, no gradients beyond what `tokens.css` already defines.

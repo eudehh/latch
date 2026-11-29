@@ -68,7 +68,7 @@ A wallet with no supported vault registered to it sees an explicit empty state a
 - Rescue: only a frozen vault's entire balance to the associated token account of its registered safe wallet. The destination cannot be edited. The guardian pays fees and any safe token account creation.
 - Co-sign: Settings accepts the owner's link/payload; `latchguardian://sign?tx=<base64url>` opens the same native review after wallet connection and local unlock. Review permits one reconstructed SDK create-vault, update-policy or add-trusted-address instruction. It verifies the owner signature, required guardian, mint, accounts and permissions. Extra instructions, durable nonces and unsupported operations are rejected. The only exception is a compute budget price or limit, the priority fee wallets such as Phantom add. A guardian wallet may add one to its own transactions, never to one the owner already signed. Blockhash validity is checked before and after MWA signing; the owner signature and reviewed message are preserved. Submission waits for confirmed/finalized status and reports expiry/failure/timeout honestly. The owner pays co-sign fees.
 
-These are integrated code paths, not device-tested claims. They require the SDK program and configured mint to exist on devnet, a funded fee payer and an existing registered guardian relationship (except a reviewed create-vault co-sign). Program/mint deployment and live RPC availability were not independently verified during this offline build task.
+These are integrated code paths, not device-tested claims. They require the SDK program and configured mint to exist on devnet, a funded fee payer and an existing registered guardian relationship (except a reviewed create-vault co-sign). The program and the default mint were confirmed on devnet over RPC on 2026-11-28.
 
 ## APK and build checks
 
@@ -96,4 +96,6 @@ Verified locally on 2026-11-28, with no network during integration:
 
 Observed non-blocking warnings: optional bigint native bindings fall back to JavaScript in Node tests; Metro falls back to file resolution for `rpc-websockets` and `@noble/hashes/crypto.js`; Expo recommends React Native 0.88.1 while the official template specifies 0.88.0. Template versions were preserved.
 
-**Not verified:** Gradle APK assembly/CI execution, installation on an Android device, MWA wallet interaction, Android back/deep-link behaviour on hardware, or any live chain transaction. No Android SDK, Java or Gradle was installed locally.
+**CI:** the [Latch Guardian APK run](https://github.com/eudehh/latch/actions/runs/46204273755) on commit `731778c` passed typecheck, tests, export, prebuild and Gradle release assembly, and uploaded the APK (2026-11-28).
+
+**Not verified:** installation on an Android device, MWA wallet interaction, Android back/deep-link behaviour on hardware, or any live chain transaction. No Android SDK, Java or Gradle was installed locally.

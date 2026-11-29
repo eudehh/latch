@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Frontend (`apps/web`): Vite + React 19 + TypeScript SPA, React Router, TanStack Query, Solana wallet-adapter (Wallet Standard), CSS Modules + CSS custom-property tokens, Vitest + Testing Library. Chosen by the user (2026-11-27). Consumes `@veto/sdk` (web3.js v1) from the monorepo. Backend pieces already exist: Anchor program (`programs/veto`), SDK (`sdk/`), Watchtower service (`services/watchtower`).
+Deployed frontend (`apps/dashboard`): Next.js 16 + React 19 + TypeScript, Tailwind CSS with Radix and shadcn primitives, TanStack Query, Solana wallet-adapter, Vitest + Testing Library; live at https://latch-lilac.vercel.app. Native guardian (`apps/guardian-mobile`): Expo with Mobile Wallet Adapter. Earlier frontend (`apps/web`): Vite + React 19 + TypeScript SPA, React Router, TanStack Query, Solana wallet-adapter (Wallet Standard), CSS Modules + CSS custom-property tokens, Vitest + Testing Library. Chosen by the user (2026-11-27). All consume `@veto/sdk` (web3.js v1) from the monorepo. Backend pieces already exist: Anchor program (`programs/veto`), SDK (`sdk/`), Watchtower service (`services/watchtower`).
 
 ## Users
 
@@ -28,7 +28,7 @@ Protection enforced on-chain by the Latch program (`veto` in code): destination 
 
 - Users connect an existing wallet; the guardian often uses a second device.
 - Key moments: creating a vault (owner + guardian co-sign), depositing, reviewing a pending withdrawal, an emergency (freeze → rescue).
-- Network: it runs on localnet; the program is not yet deployed to devnet. The active cluster must always be visible.
+- Network: Solana devnet, program `CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1`, with the Watchtower hosted. The active cluster must always be visible.
 
 ## Capabilities and Constraints
 
@@ -53,7 +53,7 @@ Rules the UI must keep:
 
 ## Evidence on Hand
 
-No customers, testimonials, audits, TVL, or usage numbers exist; none may be invented. Measured: Watchtower detection-to-freeze ~0.5 s on a local validator (not a mainnet guarantee).
+No customers, testimonials, audits, TVL, or usage numbers exist; none may be invented. Measured: Watchtower detection-to-freeze ~0.5 s on a local validator; on devnet (2026-11-28, 10 freezes) p50 966 ms, maximum 1,051 ms. Not a mainnet guarantee.
 
 ## Product Principles
 
