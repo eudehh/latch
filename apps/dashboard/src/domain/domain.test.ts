@@ -61,6 +61,9 @@ describe("amounts", () => {
     expect(shortAddress("7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU")).toBe("7xKX…gAsU");
     expect(formatCountdown(100, 100)).toBe("now");
     expect(formatCountdown(100 + 3_660, 100)).toBe("in 1h 1m");
+    expect(formatCountdown(71_999, 0)).toBe("in 20h 0m");
+    expect(formatCountdown(3_599, 0)).toBe("in 1h 0m");
+    expect(formatCountdown(86_399, 0)).toBe("in 1d 0h");
   });
 });
 

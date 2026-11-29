@@ -39,9 +39,10 @@ export function shortAddress(address: string, head = 4, tail = 4): string {
 export function formatCountdown(targetUnix: number, nowUnix: number): string {
   const s = targetUnix - nowUnix;
   if (s <= 0) return "now";
-  const d = Math.floor(s / 86_400);
-  const h = Math.floor((s % 86_400) / 3_600);
-  const m = Math.ceil((s % 3_600) / 60);
+  const minutes = Math.ceil(s / 60);
+  const d = Math.floor(minutes / 1_440);
+  const h = Math.floor((minutes % 1_440) / 60);
+  const m = minutes % 60;
   if (d > 0) return `in ${d}d ${h}h`;
   if (h > 0) return `in ${h}h ${m}m`;
   return `in ${m}m`;

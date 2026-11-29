@@ -45,7 +45,7 @@ export function GuardianSection() {
             </div>
           ))}
         </div>
-        <p className={styles.note}>Works on any second device today · Native Seeker app in progress</p>
+        <p className={styles.note}>Works on any second device today · Android preview app, not yet tested on a Seeker</p>
         <GuardianPhone active={active} />
         <div className={styles.fade} aria-hidden="true" />
       </div>
