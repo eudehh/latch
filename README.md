@@ -3,11 +3,11 @@
   <h1>Latch</h1>
   <p><strong>Your seed leaked. Your funds didn't.</strong></p>
   <p>
-    <!-- TODO: live app URL -->
-    Live app: coming soon
+    <a href="https://latch-lilac.vercel.app"><strong>Live app</strong></a>
     &nbsp;·&nbsp;
-    <!-- TODO: demo video URL -->
-    Demo video: coming soon
+    <a href="docs/media/latch-demo.mp4"><strong>Demo video (2:43)</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet"><strong>Program on devnet</strong></a>
     &nbsp;·&nbsp;
     <a href="#documentation">Docs</a>
   </p>
@@ -15,14 +15,28 @@
     <img src="https://img.shields.io/badge/Solana-devnet-9945FF?style=flat-square" alt="Solana devnet" />
     <img src="https://img.shields.io/badge/Anchor-1.2.0-24221F?style=flat-square" alt="Anchor 1.2.0" />
     <img src="https://img.shields.io/badge/Rust_tests-58_defined-568B73?style=flat-square" alt="58 Rust tests defined" />
-    <img src="https://img.shields.io/badge/Web_tests-166-568B73?style=flat-square" alt="166 web tests" />
+    <img src="https://img.shields.io/badge/Dashboard_tests-140-568B73?style=flat-square" alt="140 dashboard tests" />
     <img src="https://img.shields.io/badge/Dev3pack-Hackathon_2026-DDD4EC?style=flat-square" alt="Dev3pack Hackathon 2026" />
   </p>
 </div>
 
 <p align="center">
-  <img src="docs/media/landing-hero.png" alt="Latch landing page introducing self-custody with a freeze button" width="760" />
+  <a href="docs/media/latch-demo.mp4">
+    <img src="docs/media/latch-demo.gif" alt="Latch demo: a vault is created with a guardian, a stolen key attacks it, the watchtower freezes it and the guardian rescues the funds" width="820" />
+  </a>
 </p>
+
+<p align="center">
+  <strong><a href="docs/media/latch-demo.mp4">▶ Watch the full narrated demo (2:43)</a></strong><br />
+  <em>The preview above is silent, shortened and sped up. Everything in it ran on Solana devnet.</em>
+</p>
+
+| | |
+|---|---|
+| **Live app** | [latch-lilac.vercel.app](https://latch-lilac.vercel.app): [owner app](https://latch-lilac.vercel.app/app) · [guardian console](https://latch-lilac.vercel.app/guardian) |
+| **Demo video** | [docs/media/latch-demo.mp4](docs/media/latch-demo.mp4) (2:43, narrated) |
+| **Program (devnet)** | [`CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1`](https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet) |
+| **Watchtower** | Hosted and running: [health](https://watchtower-production-a01e3d78.up.railway.app/healthz) · [metrics](https://watchtower-production-a01e3d78.up.railway.app/metrics) |
 
 ## What it is
 
@@ -40,7 +54,7 @@ Latch is a wallet-agnostic defense protocol for assets deposited into Solana vau
 - Asymmetric roles separate spending from emergency recovery. One owner key cannot silently bypass the policy, and a guardian cannot initiate an arbitrary withdrawal. Trusted instant withdrawals remain possible and emit events.
 - Wallet-agnostic signing: the SDK accepts a public key and `signTransaction`; users keep their existing wallet.
 - Guardian rescue requires a frozen vault and can send funds only to a token account controlled by the pre-registered safe address. Changing that address requires both keys.
-- A native guardian app is **in progress**, with demo PIN routing where a duress PIN selects a freeze intent. End-to-end duress protection and silent freezing are unverified.
+- A native Android guardian app (Expo + Mobile Wallet Adapter) builds to an APK in CI, with a demo PIN lock whose duress PIN attempts a real freeze instead of the requested approval. On-device signing and end-to-end duress protection are not verified, and the freeze is not silent.
 
 **In standard mode, a stolen owner key can still withdraw after the timelock unless someone cancels the request or freezes the vault. Strict mode also requires guardian approval of that exact delayed request.** In either mode, existing trusted destinations remain eligible for instant withdrawals within the cumulative limit. Guardian rotation also requires the new guardian to sign.
 
@@ -48,13 +62,13 @@ Latch is a wallet-agnostic defense protocol for assets deposited into Solana vau
 
 ## Screens
 
-| How it works | Guardian |
+| Create a vault: rules and safety nets | Attack with the owner's stolen key |
 |:---:|:---:|
-| <img src="docs/media/landing-how-it-works.png" alt="Landing page explaining deposits, withdrawal policies and guardian intervention" width="420" /> | <img src="docs/media/landing-guardian.png" alt="Landing page guardian concept showing strict-mode approval with labelled sample data" width="420" /> |
+| <img src="docs/media/demo-create.png" alt="Vault creation wizard with safe address, trusted destinations and watchtower permission" width="420" /> | <img src="docs/media/demo-attack.png" alt="Attack script blocked by the program on devnet" width="420" /> |
+| **Frozen by the watchtower** | **Rescued by the guardian** |
+| <img src="docs/media/demo-frozen.png" alt="Dashboard showing the vault frozen by the watchtower" width="420" /> | <img src="docs/media/demo-rescue.png" alt="Guardian console rescuing the vault balance to the safe address" width="420" /> |
 
-<p align="center"><em>Captured from the landing page (local build).</em></p>
-
-The phone illustration uses labelled sample data. The working guardian interface is the web app at `/guardian`; the pictured native Seeker interface is illustrative, and the native app is in progress.
+<p align="center"><em>Frames from the demo video, recorded on devnet.</em></p>
 
 ## How the pieces connect
 
@@ -65,9 +79,9 @@ flowchart TD
         Guardian
         Attacker[Attacker with stolen owner key]
     end
-    Owner --> Web["Web app · apps/web · /app"]
-    Guardian --> GuardianWeb["Guardian web app · apps/web · /guardian"]
-    Guardian -.-> Mobile["Guardian app · apps/guardian-mobile · in progress"]
+    Owner --> Web["Web app · apps/dashboard · /app"]
+    Guardian --> GuardianWeb["Guardian console · apps/dashboard · /guardian"]
+    Guardian -.-> Mobile["Android guardian · apps/guardian-mobile"]
     Attacker --> SDK["@veto/sdk · sdk/"]
     Web --> SDK
     GuardianWeb --> SDK
@@ -77,20 +91,46 @@ flowchart TD
     Watchtower -->|SDK: freeze / freeze_all only| Program
 ```
 
-The web app and Watchtower use the same SDK; enforcement lives in the program, so an attacker calling it directly faces the same rules. Each vault is a PDA with its own token account, and each delayed withdrawal has a separate request PDA. A separate authorized Watchtower key has only freeze and cancel permissions; the current service automates freezes and alerts. Dashed connections show the native guardian integration in progress at `apps/guardian-mobile`; a shipped Seeker build has not been verified.
+The web app and Watchtower use the same SDK; enforcement lives in the program, so an attacker calling it directly faces the same rules. Each vault is a PDA with its own token account, and each delayed withdrawal has a separate request PDA. A separate authorized Watchtower key has only freeze and cancel permissions; the current service automates freezes and alerts. Dashed connections show the native guardian at `apps/guardian-mobile`: the APK builds, but signing on a device has not been verified.
 
 ## Live on Solana devnet
 
-The existing deployment record, added on 28 November 2026, identifies the following program and demo mint. The program ID also matches [Anchor.toml](Anchor.toml) and the [program source](programs/veto/src/lib.rs). These are recorded deployment details, not a fresh RPC verification.
+Checked over RPC on 28 November 2026. The program ID also matches [Anchor.toml](Anchor.toml) and the [program source](programs/veto/src/lib.rs).
 
-| Item | Address / status |
+| Item | Address |
 |---|---|
-| Program `veto` | [`CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1`](https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet) — recorded as deployed with SBPF v0 |
-| Demo mint | [`HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd`](https://explorer.solana.com/address/HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd?cluster=devnet) — recorded as USDC-dev, 6 decimals, classic SPL Token; a test token |
-| Demo vault and role accounts | Not published; smoke runs generate throwaway owner, guardian, watchtower and destination accounts. |
-| Smoke test | Existing record: 10/10 steps on devnet, covering creation, deposit, trusted withdrawal, rejected attacks, freeze and rescue. |
+| Program `veto` | [`CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1`](https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet) (executable, SBPF v0) |
+| USDC-dev mint, used by the live app | [`274taBRjCiKgJJBxuuDout9PKPVWkx4qw3QhwUgLU8dk`](https://explorer.solana.com/address/274taBRjCiKgJJBxuuDout9PKPVWkx4qw3QhwUgLU8dk?cluster=devnet) (6 decimals, classic SPL Token, a test token with no value) |
+| Vault from the video | [`BagvsGKTWQHWD9ymGgDBvShfGnp1wSnE9rKBJAtnvmSm`](https://explorer.solana.com/address/BagvsGKTWQHWD9ymGgDBvShfGnp1wSnE9rKBJAtnvmSm?cluster=devnet) |
+| Rehearsal vault, target of the attack script | [`B7kEpoWb5yFDKRgji9dkXo34KaU7TiZEtY3hBv18TUUw`](https://explorer.solana.com/address/B7kEpoWb5yFDKRgji9dkXo34KaU7TiZEtY3hBv18TUUw?cluster=devnet) |
+| Restricted watchtower key | [`FQm3r2niGc54MruXXAQrvXqQ3JTYroC54HuaRcAkq4Gp`](https://explorer.solana.com/address/FQm3r2niGc54MruXXAQrvXqQ3JTYroC54HuaRcAkq4Gp?cluster=devnet) |
 
-<!-- TODO: publish stable demo vault and public role account addresses, if retained. -->
+### Follow the video on-chain
+
+Every step the video shows on its own vault is a devnet transaction. Open the [vault's history](https://explorer.solana.com/address/BagvsGKTWQHWD9ymGgDBvShfGnp1wSnE9rKBJAtnvmSm?cluster=devnet) and match them by time (28 November 2026):
+
+| Time (UTC) | Step | Instruction |
+|---|---|---|
+| 22:43:45 | Owner and guardian create the vault and authorize the watchtower | `create_vault` + `authorize_watchtower` |
+| 22:43:59 | Deposit 1,000 USDC-dev | `deposit` |
+| 22:44:14 | 50 to a trusted wallet, instant | `withdraw_trusted` |
+| 22:44:30 | 300 is above the limit, so it waits | `request_withdrawal` |
+| 22:44:41 | The guardian approves that exact request | `approve_withdrawal` |
+| 22:45:16 | Attack: 650 to an unknown address with the owner key | `request_withdrawal` |
+| 22:45:17 | The watchtower freezes the vault, and both requests become invalid | `freeze` |
+| 22:45:32 | The guardian rescues all 950 to the safe address | `rescue` |
+
+### Try the live app
+
+1. Open [latch-lilac.vercel.app/app](https://latch-lilac.vercel.app/app) with a wallet such as Phantom (used in the video) set to **devnet**, with some devnet SOL for fees.
+2. Open [/guardian](https://latch-lilac.vercel.app/guardian) on a second device or browser profile. It holds a local devnet demo key; copy its address.
+3. Create a vault naming that guardian, then co-sign it from the guardian device with the link or QR code.
+
+Deposits need USDC-dev, which only the team can mint. To run the full flow with your own test token, use the [local setup](#quick-start) and the [seed script](scripts/demo/README.md).
+
+### Smoke test
+
+An earlier recorded smoke run on devnet passed 10/10 steps with a separate test mint ([`HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd`](https://explorer.solana.com/address/HcA9nKqmJ5YDkc8SDHhkfD2FURG1frpArnmBAVX6S2Fd?cluster=devnet)), covering creation, deposit, trusted withdrawal, rejected attacks, freeze and rescue.
 
 The [smoke script](scripts/demo/smoke.ts) can repeat that flow. It needs a funded payer that is also the demo mint authority; it is not an anonymous read-only check. Leftover SOL is returned to the payer.
 
@@ -105,19 +145,30 @@ Requirements: Node.js (24 was used for this checkout), pnpm 10.0.0 (pinned in `p
 ```bash
 pnpm install
 pnpm --filter @veto/sdk build
-cp apps/web/.env.example apps/web/.env.local
+cp apps/dashboard/.env.example apps/dashboard/.env.local
 ```
 
-Before starting the web app, set the cluster, RPC URL, supported mint and public Watchtower key in `apps/web/.env.local`. The template defaults to localnet; for the recorded devnet deployment, select `devnet`, use a devnet RPC and the mint above. A localnet setup needs its own deployed program and mint. Everything prefixed `VITE_` is public: never put private keys or paid RPC credentials there.
+Set these in `apps/dashboard/.env.local` to use the devnet deployment:
 
 ```bash
-pnpm --filter @veto/web dev                    # http://localhost:5173
+NEXT_PUBLIC_SOLANA_CLUSTER=devnet
+NEXT_PUBLIC_RPC_URL=https://api.devnet.solana.com
+NEXT_PUBLIC_VETO_MINT=274taBRjCiKgJJBxuuDout9PKPVWkx4qw3QhwUgLU8dk
+NEXT_PUBLIC_WATCHTOWER_PUBKEY=FQm3r2niGc54MruXXAQrvXqQ3JTYroC54HuaRcAkq4Gp
+VETO_WATCHTOWER_HTTP=https://watchtower-production-a01e3d78.up.railway.app
 ```
 
-Validate the web app and program with:
+Everything prefixed `NEXT_PUBLIC_` ships to the browser: never put private keys or paid RPC credentials there. To use a paid RPC, set the server-only `SOLANA_RPC_URL` and point `NEXT_PUBLIC_RPC_URL` at `/api/rpc`. A localnet setup needs its own deployed program and mint.
 
 ```bash
-pnpm --filter @veto/web check                  # typecheck + tests + build
+pnpm --filter @veto/dashboard dev              # http://localhost:3000
+```
+
+Validate the apps and program with:
+
+```bash
+pnpm --filter @veto/dashboard check            # typecheck + lint + tests + build
+pnpm --filter @veto/web check                  # earlier Vite app: typecheck + tests + build
 make test                                    # SBPF v0 build + Rust unit / LiteSVM tests
 make unit                                    # Rust domain tests only
 make lint                                    # formatting + clippy
@@ -142,9 +193,9 @@ Without a key it runs in alert-only mode. To enable auto-freeze, export `VETO_WA
 |---|---|
 | `programs/veto/` | Anchor program, pure policy rules and LiteSVM attack tests |
 | `sdk/` | `@veto/sdk`: instruction builders, account reads, signing, typed events and errors |
-| `apps/web/` | Vite web app: landing page, owner interface and browser guardian |
-| `apps/dashboard/` | Next.js dashboard, vault-creation wizard and landing page (in progress, not yet merged) |
-| `apps/guardian-mobile/` | Native guardian for Seeker (in progress, not yet merged) |
+| `apps/dashboard/` | Next.js app deployed at [latch-lilac.vercel.app](https://latch-lilac.vercel.app): landing page, owner app and guardian console |
+| `apps/guardian-mobile/` | Native Android guardian: Expo, Mobile Wallet Adapter and the same SDK |
+| `apps/web/` | Earlier Vite web app, kept in the repository; not the deployed one |
 | `services/watchtower/` | Event monitoring, deterministic risk rules, restricted auto-freeze and alerts |
 | `scripts/` | Secret scan and demo tooling: seed, smoke and attack replay |
 | `docs/` | Technical guide and README media |
@@ -179,6 +230,8 @@ The demo guide also covers `pnpm --filter @veto/demo seed --rpc <url>` to prepar
 
 The service consumes live RPC events and ordered backfill, evaluates deterministic rules, and sends alerts to logs or a webhook. Auto-freeze requires explicit per-vault authorization. The separate Watchtower key cannot initiate withdrawals, approve, unfreeze, rescue or change policy; the guardian can revoke it. Current automation freezes individual vaults or batches; cancellation is an on-chain permission, not an automated service action.
 
+The hosted instance freezes on devnet. In the video the freeze landed about one second after the attack request (22:45:16 to 22:45:17 UTC); on 28 November 2026 its metrics showed 10 freezes with a p50 of 966 ms and a maximum of 1,051 ms. These are devnet measurements from a small sample, not a guarantee.
+
 Health and counters are available at `GET /healthz` and `GET /metrics`, including detection-to-freeze p50/p95. There is no alert-history API or paid subscription service. See [rules, scoring and processing](docs/technical-guide.md#watchtower).
 
 ## Documentation
@@ -187,7 +240,9 @@ Health and counters are available at `GET /healthz` and `GET /metrics`, includin
 |---|---|
 | [Technical guide](docs/technical-guide.md) | Program layout, SDK example, Watchtower rules, build and test coverage |
 | [Attack demo guide](scripts/demo/README.md) | Scenario setup, replay, exit conditions and devnet smoke test |
-| [Product brief](PRODUCT.md) | Brand, voice, product constraints and boundaries; its localnet-only deployment note predates the recorded devnet deployment |
+| [Demo video](docs/media/latch-demo.mp4) | Full flow on devnet, narrated, 2:43 |
+| [Android guardian](apps/guardian-mobile/README.md) | Native app setup, wallet flow and build checks |
+| [Product brief](PRODUCT.md) | Brand, voice, product constraints and boundaries |
 | [Working guide](AGENTS.md) | Repository conventions and verification commands |
 
 ## Secrets policy
@@ -215,15 +270,15 @@ The repository records the Dev3pack Global Hackathon as 27–29 November 2026. A
 |---|---|
 | Before 27 Nov | Idea and reference only, according to the existing project account; no earlier implementation commits in this checkout. |
 | 27 Nov | Anchor vault program, policy enforcement, freeze/rescue, LiteSVM tests, TypeScript SDK, Watchtower and owner-key hardening. |
-| 28 Nov | Web shell and design system; owner and browser guardian flows; co-signing by link/QR; landing page; attack replay and seed scripts; recorded devnet deployment and smoke test; Next.js dashboard and vault-creation wizard. |
+| 28 Nov | Web shell and design system; owner and browser guardian flows; co-signing by link/QR; landing page; attack replay and seed scripts; devnet deployment and smoke test; Next.js dashboard deployed on Vercel; hosted Watchtower; Phantom co-signing support; native Android guardian built in CI; demo video. |
 
 ## Roadmap
 
 - [x] Anchor program, wallet-agnostic SDK and restricted Watchtower.
 - [x] Owner web app and browser guardian with co-signing.
-- [x] Recorded devnet deployment and smoke flow.
-- [ ] Publish the live app URL and demo video.
-- [ ] Ship and validate the native Seeker guardian; demo duress PIN routing exists, with end-to-end protection unverified.
+- [x] Devnet deployment, hosted Watchtower, live app and demo video.
+- [x] Native Android guardian building to an APK in CI.
+- [ ] Validate the native guardian on a Seeker: wallet signing and the duress flow end to end.
 - [ ] Independent security audits before production use.
 - [ ] Operated Watchtower subscription service.
 - [ ] SDK integrations in wallets; the SDK itself already exists.
