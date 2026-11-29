@@ -5,7 +5,7 @@ import { theme } from '../theme';
 export const TABS = [
   { key: 'home', label: 'Home', icon: 'home' }, { key: 'vaults', label: 'Vaults', icon: 'vault' },
   { key: 'activity', label: 'Activity', icon: 'activity' }, { key: 'settings', label: 'Settings', icon: 'settings' },
-] as const satisfies ReadonlyArray<{ key: string; label: string; icon: IconName }>;
+] as const satisfies readonly { key: string; label: string; icon: IconName }[];
 export type Tab = typeof TABS[number]['key'];
 export function TabBar({ active, onChange }: { active: Tab; onChange: (tab: Tab) => void }) {
   return <View style={styles.bar} accessibilityRole="tablist">{TABS.map(tab => {

@@ -50,12 +50,12 @@ function matches(a: TransactionInstruction, b: TransactionInstruction): boolean 
 }
 export async function inspectHandoff(veto: Veto, tx: Transaction, guardian: PublicKey, mint: PublicKey): Promise<HandoffSummary> {
   const ix = tx.instructions[0];
-  if (tx.instructions.length !== 1 || !ix || !ix.programId.equals(VETO_PROGRAM_ID)) throw new Error('Only a single Veto instruction can be co-signed. Durable nonces and other programs are rejected.');
+  if (tx.instructions.length !== 1 || !ix || !ix.programId.equals(VETO_PROGRAM_ID)) throw new Error('Only a single Latch instruction can be co-signed. Durable nonces and other programs are rejected.');
   const program = createProgram(veto.connection);
   const decoded = (program.coder.instruction as unknown as Decoder).decode(Buffer.from(ix.data));
-  if (!decoded) throw new Error('The Veto instruction could not be decoded.');
+  if (!decoded) throw new Error('The Latch instruction could not be decoded.');
   const spec = program.idl.instructions.find(item => normalize(item.name) === normalize(decoded.name));
-  if (!spec) throw new Error('Unknown Veto instruction.');
+  if (!spec) throw new Error('Unknown Latch instruction.');
   function account(name: string): PublicKey {
     const index = spec?.accounts.findIndex(item => normalize(item.name) === normalize(name)) ?? -1;
     const found = ix?.keys[index];
