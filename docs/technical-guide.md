@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-Live app: [latch-lilac.vercel.app](https://latch-lilac.vercel.app) · [demo video](media/latch-demo.mp4)
+Live app: [latch-lilac.vercel.app](https://latch-lilac.vercel.app) · [demo video](media/latch-demo.mp4?raw=true)
 
 This guide describes the checked-in code. Source review does not establish that a deployed binary matches this checkout, and recorded measurements are not production guarantees.
 
