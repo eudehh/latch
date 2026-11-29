@@ -7,6 +7,11 @@ import styles from "./Proof.module.css";
 
 const IMPLEMENTATION_FACTS = ["Anchor program", "TypeScript SDK", "Watchtower service", "LiteSVM attack tests"];
 
+const PROGRAM_ADDRESS = "CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1";
+const PROGRAM_URL = `https://explorer.solana.com/address/${PROGRAM_ADDRESS}?cluster=devnet`;
+const REPOSITORY_URL = "https://github.com/eudehh/latch";
+const DEMO_VIDEO_URL = "/latch-demo.mp4";
+
 export function Proof() {
   return (
     <LandingSection id="proof" titleId="proof-title" tone="dark">
@@ -24,20 +29,22 @@ export function Proof() {
             <ul className={styles.facts} aria-label="Implementation facts">
               {IMPLEMENTATION_FACTS.map((fact) => <li key={fact}>{fact}</li>)}
             </ul>
-            <p className={styles.address}>Devnet address: coming with deploy</p>
+            <p className={styles.address}>
+              Devnet program <a href={PROGRAM_URL} target="_blank" rel="noreferrer">{PROGRAM_ADDRESS}</a>
+            </p>
           </div>
           <div className={styles.links}>
             <div className={styles.resource}>
-              <button className={styles.chip} disabled aria-describedby="proof-github-reason">
-                <GitBranch aria-hidden="true" />GitHub · soon<ArrowUpRight className={styles.arrow} aria-hidden="true" />
-              </button>
-              <p id="proof-github-reason">Repository link will be added when published.</p>
+              <a className={styles.chip} href={REPOSITORY_URL} target="_blank" rel="noreferrer" aria-describedby="proof-github-note">
+                <GitBranch aria-hidden="true" />GitHub<ArrowUpRight className={styles.arrow} aria-hidden="true" />
+              </a>
+              <p id="proof-github-note">Program, SDK, watchtower and apps.</p>
             </div>
             <div className={styles.resource}>
-              <button id="demo" className={styles.chip} disabled aria-describedby="proof-demo-reason">
-                <Play aria-hidden="true" />Demo video · soon<ArrowUpRight className={styles.arrow} aria-hidden="true" />
-              </button>
-              <p id="proof-demo-reason">Walkthrough will be added when recorded.</p>
+              <a id="demo" className={styles.chip} href={DEMO_VIDEO_URL} target="_blank" rel="noreferrer" aria-describedby="proof-demo-note">
+                <Play aria-hidden="true" />Demo video<ArrowUpRight className={styles.arrow} aria-hidden="true" />
+              </a>
+              <p id="proof-demo-note">Full flow on devnet, 2:43.</p>
             </div>
           </div>
         </div>

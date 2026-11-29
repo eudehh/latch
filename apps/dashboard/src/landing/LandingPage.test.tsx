@@ -88,11 +88,11 @@ describe("LandingPage", () => {
     expect(within(cta).getByRole("link", { name: "Compare plans" })).toHaveAttribute("href", "#pricing");
   });
 
-  it("does not present an undeployed address or missing proof links as live", () => {
+  it("links the deployed program, the repository and the demo video", () => {
     render(<LandingPage />);
-    expect(screen.getByText("Devnet address: coming with deploy")).not.toHaveAttribute("href");
-    expect(screen.getByRole("button", { name: "GitHub · soon" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Demo video · soon" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1" })).toHaveAttribute("href", "https://explorer.solana.com/address/CCGR17jqvyJUnk8TnwVVFuZoY8FToc1LpMZ84B3kZfG1?cluster=devnet");
+    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/eudehh/latch");
+    expect(screen.getByRole("link", { name: "Demo video" })).toHaveAttribute("href", "/latch-demo.mp4");
     expect(screen.getAllByText("Sample data").length).toBeGreaterThanOrEqual(3);
   });
 
@@ -107,8 +107,8 @@ describe("LandingPage", () => {
     for (const fact of ["Anchor program", "TypeScript SDK", "Watchtower service", "LiteSVM attack tests"]) {
       expect(within(proof).getByText(fact)).toBeVisible();
     }
-    expect(within(proof).getByRole("button", { name: "GitHub · soon" })).toHaveAccessibleDescription("Repository link will be added when published.");
-    expect(within(proof).getByRole("button", { name: "Demo video · soon" })).toHaveAccessibleDescription("Walkthrough will be added when recorded.");
+    expect(within(proof).getByRole("link", { name: "GitHub" })).toHaveAccessibleDescription("Program, SDK, watchtower and apps.");
+    expect(within(proof).getByRole("link", { name: "Demo video" })).toHaveAccessibleDescription("Full flow on devnet, 2:43.");
   });
 });
 
